@@ -1,2 +1,5 @@
 tmp/
 .superpowers/
+
+# Binarios de terceros
+*.exe
