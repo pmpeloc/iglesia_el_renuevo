@@ -3,3 +3,7 @@ tmp/
 
 # Binarios de terceros
 *.exe
+
+# Artefactos de HyperFrames (checks, snapshots, cachés)
+.hyperframes/
+.thumbnails/
