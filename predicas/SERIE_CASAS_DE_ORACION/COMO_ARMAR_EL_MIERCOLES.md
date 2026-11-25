@@ -41,6 +41,7 @@ Todo dentro de `sitio/`. Deploy: `npx -y netlify-cli deploy --prod --dir sitio -
 - `tN/`: página para la gente con la **guía del miércoles** en PDF (celular y A4). Es el link del flyer.
 - `taller-N/cronograma-DD-MM.html`: cronograma en tabla, para el que dirige.
 - `taller-N/musicos.html`: sección del miércoles con los mismos horarios y canciones que el cronograma.
+- `sitio/index.html` (el índice de casadeoracion-elrenuevo.netlify.app): botón destacado al cronograma en la fila "Guía del miércoles DD/MM" del taller. Sin esto, la página queda publicada pero nadie la encuentra (pasó el 25/11).
 - `taller-N/index.html`: sección "Guía del miércoles" con la tabla resumida y los links al cronograma y a la hoja de músicos.
 
 **Cuando se cambia algo** (una canción, un horario), revisar que coincida en los tres: cronograma, musicos.html e index.html del taller. Buscar con grep el nombre viejo en `sitio/` y en `flyers/`.
