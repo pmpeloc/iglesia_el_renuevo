@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller 2 · Orar con la Biblia abierta</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:#0f0f0f; --bg2:#1a1a1a; --text:#f0f0f0; --muted:#999;
+    --red:#e05555; --red-bg:#2a1212; --green:#5DBE2C; --green-bg:#0e1f09;
+    --gold:#f0c040; --gold-bg:#1e1800; --accent:#5DBE2C; --border:#333; --nav-h:64px;
+  }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,serif; font-size:22px; line-height:1.7; padding-top:calc(var(--nav-h) + 12px); }
+  nav { position:fixed; top:0; left:0; right:0; height:var(--nav-h); background:#111; border-bottom:2px solid var(--accent); display:flex; align-items:center; gap:6px; padding:0 16px; z-index:100; overflow-x:auto; }
+  nav a { display:inline-block; padding:7px 16px; border-radius:6px; background:#222; color:#ccc; text-decoration:none; font-family:Arial,sans-serif; font-size:15px; font-weight:700; white-space:nowrap; border:1px solid #333; }
+  nav a:hover, nav a.active { background:var(--accent); color:#000; border-color:var(--accent); }
+  nav a.home { background:#000; color:var(--accent); border-color:var(--accent); }
+  section { max-width:900px; margin:0 auto 60px; padding:0 24px; scroll-margin-top:calc(var(--nav-h) + 20px); }
+  .header-card { background:var(--bg2); border-left:6px solid var(--accent); border-radius:8px; padding:28px 32px; margin-bottom:36px; }
+  .header-card .label { font-family:Arial,sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .header-card h1 { font-size:2.2rem; font-weight:normal; color:#fff; margin-bottom:6px; }
+  .header-card .meta { font-family:Arial,sans-serif; font-size:15px; color:var(--muted); }
+  .sec-title { font-family:Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .verse { background:var(--red-bg); border-left:5px solid var(--red); border-radius:6px; padding:20px 26px; margin:20px 0; font-size:1.2em; line-height:1.6; color:#f5d0d0; }
+  .verse u { text-decoration-color:var(--red); text-decoration-thickness:2px; text-underline-offset:4px; color:#fff; }
+  .verse .ref { display:block; margin-top:10px; font-family:Arial,sans-serif; font-size:.65em; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+  .idea { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 26px; margin:24px 0; font-size:1.15em; font-style:italic; color:#cdf0b8; }
+  .idea .idea-label, .aplicacion .apl-label, .llamado .ll-label { font-family:Arial,sans-serif; font-size:.6em; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--green); margin-bottom:8px; font-style:normal; }
+  .term { font-weight:700; text-decoration:underline; color:#ddd; }
+  .term-def { color:var(--muted); font-style:italic; }
+  .punto-title { font-size:1.55rem; font-weight:bold; color:#fff; margin:32px 0 20px; padding:14px 20px; background:#222; border-radius:6px; border-left:5px solid var(--accent); }
+  .punto-num { color:var(--accent); margin-right:10px; }
+  .sub-label { font-family:Arial,sans-serif; font-size:.85em; font-weight:700; color:var(--accent); letter-spacing:.1em; margin:22px 0 6px; }
+  .aplicacion { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 24px; margin:28px 0 8px; font-size:1.05em; color:#c8f0b0; }
+  .aplicacion p + p { margin-top:10px; }
+  .pregunta { background:var(--gold-bg); border-left:5px solid var(--gold); border-radius:6px; padding:16px 22px; margin:16px 0; font-size:1.05em; color:#f5e8a0; font-style:italic; }
+  .plain { font-size:1.05em; color:#ddd; margin:14px 0; }
+  .puente { font-family:Arial,sans-serif; font-size:.8em; color:var(--gold); border-top:1px dashed #444; padding-top:12px; margin-top:28px; }
+  .llamado { background:#1e0a2a; border-left:5px solid #b060e0; border-radius:6px; padding:20px 26px; margin-top:24px; font-size:1.05em; color:#e0c0ff; }
+  .llamado .ll-label { color:#b060e0; }
+  table.prac { width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:.8em; margin:16px 0; }
+  table.prac td { border-bottom:1px solid #333; padding:12px 10px; vertical-align:top; }
+  table.prac td:first-child { color:var(--accent); font-weight:700; white-space:nowrap; width:90px; }
+  .guia-bar { background:#000; border:2px solid #fff; padding:16px 22px; margin:10px 0 16px; text-align:center; font-family:Arial,sans-serif; }
+  .guia-bar b { display:block; font-size:1.3em; letter-spacing:.05em; }
+  .guia-bar span { color:#bbb; font-size:.8em; }
+  .bloque { margin-top:26px; }
+  .bloque h3 { font-family:Arial,sans-serif; font-size:.9em; letter-spacing:.08em; color:#6fb6ff; }
+  .bloque .proclama { color:#a9d3ff; margin:6px 0 10px; }
+  .bloque .item { margin:12px 0 0 18px; }
+  .bloque .item b { color:#fff; }
+  .bloque .verse { font-size:.95em; margin:8px 0 0; padding:12px 18px; }
+  .mus { display:inline-block; margin-top:6px; font-size:.92em; color:#9fd0ff; }
+  .nav-hint { font-family:Arial,sans-serif; font-size:13px; color:#555; text-align:center; padding:8px; }
+  @media (max-width:640px) {
+    body { font-size:17px; }
+    section { padding:0 14px; }
+    .header-card { padding:20px; }
+    .header-card h1 { font-size:1.6rem; }
+    .punto-title { font-size:1.25rem; }
+    .verse { padding:14px 16px; }
+    nav a { padding:6px 11px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="../" class="home">☰ Índice</a>
+  <a href="#intro" class="active">Intro</a>
+  <a href="#punto1">1 · Lo que Dios dijo</a>
+  <a href="#punto2">2 · En oración</a>
+  <a href="#punto3">3 · Juntos</a>
+  <a href="#conclusion">Conclusión</a>
+  <a href="#practica">Práctica</a>
+  <a href="#guia">Guía miércoles</a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="header-card">
+    <div class="label">Casas de Oración · Taller 2 de 8 · Sábado 28/11</div>
+    <h1>Orar con la Biblia abierta</h1>
+    <div class="meta">Jóvenes y adolescentes · Enseñanza 30 min (21:15) + Práctica 35 min (21:45) · Tono: desafiante-reflexivo · RVR1960</div>
+  </div>
+
+  <div class="idea">
+    <div class="idea-label">Hilo conductor</div>
+    La iglesia de Hechos 4 oró con la Biblia abierta y juntos. Cada punto es un momento del turno que vamos a vivir enseguida.
+  </div>
+
+  <div class="sec-title">Introducción · ~4 min</div>
+
+  <div class="pregunta">¿Qué hacemos cuando nos aprietan?</div>
+  <p class="plain">A Pedro y Juan los habían llevado presos por predicar de Jesús. Los amenazaron y les prohibieron hablar en su nombre (Hch 4:18, 21). Lo primero que hicieron al quedar libres fue volver con los suyos:</p>
+  <div class="verse">
+    "Y puestos en libertad, <u>vinieron a los suyos</u> y contaron todo lo que los principales sacerdotes y los ancianos les habían dicho."
+    <span class="ref">Hechos 4:23 — RVR1960</span>
+  </div>
+  <p class="plain">Y la iglesia oró. Pero esa oración no arrancó con pedidos:</p>
+  <div class="verse">
+    "Y ellos, habiéndolo oído, <u>alzaron unánimes la voz a Dios</u>, y dijeron: Soberano Señor, tú eres el Dios que hiciste el cielo y la tierra, el mar y todo lo que en ellos hay;"
+    <span class="ref">Hechos 4:24 — RVR1960</span>
+  </div>
+  <p class="plain">Hoy aprendemos a orar como ellos. Y en un rato lo hacemos juntos.</p>
+</section>
+
+<!-- PUNTO 1 -->
+<section id="punto1">
+  <div class="sec-title">Punto 1 de 3 · ~8 min · En el turno: la entrada</div>
+  <div class="punto-title"><span class="punto-num">1.</span>Empezamos por lo que Dios dijo</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Antes de mirar el problema, miraron a Dios y lo que Dios ya había dicho.
+  </div>
+
+  <div class="sub-label">a. Quién es Él</div>
+  <p class="plain">Tenían una amenaza encima. Y lo primero que dicen es <b>"Soberano Señor, tú eres el Dios que hiciste el cielo y la tierra"</b> (v. 24). Si Dios hizo todo, también tiene en sus manos a los que los amenazan. Mirar quién es Dios pone el problema en su tamaño real.</p>
+
+  <div class="sub-label">b. Lo que ya dijo</div>
+  <p class="plain">Después no inventan palabras: citan un Salmo.</p>
+  <div class="verse">
+    "que <u>por boca de David tu siervo dijiste</u>: ¿Por qué se amotinan las gentes, Y los pueblos piensan cosas vanas?"
+    <span class="ref">Hechos 4:25 — RVR1960 (citando Salmo 2:1)</span>
+  </div>
+  <p class="plain">Le dicen a Dios: "<b>tú dijiste</b>". Oran con un versículo en la boca. Y ese versículo les explica lo que estaban viviendo: que los poderosos se pusieran en contra de Jesús ya estaba escrito (v. 26-28).</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <p>Casi siempre arrancamos la oración con la lista de pedidos. Necesitamos empezar por quién es Dios y por lo que Él ya dijo.</p>
+    <p><b>Esta noche:</b> la práctica empieza así. El líder lee un versículo (Lucas 18:1) y ora con él antes de pedir nada.</p>
+  </div>
+
+  <p class="puente">Puente → Leer el versículo es el primer paso. ¿Pero cómo se pasa del versículo a la oración?</p>
+</section>
+
+<!-- PUNTO 2 -->
+<section id="punto2">
+  <div class="sec-title">Punto 2 de 3 · ~9 min · En el turno: el líder ora y cada uno dice su frase</div>
+  <div class="punto-title"><span class="punto-num">2.</span>Convertimos el versículo en oración</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Del "tú dijiste" pasamos al "Y ahora, Señor": lo que Dios dijo se lo devolvemos como pedido.
+  </div>
+
+  <div class="sub-label">a. "Y ahora, Señor"</div>
+  <div class="verse">
+    "<u>Y ahora, Señor</u>, mira sus amenazas, y concede a tus siervos que con todo denuedo hablen tu palabra,"
+    <span class="ref">Hechos 4:29 — RVR1960</span>
+  </div>
+  <p class="plain">Después del versículo viene su situación concreta: "mira sus amenazas". Y fíjense lo que piden: no que se vayan las amenazas, sino valentía para seguir hablando. La Palabra les cambió el pedido.</p>
+
+  <div class="sub-label">b. Tres pasos simples</div>
+  <p class="plain">Esto no está en el texto como un método; es lo que vemos que ellos hicieron, puesto en pasos:</p>
+  <table class="prac">
+    <tr><td>1. Leemos</td><td>el versículo, despacio.</td></tr>
+    <tr><td>2. Preguntamos</td><td>¿qué dice de Dios? ¿qué nos pide o nos promete?</td></tr>
+    <tr><td>3. Se lo decimos</td><td>a Dios, en una frase.</td></tr>
+  </table>
+  <p class="plain">Ejemplo con un versículo de la guía de esta noche:</p>
+  <div class="verse">
+    "Perseverad en la oración, velando en ella con acción de gracias;"
+    <span class="ref">Colosenses 4:2 — RVR1960</span>
+  </div>
+  <div class="pregunta">"Señor, ayúdanos a no dejar de orar cuando estamos cansados." · "Gracias porque nos escuchas aunque oremos poco."</div>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <p>No hace falta orar largo ni lindo. Alcanza con una frase que salga del versículo. Y si no nos sale nada, leer el versículo en voz alta ya es orar.</p>
+    <p><b>Esta noche:</b> en cada ciclo el líder ora un versículo y después todos podemos sumar una frase.</p>
+  </div>
+
+  <p class="puente">Puente → Ellos no oraron cada uno por su lado: alzaron la voz juntos.</p>
+</section>
+
+<!-- PUNTO 3 -->
+<section id="punto3">
+  <div class="sec-title">Punto 3 de 3 · ~7 min · En el turno: el ciclo completo</div>
+  <div class="punto-title"><span class="punto-num">3.</span>Lo hacemos juntos y sin cortar</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Una casa de oración no es uno que ora y los demás miran: todos sumamos nuestra voz.
+  </div>
+
+  <div class="sub-label">a. Unánimes</div>
+  <p class="plain">"Alzaron <b>unánimes</b> la voz a Dios" (v. 24).</p>
+  <p class="plain"><span class="term">Unánimes</span> <span class="term-def">(ὁμοθυμαδόν, homothymadón) — con un mismo ánimo, como una sola voz.</span> Es la misma palabra del aposento alto (Hch 1:14) que vimos el sábado pasado.</p>
+
+  <div class="sub-label">b. Así va cada ciclo</div>
+  <table class="prac">
+    <tr><td>🎶 Canción</td><td>Cantamos todos.</td></tr>
+    <tr><td>📖 Líder</td><td>Lee la frase del bloque y ora un versículo con la música de fondo. Lo acompañamos con un "amén" o repitiendo en voz baja.</td></tr>
+    <tr><td>🙏 Todos</td><td>Oraciones de una frase. No hay orden: el que quiere, ora.</td></tr>
+    <tr><td>🔁 Coro</td><td>Cerramos cantando y empieza el ciclo siguiente.</td></tr>
+  </table>
+  <p class="plain">La música no se corta. No hay silencios incómodos ni hace falta esperar que alguien dé permiso.</p>
+
+  <div class="sub-label">c. Dios respondió</div>
+  <div class="verse">
+    "Cuando hubieron orado, <u>el lugar en que estaban congregados tembló</u>; y todos fueron llenos del Espíritu Santo, y hablaban con denuedo la palabra de Dios."
+    <span class="ref">Hechos 4:31 — RVR1960</span>
+  </div>
+  <p class="plain">Pidieron valentía para hablar la Palabra (v. 29) y salieron hablando la Palabra con valentía (v. 31). Dios les respondió lo mismo que habían pedido.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <div class="pregunta" style="margin:0 0 10px;">¿Vamos a quedarnos mirando o vamos a sumar nuestra voz?</div>
+    <p>Esta noche nos toca a todos. Aunque sea una frase.</p>
+  </div>
+</section>
+
+<!-- CONCLUSIÓN Y LLAMADO -->
+<section id="conclusion">
+  <div class="sec-title">Conclusión · ~1 min</div>
+  <p class="plain">Empezamos por lo que Dios dijo. Lo convertimos en oración. Lo hacemos juntos y sin cortar. Eso es una casa de oración, y la vamos a vivir ahora mismo.</p>
+
+  <div class="sec-title" style="margin-top:36px;">Llamado final · ~1 min</div>
+  <div class="llamado">
+    <div class="ll-label">→ Llamado</div>
+    Necesitamos abrir la Biblia para orar, no solo para leer. Le decimos a Dios: "Señor, queremos orar con lo que tú dijiste". Y pasamos a orar juntos.
+  </div>
+</section>
+
+<!-- PRÁCTICA -->
+<section id="practica">
+  <div class="sec-title">Práctica · Turno "Orar sin soltar" en 35 min (21:45–22:20)</div>
+  <table class="prac">
+    <tr><td>21:45 · 5'</td><td><b>Entrada:</b> el líder lee Lucas 18:1 y ora entregando la noche.<br><span class="mus">🎶 Tu presencia es nuestro hogar → 🔁 Al que está sentado en el trono</span></td></tr>
+    <tr><td>21:50 · 10'</td><td><b>Ciclo 1 · No soltar</b> (Col 4:2 · Lc 18:7)<br><span class="mus">🎶 Tu Fidelidad · 🎹 fondo · 🔁 coro</span></td></tr>
+    <tr><td>22:00 · 10'</td><td><b>Ciclo 2 · Juntos</b> (Ro 15:5-6 · Hch 4:29, 31)<br><span class="mus">🎶 Ven Espíritu Santo · 🎹 fondo · 🔁 coro</span></td></tr>
+    <tr><td>22:10 · 10'</td><td><b>Ciclo 3 · Por Perico</b> (1 Ti 2:1-4): todos a la vez o en grupos de 3 personas<br><span class="mus">🎶 Toda lengua y toda nación · 🎹 fondo intenso · 🔁 Manda la lluvia</span></td></tr>
+    <tr><td>22:20 · 2'</td><td><b>Cierre:</b> cada uno anota en la guía su "nombre para no soltar" y pasamos a la ministración.<br><span class="mus">🎶 Santo por siempre</span></td></tr>
+  </table>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;">Cada ciclo: canción 3' → líder ora 2' → frases de los presentes 4' → coro 1'.</p>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="cronograma-28-11.html" style="color:#5DBE2C;">🕗 Programa completo de la noche →</a> · <a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t1/" style="color:#5DBE2C;">📲 Guía →</a></p>
+  <div class="nav-hint" style="margin-top:60px;">↑ usá los botones del menú para moverte entre secciones · ☰ Índice para ir a otro taller</div>
+</section>
+
+<section id="guia">
+  <div class="sec-title">Guía del miércoles 2/12 · “Tú dijiste” · 20:30–21:50</div>
+  <table class="prac">
+    <tr><td>20:30</td><td><b>Tiempo libre</b> (mientras van llegando): oran con la guía, nadie dirige.<br><span class="mus">🎹 Piano grabado</span></td></tr>
+    <tr><td>20:50</td><td><b>Adoración + oración de entrada</b> con Hechos 4:24.<br><span class="mus">🎶 Cuán grande es Él + A Dios sea la gloria → 🔁 Santo</span></td></tr>
+    <tr><td>21:00</td><td><b>Ciclo 1 · Quién es Él</b> (Sal 145:3 · Jer 32:17)<br><span class="mus">🎶 Dios de lo imposible</span></td></tr>
+    <tr><td>21:15</td><td><b>Ciclo 2 · La Palabra en casa</b> (Col 3:16 · Dt 6:6-7)<br><span class="mus">🎶 Abre mis ojos</span></td></tr>
+    <tr><td>21:30</td><td><b>Ciclo 3 · Por Perico</b> (2 Ts 3:1 · Is 55:11): todos a la vez o en grupos de 3 personas<br><span class="mus">🎶 Padre nuestro</span></td></tr>
+    <tr><td>21:45</td><td><b>Cierre:</b> mi versículo para orar esta semana y cuaderno de pedidos.<br><span class="mus">🎶 Toma toda mi vida</span></td></tr>
+  </table>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="cronograma-02-12.html" style="color:#5DBE2C;">🕗 Cronograma del miércoles 2/12 (tabla) →</a> · <a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t2/" style="color:#5DBE2C;">📲 Guía en PDF →</a></p>
+</section>
+
+<script>
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  function updateNav() {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 94) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+</body>
+</html>

@@ -4,7 +4,8 @@ Checklist para cada miércoles. Armado después del primer turno (25/11/2026) co
 
 ## 1. Formato del turno
 
-- **Para toda la iglesia El Renuevo** (no solo jóvenes). En flyers y guías: "Iglesia El Renuevo", logo R-4.
+- **Para toda la iglesia El Renuevo** (no solo jóvenes). En flyers y guías: "Iglesia El Renuevo".
+- **Logo de la guía (PDF)**: solo El Renuevo, nada de Raíces ni Vástagos. Va **dentro de la barra negra**, a la derecha, en blanco (`sitio/img/renuevo_blanco.png`); el título queda a la izquierda. Copiar la barra de `1_Por_que_una_casa_de_oracion/guia_contenido.html` (corregido el 28/11/2026).
 - **20:30–20:50 · Tiempo libre**: la gente local no llega puntual. Cada uno ora con la guía, piano grabado, nadie dirige. No cuenta dentro de la hora.
 - **20:50–21:50 · Turno guiado de 1 hora.** Por ahora, un solo turno por semana.
 - Se anuncia como "20:30 a 22:00" (incluye el tiempo libre y el margen).
@@ -36,7 +37,7 @@ Cada ciclo: canción (4') → el líder lee la frase del bloque y ora con los ve
 
 ## 4. Qué se publica en Netlify (casadeoracion-elrenuevo.netlify.app)
 
-Todo dentro de `sitio/`. Deploy: `npx -y netlify-cli deploy --prod --dir sitio --site b88c1933-7a8d-4230-96ee-30b84c9825d2`.
+Todo dentro de `sitio/`. Deploy: `npx -y netlify-cli deploy --prod --dir sitio --site b88c1933-7a8d-4230-96ee-30b84c9825d2`. Si `npx` no aparece (se rompió el link de nvm), antes: `export PATH="/c/Users/pmpel/AppData/Local/nvm/v24.22.1:$PATH"`.
 
 - `tN/`: página para la gente con la **guía del miércoles** en PDF (celular y A4). Es el link del flyer.
 - `taller-N/cronograma-DD-MM.html`: cronograma en tabla, para el que dirige.
