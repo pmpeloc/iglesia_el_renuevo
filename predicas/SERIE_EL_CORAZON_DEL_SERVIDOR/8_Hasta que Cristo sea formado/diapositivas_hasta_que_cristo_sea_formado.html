@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasta que Cristo sea formado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Un bloque del bosquejo = una diapositiva. Una imagen por diapositiva; las notas llevan el bloque completo con formato en línea (cajas de color como el bosquejo). */
+:root {
+    --paper: #FFF8EC;
+    --ink: #161616;
+    --accent: #B5462E;   /* terracota: la serie usa paleta cálida, sin abusar del verde */
+    --app: #2F6B5E;      /* aplicación: azul petróleo */
+    --f: 'Montserrat', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #000; cursor: none; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: grid; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; background: var(--paper); color: var(--ink); font-family: var(--f); }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; z-index: 1; }
+
+/* UNA imagen: cuadrada de borde a borde + texto */
+.slide.una { grid-template-columns: 1000px 1fr; }
+.pic { height: 1080px; overflow: hidden; border-right: 10px solid var(--ink); background: #fff; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 60px 56px; overflow: hidden; }
+
+/* SOLO texto */
+.slide.solo { grid-template-columns: 1fr; }
+.slide.solo .text { align-items: center; text-align: center; padding: 60px 110px; }
+.slide.solo .kicker { align-self: center; }
+.slide.app { background: var(--app); color: #fff; }
+.slide.app .kicker { background: var(--paper); color: var(--ink); }
+.slide.app em { color: #FFD58A; }
+
+.kicker { align-self: flex-start; padding: 16px 32px; border-radius: 40px; background: var(--ink); color: #fff; font: 800 58px/1.15 var(--f); }
+.title { font: 900 120px/1.02 var(--f); letter-spacing: -.03em; }
+.title em, .big em, .lista em { font-style: normal; color: var(--accent); }
+.big { font: 900 96px/1.06 var(--f); letter-spacing: -.02em; }
+.ref { font: 900 88px/1 var(--f); color: var(--accent); }
+.lista { font: 900 88px/1.15 var(--f); letter-spacing: -.02em; display: flex; flex-direction: column; gap: 30px; }
+.slide.solo .big { font-size: 128px; }
+
+.slide.active .text > * { animation: up .7s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+.notes { display: none; }
+.progress { position: fixed; left: 0; bottom: 0; height: 8px; background: var(--accent); z-index: 1000; transition: width .5s var(--ease); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- 1 · PORTADA -->
+<section class="slide una">
+  <div class="pic"><img src="img/01_portada.jpg" alt=""></div>
+  <div class="text">
+    <div class="title">Hasta que Cristo sea <em>formado</em></div>
+    <div class="ref">Gálatas 4:19</div>
+  </div>
+  <aside class="notes"></aside>
+</section>
+
+<!-- 2 · INTRODUCCIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/02_intro.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Introducción</div>
+    <div class="big">¿A quién nos <em>parecemos</em>?</div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">Los esclavos liberados.</span> Cuando terminó la esclavitud en Estados Unidos, millones pasaron a ser libres de un día para el otro. Pero muchos no sabían vivir siendo libres: algunos siguieron trabajando para sus antiguos dueños, en el mismo campo, con el mismo patrón, porque era lo único que conocían.</p>
+      <p>Tenían el papel que decía <strong>"libre"</strong>, pero seguían viviendo como esclavos.</p>
+    </div>
+    <p>Eso mismo les pasó a los gálatas. Cristo los había hecho libres. Habían recibido a Pablo con un amor enorme:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"y no me despreciasteis ni desechasteis por la prueba que tenía en mi cuerpo, antes bien <u>me recibisteis como a un ángel de Dios, como a Cristo Jesús.</u> ¿Dónde, pues, está esa satisfacción que experimentabais? Porque os doy testimonio de que <u>si hubieseis podido, os hubierais sacado vuestros propios ojos para dármelos.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 4:14-15</span></p>
+    </div>
+    <p>Pero después llegaron otros maestros. En resumen, les enseñaban que no alcanzaba con Cristo: había que circuncidarse y guardar la ley. Y los gálatas volvieron a vivir como esclavos:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"mas ahora, conociendo a Dios, o más bien, siendo conocidos por Dios, <u>¿cómo es que os volvéis de nuevo a los débiles y pobres rudimentos, a los cuales os queréis volver a esclavizar?</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 4:9</span></p>
+    </div>
+    <p><strong>El problema:</strong> a nosotros nos puede pasar lo mismo. Podemos estar años en la iglesia, servir todas las semanas, saber las canciones y los versículos… y no parecernos más a Jesús que hace cinco años.</p>
+    <p>Pablo no les reprocha que se fueron de la iglesia: siguen ahí. Lo que le duele es otra cosa:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Hijitos míos, por quienes vuelvo a sufrir dolores de parto, <u>hasta que Cristo sea formado en vosotros</u>,"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 4:19</span></p>
+    </div>
+    <p><strong>"Formado"</strong>: algo que va tomando forma, como un bebé en el vientre. Es la única vez que aparece esta palabra en todo el Nuevo Testamento.</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"<u>Cuando Cristo, vuestra vida, se manifieste</u>, entonces vosotros también seréis manifestados con él en gloria."</p>
+      <p><span style="color:#e05555;font-weight:800">Colosenses 3:4</span></p>
+    </div>
+    <p>Este mes venimos diciendo que Cristo es nuestra vida. Esta noche la pregunta es más concreta: si Cristo es nuestra vida, ¿se le ve la forma?</p>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0">
+      <p><strong style="color:#f0c040">¿A quién nos parecemos?</strong></p>
+    </div>
+  </aside>
+</section>
+
+<!-- 3 · PUNTO 1 -->
+<section class="slide una">
+  <div class="pic"><img src="img/03_torta.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 1</div>
+    <div class="title">Forma <em>sin vida</em></div>
+    <div class="big">La forma de cristiano, sin Cristo adentro</div>
+  </div>
+  <aside class="notes">
+    <h3>1. Forma sin vida</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>Se puede tener la forma de cristiano sin que Cristo esté formado adentro.</em></p>
+    </div>
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">La torta de exhibición.</span> En la vidriera de algunas panaderías hay una torta de cumpleaños perfecta: tres pisos, merengue, flores, el nombre escrito. Un chico entra y la pide. Y le contestan: <strong>"Esa no se vende, es de telgopor."</strong></p>
+      <p>Desde afuera es igual a una torta de verdad. Adentro no hay nada, y no se puede comer.</p>
+    </div>
+    <p>Los gálatas habían empezado bien, con el Espíritu. Ahora querían seguir a fuerza de reglas y de esfuerzo propio:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"¿Tan necios sois? <u>¿Habiendo comenzado por el Espíritu, ahora vais a acabar por la carne?</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 3:3</span></p>
+    </div>
+    <p>Pablo usa una palabra de la misma familia que "formado" cuando le escribe a Timoteo:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"que tendrán <u>apariencia de piedad</u>, pero <u>negarán la eficacia de ella</u>; a estos evita."</p>
+      <p><span style="color:#e05555;font-weight:800">2 Timoteo 3:5</span></p>
+    </div>
+    <p><strong>"Apariencia"</strong>: la forma de afuera, el molde. La torta de telgopor.</p>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5e8a0">
+      <p>Dos cosas que se parecen desde afuera: la <strong style="color:#f0c040">forma</strong> de cristiano… y <strong style="color:#f0c040">Cristo formado</strong>. Una tiene vida. La otra no.</p>
+    </div>
+    <p>A los que servimos esto nos toca especialmente. La remera del equipo, el horario, la lista de tareas, saber cuándo pararse y cuándo sentarse: todo eso es bueno, pero puede reemplazar a Cristo sin que nos demos cuenta.</p>
+    <p>Podemos llegar el jueves, servir impecable… y volver a casa con el mismo mal genio, la misma impaciencia, el mismo orgullo de siempre.</p>
+  </aside>
+</section>
+
+<!-- 4 · APLICACIÓN 1 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="lista">
+      <div>¿Costumbre… o <em>Cristo</em>?</div>
+      <div>"Quiero que seas tú, Cristo"</div>
+      <div>¿Se nota en casa?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p>Necesitamos preguntarnos con honestidad: ¿qué hacemos por costumbre y qué hacemos porque Cristo vive en nosotros?</p>
+      <p><strong style="color:#ffffff">Paso para la semana:</strong> tomar una sola cosa que hacemos en la iglesia (cantar, servir, orar en público) y antes de hacerla decirle al Señor: <em>"No quiero hacer esto en automático. Quiero que seas tú, Cristo."</em></p>
+      <p>Fijarnos dónde se nota (o no) Cristo en casa: cómo les hablamos a nuestros hijos, a nuestro esposo o esposa, a los compañeros de trabajo.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 5 · PUENTE 1 → 2 -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">No a un molde: a <em>Alguien</em></div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;color:#f5e8a0">
+      <p>Si la forma de afuera no alcanza, ¿qué quiere ver Dios? No que nos parezcamos a un molde. Que nos parezcamos a Alguien.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 6 · PUNTO 2 -->
+<section class="slide una">
+  <div class="pic"><img src="img/06_papa.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 2</div>
+    <div class="title"><em>Parecidos</em> a&nbsp;Él</div>
+    <div class="big">No a un sistema ni a un líder: a&nbsp;Cristo</div>
+  </div>
+  <aside class="notes">
+    <h3>2. Parecidos a Él</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>La meta no es parecernos a un sistema, a un líder ni a una versión mejorada de nosotros, sino a Cristo.</em></p>
+    </div>
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">"¡Es igualito a su papá!"</span> A muchos nos pasó: estamos riéndonos, o enojándonos, o caminando, y alguien comenta: <strong>"¡Es igualito a su papá!"</strong></p>
+      <p>Nadie nos dio un curso de cómo parecernos a nuestro papá. Se nos pegó de tanto estar con él.</p>
+    </div>
+    <p>Justo antes de nuestro versículo, Pablo desenmascara a los otros maestros:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Tienen celo por vosotros, pero no para bien, sino que quieren apartaros de nosotros <u>para que vosotros tengáis celo por ellos.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 4:17</span></p>
+    </div>
+    <p>Ellos querían seguidores pegados a ellos. Pablo no dice "hasta que se parezcan a mí", sino <strong>"hasta que Cristo sea formado en vosotros"</strong>. Pablo se corre del medio para que se vea Cristo, lo mismo que había dicho de sí mismo:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Con Cristo estoy juntamente crucificado, y <u>ya no vivo yo, mas vive Cristo en mí</u>; y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios, el cual me amó y se entregó a sí mismo por mí."</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 2:20</span></p>
+    </div>
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">El bebé que llora.</span> Un bebé recién nacido no sabe hablar, pero ya sabe algo: si llora, mamá viene. Desde el primer día peleamos por el control. Esa pelea no termina cuando crecemos; solo se vuelve más disimulada.</p>
+      <p>Cristo no se forma en nosotros si el "yo" sigue sentado en el trono. <strong>"Ya no vivo yo"</strong> es soltar el control.</p>
+    </div>
+    <p>A Pedro, la noche que negó a Jesús, lo delató su forma de hablar:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Un poco después, acercándose los que por allí estaban, dijeron a Pedro: Verdaderamente también tú eres de ellos, porque <u>aun tu manera de hablar te descubre.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Mateo 26:73</span></p>
+    </div>
+    <p>Lo que somos de verdad tiene "acento". Se escucha.</p>
+    <p>Esteban era un servidor, uno de los siete elegidos para servir a las mesas (Hechos 6). Miremos cómo muere:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Y apedreaban a Esteban, mientras él invocaba y decía: <u>Señor Jesús, recibe mi espíritu.</u> Y puesto de rodillas, clamó a gran voz: <u>Señor, no les tomes en cuenta este pecado.</u> Y habiendo dicho esto, durmió."</p>
+      <p><span style="color:#e05555;font-weight:800">Hechos 7:59-60</span></p>
+    </div>
+    <p>Y comparemos con Jesús en la cruz:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Y Jesús decía: <u>Padre, perdónalos, porque no saben lo que hacen.</u>" <span style="color:#e05555;font-weight:800">Lucas 23:34</span></p>
+      <p>"Entonces Jesús, clamando a gran voz, dijo: <u>Padre, en tus manos encomiendo mi espíritu.</u> Y habiendo dicho esto, expiró." <span style="color:#e05555;font-weight:800">Lucas 23:46</span></p>
+    </div>
+    <p>Nadie le enseñó a Esteban esas frases para ese momento. Le salieron porque Cristo estaba formado en él. En el peor momento salió lo que había adentro.</p>
+    <p>Los que servimos tenemos una tentación: formar gente parecida a nosotros, que haga las cosas "como yo", que dependa de nosotros. Eso hacían los maestros de Galacia. Y la otra tentación: querer parecernos a Jesús sin soltar el control.</p>
+  </aside>
+</section>
+
+<!-- 7 · APLICACIÓN 2 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="lista">
+      <div>Se pega de tanto <em>estar con Él</em></div>
+      <div>Leer los Evangelios para mirarlo</div>
+      <div>¿Se parecen más a Jesús?</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p>El parecido no se fuerza: se pega de tanto estar con Él.</p>
+      <p><strong style="color:#ffffff">Paso para la semana:</strong> tiempo con Jesús que no sea "para preparar algo": leer los Evangelios para mirarlo a Él, cómo trata a la gente, cómo reacciona.</p>
+      <p>Con los que acompañamos, cambiar la pregunta: no "¿hacen las cosas como yo?", sino "¿se están pareciendo más a Jesús?".</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 8 · PUENTE 2 → 3 -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">Un <em>proceso</em>… y cuesta</div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;color:#f5e8a0">
+      <p>Si el parecido se forma de a poco, Cristo formado no es un evento. Es un proceso… y cuesta.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 9 · PUNTO 3 -->
+<section class="slide una">
+  <div class="pic"><img src="img/09_ecografia.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 3</div>
+    <div class="title">Con dolores de <em>parto</em></div>
+    <div class="big">Lo forma Dios; acompañar cuesta</div>
+  </div>
+  <aside class="notes">
+    <h3>3. Con dolores de parto</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>Cristo se forma con tiempo y lo hace Dios; pero a los que acompañamos nos cuesta, como a una madre.</em></p>
+    </div>
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">La ecografía.</span> Una mamá embarazada guarda las ecografías mes a mes. En la primera hay un puntito que casi no se ve. Después aparecen la cabeza, las manos… al final se le ve la cara.</p>
+      <p>Nadie puede apurar al bebé para que se forme más rápido. Pero a la mamá sí le cuesta: náuseas, cansancio, noches sin dormir, y al final el parto.</p>
+    </div>
+    <p><strong>"Sufrir dolores de parto"</strong>: el dolor de parir. Pablo, un hombre, usa la imagen de una mujer en trabajo de parto. Y dice <strong>"vuelvo a sufrir"</strong>: ya los había "parido" una vez, cuando creyeron. Ahora le duele otra vez. Y no oculta que no sabe bien qué hacer:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"quisiera estar con vosotros ahora mismo y cambiar de tono, pues <u>estoy perplejo en cuanto a vosotros.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 4:20</span></p>
+    </div>
+    <p>Hasta el apóstol Pablo estaba perplejo. Formar a Cristo en otros no tiene fórmula.</p>
+    <p><strong>Quién lo forma:</strong> no somos nosotros, ni en nosotros ni en otros. Lo forma el Espíritu, y lo forma <strong>mientras lo miramos</strong>:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Por tanto, nosotros todos, <u>mirando</u> a cara descubierta como en un espejo la gloria del Señor, <u>somos transformados</u> de gloria en gloria en la misma imagen, como por el Espíritu del Señor."</p>
+      <p><span style="color:#e05555;font-weight:800">2 Corintios 3:18</span></p>
+    </div>
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">El papá que cocina sin receta.</span> Hay papás que cocinan sin receta. No miran ningún libro: prueban la comida, saben exactamente qué le falta, le agregan eso, vuelven a probar… y recién cuando les gusta, asienten con la cabeza y dicen: <strong>"Está listo."</strong> No sirven el guiso con las verduras crudas.</p>
+      <p>Así trabaja el Espíritu. No hay una receta igual para todos: sabe qué le falta a cada uno. Y no apaga el fuego con la obra a medio hacer. A nosotros nos toca quedarnos cerca del fuego: mirarlo a Él, día a día.</p>
+    </div>
+    <p><strong>En nosotros:</strong> a veces nos frustramos porque "seguimos igual". Nos toca paciencia con nuestro propio proceso, sin bajar los brazos. Estamos en algún mes de la ecografía.</p>
+    <p><strong>Por otros:</strong> a los servidores nos toca lo de Pablo, sufrir por que Cristo se forme en otros:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"a quien anunciamos, amonestando a todo hombre, y enseñando a todo hombre en toda sabiduría, <u>a fin de presentar perfecto en Cristo Jesús a todo hombre</u>; para lo cual también trabajo, <u>luchando según la potencia de él</u>, la cual actúa poderosamente en mí."</p>
+      <p><span style="color:#e05555;font-weight:800">Colosenses 1:28-29</span></p>
+    </div>
+    <p>Trabaja y lucha, pero "según la potencia de él". Duele, pero no lo hace con su propia fuerza.</p>
+  </aside>
+</section>
+
+<!-- 10 · APLICACIÓN 3 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="lista">
+      <div>Una persona, <em>cada día</em></div>
+      <div>"Que Cristo sea formado"</div>
+      <div>La paciencia de la ecografía</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p>Seguro hay alguien que empezó bien y hoy está frío: un joven, un hermano que dejó de venir, alguien de nuestra propia casa. La tentación es soltarlo. Pablo no soltó a los gálatas.</p>
+      <p><strong style="color:#ffffff">Paso para la semana:</strong> elegir a una persona y orar por ella todos los días. No solo "que vuelva a la iglesia", sino "que Cristo sea formado en él o en ella".</p>
+      <p>Con los nuevos, la paciencia de la ecografía: nadie se forma en un mes.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 11 · CONCLUSIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/11_conclusion.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Conclusión</div>
+    <div class="big">Que se nos vea la <em>vida</em></div>
+  </div>
+  <aside class="notes">
+    <h3>Conclusión</h3>
+    <p>Volvemos a los esclavos liberados. La libertad no se demuestra con un papel firmado: se demuestra cuando la persona empieza a vivir como libre. Los gálatas tenían el papel; Pablo quería que se les viera la vida.</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"<u>Estad, pues, firmes en la libertad con que Cristo nos hizo libres</u>, y no estéis otra vez sujetos al yugo de esclavitud."</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 5:1</span></p>
+    </div>
+    <p>La pregunta de esta noche fue: <strong>¿a quién nos parecemos?</strong> No a una torta de exhibición, con forma y sin vida. No a un líder ni a un sistema. A Cristo. Y eso no pasa de un día para el otro… pero pasa, porque el que empezó no deja la obra a medio hacer:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"estando persuadido de esto, que <u>el que comenzó en vosotros la buena obra, la perfeccionará</u> hasta el día de Jesucristo;"</p>
+      <p><span style="color:#e05555;font-weight:800">Filipenses 1:6</span></p>
+    </div>
+    <p>Como el papá que cocina: no sirve el plato hasta que puede decir "está listo".</p>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0">
+      <p>Si hiciéramos una ecografía espiritual esta noche… <strong style="color:#f0c040">¿en qué mes de gestación estaría Cristo en nosotros?</strong></p>
+    </div>
+  </aside>
+</section>
+
+<!-- 12 · LLAMADO -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">Señor, <em>fórmate</em> en mí</div>
+    <div class="lista">
+      <div>Por nosotros</div>
+      <div>Por otros</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Llamado</h3>
+    <div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#e0c0ff">
+      <p><strong style="color:#b060e0">1. Por nosotros.</strong> Necesitamos pedirle al Señor que nos muestre dónde tenemos la forma sin la vida, y entregarle el control de esa área.</p>
+      <p><em>"Señor, no quiero tener solo la forma. Fórmate en mí."</em></p>
+    </div>
+    <div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#e0c0ff">
+      <p><strong style="color:#b060e0">2. Por otros.</strong> Pensar en esa persona por la que nos toca "sufrir dolores de parto" y nombrarla delante de Dios. Nuestro compromiso de oración diaria hasta el próximo jueves.</p>
+    </div>
+    <p><strong>Hasta que Cristo sea formado en nosotros.</strong></p>
+  </aside>
+</section>
+
+</main>
+</div>
+
+<script>
+/* Teclado (flechas, espacio, PageUp/Down de clickers), rueda, swipe, clic. */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.setupScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+    setupScale() {
+        const fit = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+            if (e.key === 'f') document.documentElement.requestFullscreen?.();
+        });
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        // Renuevo Presenter controla el deck cambiando #N (desde 1).
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (Number.isFinite(n) && n - 1 !== this.current) this.show(n - 1);
+        });
+        document.querySelector('.deck-viewport').addEventListener('click', e => this.show(this.current + (e.clientX > innerWidth / 3 ? 1 : -1)));
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((x, j) => x.classList.toggle('active', j === this.current));
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
