@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los 8 escalones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Un bloque del bosquejo = una diapositiva. La escalera (SVG) marca el escalón actual; las notas llevan el bloque completo con cajas de color. */
+:root {
+    --paper: #FFF8EC;
+    --ink: #161616;
+    --accent: #B8641A;   /* ocre: escalera y corona */
+    --app: #2F5E8A;      /* aplicación: azul */
+    --f: 'Montserrat', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #000; cursor: none; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: grid; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; background: var(--paper); color: var(--ink); font-family: var(--f); }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; z-index: 1; }
+
+.slide.una { grid-template-columns: 1000px 1fr; }
+.pic { height: 1080px; overflow: hidden; border-right: 10px solid var(--ink); background: #FFF1D6; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mini { width: 280px; height: 302px; margin-bottom: -10px; }
+.mini svg { width: 100%; height: 100%; display: block; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 60px 56px; overflow: hidden; }
+
+.slide.solo { grid-template-columns: 1fr; }
+.slide.solo .text { align-items: center; text-align: center; padding: 60px 120px; }
+.slide.solo .kicker { align-self: center; }
+.slide.app { background: var(--app); color: #fff; }
+.slide.app .kicker { background: var(--paper); color: var(--ink); }
+.slide.app em { color: #FFD58A; }
+
+.kicker { align-self: flex-start; padding: 16px 32px; border-radius: 40px; background: var(--ink); color: #fff; font: 800 58px/1.15 var(--f); }
+.title { font: 900 120px/1.02 var(--f); letter-spacing: -.03em; }
+.title em, .big em, .lista em { font-style: normal; color: var(--accent); }
+.big { font: 900 96px/1.06 var(--f); letter-spacing: -.02em; }
+.ref { font: 900 88px/1 var(--f); color: var(--accent); }
+.lista { font: 900 88px/1.15 var(--f); letter-spacing: -.02em; display: flex; flex-direction: column; gap: 30px; }
+.slide.solo .big { font-size: 120px; }
+
+.slide.active .text > * { animation: up .7s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+.notes { display: none; }
+.progress { position: fixed; left: 0; bottom: 0; height: 8px; background: var(--accent); z-index: 1000; transition: width .5s var(--ease); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- 1 · PORTADA -->
+<section class="slide una">
+  <div class="pic"><img src="img/01_portada.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Cristo, nuestra vida</div>
+    <div class="title">Los 8 <em>escalones</em></div>
+    <div class="ref">Mateo 5:3-10</div>
+  </div>
+  <aside class="notes">
+
+  </aside>
+</section>
+
+<!-- 2 · INTRODUCCIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/02_intro.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Introducción</div>
+    <div class="big">Subir es <em>parecernos</em> a Cristo</div>
+  </div>
+  <aside class="notes">
+<h3>Introducción</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una escalera (o 8 cajas apiladas) vacía en la plataforma.</p></div>
+<p>Cuando Jesús subió al monte, lo primero que dijo no fue "felices los fuertes" ni "felices los que tienen todo resuelto". Dijo: <strong>"felices los pobres"</strong>.</p>
+<p>Las ocho bienaventuranzas parecen frases sueltas, pero leídas juntas muestran un camino, como una escalera.</p>
+<p><strong>Aclaración honesta:</strong> Mateo no dice que sean etapas en orden obligatorio. Es una forma de leerlas que el propio texto permite.</p>
+<p>Esta noche vamos a ir subiendo, y en cada escalón vamos a dejar un objeto.</p>
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Subir la escalera no es volvernos "mejores cristianos". Es <strong style="color:#f0c040">parecernos a Cristo</strong>, que Él sea nuestra vida.</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 1 -->
+<section class="slide una">
+  <div class="pic"><img src="img/03_esc1.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">1</text><rect x="170" y="820" width="110" height="210" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M81.0,815 L149.0,815 L115.0,885 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 1</div>
+    <div class="title">Manos <em>vacías</em></div>
+    <div class="big"><em>Pobres</em>: el que mendiga</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 1 · Manos vacías</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> un plato vacío.</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los pobres en espíritu</u>, porque <u>de ellos es el reino de los cielos.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:3</span></p></div>
+<p><strong>"Pobres"</strong>: no es "el que tiene poco", es <strong>el mendigo</strong>, el que depende por completo de lo que otro le dé.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Mas el publicano, estando lejos, no quería ni aun alzar los ojos al cielo, sino que se golpeaba el pecho, diciendo: <u>Dios, sé propicio a mí, pecador.</u>"</p><p><span style="color:#e05555;font-weight:800">Lucas 18:13</span></p></div>
+<p>Es el escalón más importante. Si nos sentimos ricos espiritualmente, sentimos que ya no necesitamos a Jesús.</p>
+<p>El fariseo llegó con la lista de sus obras; el publicano llegó con el plato vacío.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 1 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 1</div>
+    <div class="big">¿Con el plato <em>vacío</em> o con la lista de lo que hicimos?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Venimos a Dios con el plato vacío o con la lista de lo que hicimos?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 1 → 2 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">Cuando reconocemos que no tenemos nada, nos vemos como <em>realmente somos</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Cuando reconocemos que no tenemos nada, nos vemos como realmente somos…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 2 -->
+<section class="slide una">
+  <div class="pic"><img src="img/05_esc2.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">2</text><rect x="280" y="715" width="110" height="315" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M191.0,710 L259.0,710 L225.0,780 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 2</div>
+    <div class="title">Frente al <em>espejo</em></div>
+    <div class="big"><em>Lloran</em>: llanto de duelo</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 2 · Frente al espejo</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> un espejo.</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los que lloran</u>, porque ellos <u>recibirán consolación.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:4</span></p></div>
+<p><strong>"Lloran"</strong>: es el llanto de duelo, el que se llora por un muerto. No es una tristeza pasajera.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Porque si alguno es oidor de la palabra pero no hacedor de ella, éste es semejante al hombre que <u>considera en un espejo su rostro natural.</u> Porque él se considera a sí mismo, y se va, y <u>luego olvida cómo era.</u>"</p><p><span style="color:#e05555;font-weight:800">Santiago 1:23-24</span></p></div>
+<p>La Palabra funciona como un espejo que nos muestra nuestro pecado.</p>
+<p>Ante eso no hacemos fiesta ni miramos para otro lado: nos quebramos de rodillas.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 2 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 2</div>
+    <div class="big">Lo que Dios nos muestra merece <em>lágrimas</em></div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>Necesitamos dejar de mirarnos en el espejo y olvidarnos enseguida. Lo que Dios nos muestra merece lágrimas, y Él promete consuelo.</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 2 → 3 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">El que lloró por su pecado ya no puede mirar a nadie <em>desde arriba</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>El que lloró por su propio pecado ya no puede mirar a nadie desde arriba…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 3 -->
+<section class="slide una">
+  <div class="pic"><img src="img/08_esc3.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">3</text><rect x="390" y="610" width="110" height="420" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M301.0,605 L369.0,605 L335.0,675 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 3</div>
+    <div class="title">Fuerza bajo <em>control</em></div>
+    <div class="big"><em>Mansos</em>: como el caballo domado</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 3 · Fuerza bajo control</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una rienda o freno de caballo (o una correa).</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los mansos</u>, porque ellos <u>recibirán la tierra por heredad.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:5</span></p></div>
+<p><strong>"Mansos"</strong>: se usaba para el animal domado. <strong>No es debilidad, es fuerza bajo control.</strong></p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Llevad mi yugo sobre vosotros, y <u>aprended de mí, que soy manso y humilde de corazón</u>; y hallaréis descanso para vuestras almas."</p><p><span style="color:#e05555;font-weight:800">Mateo 11:29</span></p></div>
+<p>El caballo sigue siendo fuerte, pero ahora obedece la rienda.</p>
+<p>Jesús usa la misma palabra para describirse a sí mismo, y la imagen del yugo es la del animal que acepta ser guiado.</p>
+<p>Al reconocer nuestra necesidad se va la arrogancia: nadie es superior a nadie.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 3 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 3</div>
+    <div class="big">¿Quién tiene la <em>rienda</em> de nuestro carácter?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Quién tiene la rienda de nuestro carácter, nuestras reacciones y nuestra lengua en casa?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 3 → 4 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">Cuando dejamos de pelear por tener razón, aparece otra cosa: <em>hambre</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Cuando dejamos de pelear por tener razón, aparece otra cosa: hambre…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 4 -->
+<section class="slide una">
+  <div class="pic"><img src="img/11_esc4.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">4</text><rect x="500" y="505" width="110" height="525" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M411.0,500 L479.0,500 L445.0,570 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 4</div>
+    <div class="title">Sed de <em>Él</em></div>
+    <div class="big"><em>Justicia</em>: estar bien con Dios</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 4 · Sed de Él</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una botella de agua vacía.</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los que tienen hambre y sed de justicia</u>, porque ellos <u>serán saciados.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:6</span></p></div>
+<p><strong>"Justicia"</strong>: estar bien con Dios. Una justicia que viene de Él, no que sale de nosotros.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"y ser hallado en él, <u>no teniendo mi propia justicia</u>, que es por la ley, sino la que es por la fe de Cristo, <u>la justicia que es de Dios por la fe</u>;"</p><p><span style="color:#e05555;font-weight:800">Filipenses 3:9</span></p></div>
+<p>No es un gusto, es una necesidad vital, como el agua.</p>
+<p>Pablo tenía "su propia justicia" y la soltó para recibir la de Cristo. Tenemos sed de una justicia que nunca podríamos fabricar.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 4 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 4</div>
+    <div class="big">¿Hambre de <em>Dios</em> o de que las cosas nos salgan bien?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Tenemos hambre de Dios o solo de que las cosas nos salgan bien?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 4 → 5 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">Desde acá, lo que recibí empieza a salir hacia <em>los demás</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Hasta acá todo pasó entre Dios y yo. Desde el escalón 5, lo que recibí empieza a salir hacia los demás…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 5 -->
+<section class="slide una">
+  <div class="pic"><img src="img/14_esc5.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">5</text><rect x="610" y="400" width="110" height="630" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M521.0,395 L589.0,395 L555.0,465 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 5</div>
+    <div class="title">Lo que recibí, lo <em>doy</em></div>
+    <div class="big"><em>Misericordia</em> que actúa</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 5 · Lo que recibí, lo doy</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una curita.</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los misericordiosos</u>, porque ellos <u>alcanzarán misericordia.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:7</span></p></div>
+<p><strong>"Misericordiosos"</strong>: la misericordia que <strong>actúa</strong>, no la que solo siente lástima.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"¿No debías tú también tener misericordia de tu consiervo, <u>como yo tuve misericordia de ti?</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 18:33</span></p></div>
+<p>El siervo de la parábola recibió el perdón de una deuda enorme y no quiso perdonar una chica.</p>
+<p>Si Dios fue paciente con nosotros, nuestro trato con los demás cambia.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 5 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 5</div>
+    <div class="big">¿Con quién necesitamos ser la <em>curita</em> y no la herida?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Con quién en nuestra familia necesitamos ser la curita y no la herida?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 5 → 6 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">La misericordia hacia afuera empieza a limpiar algo <em>adentro</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>La misericordia hacia afuera empieza a limpiar algo adentro…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 6 -->
+<section class="slide una">
+  <div class="pic"><img src="img/17_esc6.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">6</text><rect x="720" y="295" width="110" height="735" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M631.0,290 L699.0,290 L665.0,360 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 6</div>
+    <div class="title">Sin <em>mezcla</em></div>
+    <div class="big"><em>Limpio</em>: puro, sin mezcla</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 6 · Sin mezcla</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> dos vasos, uno con agua turbia y otro con agua limpia.</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los de limpio corazón</u>, porque ellos <u>verán a Dios.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:8</span></p></div>
+<p><strong>"Limpio"</strong>: limpio, puro, <strong>sin mezcla</strong>.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"<u>Crea en mí, oh Dios, un corazón limpio</u>, Y renueva un espíritu recto dentro de mí."</p><p><span style="color:#e05555;font-weight:800">Salmo 51:10</span></p></div>
+<p>David no pide "limpiá un poco el que tengo": pide que Dios <strong>cree</strong> uno nuevo.</p>
+<p>Cuanto más entra la justicia de Cristo, más se va el egoísmo y más se limpian las intenciones. <em>(Esto último es inferencia, no está dicho así en el texto.)</em></p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 6 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 6</div>
+    <div class="big">¿Con el corazón <em>limpio</em> o con ganas de quedar bien?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Hacemos lo correcto con el corazón limpio, o mezclado con las ganas de quedar bien?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 6 → 7 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">Un corazón limpio no se queda quieto ante <em>lo roto</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Un corazón limpio no se queda quieto ante lo roto…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 7 -->
+<section class="slide una">
+  <div class="pic"><img src="img/20_esc7.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">7</text><rect x="830" y="190" width="110" height="840" fill="#ffffff" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path d="M741.0,185 L809.0,185 L775.0,255 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 7</div>
+    <div class="title">Coser lo <em>roto</em></div>
+    <div class="big"><em>Pacificadores</em>: los que hacen la paz</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 7 · Coser lo roto</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> aguja e hilo (o una tela rota a medio coser).</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los pacificadores</u>, porque ellos <u>serán llamados hijos de Dios.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:9</span></p></div>
+<p><strong>"Pacificadores"</strong>: <strong>hacedores</strong> de paz. No el que es tranquilo, sino el que trabaja para reconciliar.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Y todo esto proviene de Dios, quien <u>nos reconcilió consigo mismo por Cristo; y nos dio el ministerio de la reconciliación</u>;"</p><p><span style="color:#e05555;font-weight:800">2 Corintios 5:18</span></p></div>
+<p>Primero Dios cosió lo que estaba roto entre Él y nosotros, y después nos dio la aguja.</p>
+<p>Por eso se los llama "hijos de Dios": hacen lo mismo que hace el Padre.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 7 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 7</div>
+    <div class="big">¿Qué relación rota nos toca empezar a <em>coser</em>?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Qué relación rota en casa o en la iglesia nos toca empezar a coser esta semana?</p></div>
+  </aside>
+</section>
+
+<!-- PUENTE 7 → 8 -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="big">Cuando alguien se parece tanto a Cristo, la oscuridad lo <em>nota</em>…</div>
+  </div>
+  <aside class="notes">
+<div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;color:#f5e8a0"><p>Y cuando alguien se parece tanto a Cristo, la oscuridad lo nota…</p></div>
+  </aside>
+</section>
+
+<!-- ESCALÓN 8 -->
+<section class="slide una">
+  <div class="pic"><img src="img/23_esc8.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#D9822B" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#ffffff">8</text><path d="M851.0,80 L919.0,80 L885.0,150 Z" fill="#161616"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Escalón 8</div>
+    <div class="title">Luz que <em>molesta</em></div>
+    <div class="big"><em>Por causa</em> de la justicia</div>
+  </div>
+  <aside class="notes">
+<h3>Escalón 8 · Luz que molesta</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una vela encendida (con la luz del templo baja, si se puede).</p></div>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Bienaventurados <u>los que padecen persecución por causa de la justicia</u>, porque <u>de ellos es el reino de los cielos.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:10</span></p></div>
+<p><strong>"Padecen persecución"</strong>: ser perseguidos, acosados; que alguien corra detrás de nosotros para alcanzarnos.</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"<u>Vosotros sois la luz del mundo</u>; una ciudad asentada sobre un monte <u>no se puede esconder.</u>"</p><p><span style="color:#e05555;font-weight:800">Mateo 5:14</span></p></div>
+<p>Cuando reflejamos a Cristo, la oscuridad choca contra nosotros. No por ser molestos, sino <strong>por causa de la justicia</strong>.</p>
+<p>Jesús no nos dice que escondamos la luz para evitar problemas, sino que una luz verdadera no se puede esconder.</p>
+  </aside>
+</section>
+
+<!-- APLICACIÓN 8 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación · Escalón 8</div>
+    <div class="big">¿Dejamos que nuestra <em>luz</em> se note, aunque cueste?</div>
+  </div>
+  <aside class="notes">
+<h3>Aplicación</h3>
+<div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0"><p>¿Estamos dispuestos a que nuestra luz se note, aunque cueste?</p></div>
+  </aside>
+</section>
+
+<!-- CONCLUSIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/25_conclusion.jpg" alt=""></div>
+  <div class="text">
+    <div class="mini"><svg viewBox="0 0 1000 1080" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="925" width="110" height="105" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="115.0" y="1003" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">1</text><path transform="translate(115.0,855)" d="M-60,40 L-60,-30 L-30,0 L0,-50 L30,0 L60,-30 L60,40 Z" fill="#E8B23A" stroke="#161616" stroke-width="7" stroke-linejoin="round"/><rect x="170" y="820" width="110" height="210" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="225.0" y="898" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">2</text><rect x="280" y="715" width="110" height="315" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="335.0" y="793" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">3</text><rect x="390" y="610" width="110" height="420" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="445.0" y="688" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">4</text><rect x="500" y="505" width="110" height="525" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="555.0" y="583" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">5</text><rect x="610" y="400" width="110" height="630" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="665.0" y="478" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">6</text><rect x="720" y="295" width="110" height="735" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="775.0" y="373" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">7</text><rect x="830" y="190" width="110" height="840" fill="#F2D79B" stroke="#161616" stroke-width="8"/><text x="885.0" y="268" text-anchor="middle" font-family="Montserrat, Arial" font-weight="900" font-size="64" fill="#161616">8</text><path transform="translate(885.0,120)" d="M-60,40 L-60,-30 L-30,0 L0,-50 L30,0 L60,-30 L60,40 Z" fill="#E8B23A" stroke="#161616" stroke-width="7" stroke-linejoin="round"/><line x1="20" y1="1034" x2="980" y2="1034" stroke="#161616" stroke-width="10"/></svg></div>
+    <div class="kicker">Conclusión</div>
+    <div class="title">El <em>1</em> y el <em>8</em></div>
+    <div class="big">De ellos <em>es</em> el reino</div>
+  </div>
+  <aside class="notes">
+<h3>Conclusión · El escalón 1 y el 8</h3>
+<div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Objeto:</span> una corona (o un cartel "ES el reino") que se pone en el escalón 1 <strong>y</strong> en el 8.</p></div>
+<p>Del escalón 2 al 7, todas las promesas están en <strong>futuro</strong>: recibirán, serán saciados, verán a Dios, serán llamados hijos.</p>
+<p>El 1 y el 8 dicen exactamente lo mismo y en <strong>presente</strong>: "de ellos <strong>es</strong> el reino de los cielos".</p>
+<p>El misionero que entrega su vida está en el escalón 8. El ladrón en la cruz no tenía ni una obra a su favor y apenas llegó al escalón 1:</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Y dijo a Jesús: <u>Acuérdate de mí cuando vengas en tu reino.</u> Entonces Jesús le dijo: De cierto te digo que <u>hoy estarás conmigo en el paraíso.</u>"</p><p><span style="color:#e05555;font-weight:800">Lucas 23:42-43</span></p></div>
+<p><em>(Inferencia: el texto dice "paraíso", no "el mismo reino". Pero el ladrón pidió entrar al reino y Jesús le dijo que sí.)</em></p>
+<p><strong>La escalera llena es el retrato de Jesús</strong>, el manso que vimos en el escalón 3. No subimos para ganarnos el reino. Subimos porque Cristo está siendo formado en nosotros:</p>
+<div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0"><p>"Hijitos míos, por quienes vuelvo a sufrir dolores de parto, <u>hasta que Cristo sea formado en vosotros</u>"</p><p><span style="color:#e05555;font-weight:800">Gálatas 4:19</span></p></div>
+  </aside>
+</section>
+
+<!-- LLAMADO -->
+<section class="slide solo ">
+  <div class="text">
+    <div class="kicker">Llamado</div>
+    <div class="big">Volver al <em>escalón 1</em></div>
+    <div class="lista"><div>"Dios, sé propicio a mí, pecador"</div></div>
+  </div>
+  <aside class="notes">
+<h3>Llamado</h3>
+<p>Si hoy nos sentimos perdidos dentro de la iglesia, quizás necesitamos bajar un par de escalones y volver al primero: el plato vacío.</p>
+<p>No perdemos la recompensa, porque Cristo ya la ganó por nosotros.</p>
+<div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#e0c0ff"><p>Esta noche todos, y yo primero, podemos volver al escalón 1 y decir como el publicano: <em>"Dios, sé propicio a mí, pecador."</em></p></div>
+  </aside>
+</section>
+
+</main>
+</div>
+
+<script>
+/* Teclado (flechas, espacio, PageUp/Down de clickers), rueda, swipe, clic. */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.setupScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+    setupScale() {
+        const fit = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+            if (e.key === 'f') document.documentElement.requestFullscreen?.();
+        });
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        // Renuevo Presenter controla el deck cambiando #N (desde 1).
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (Number.isFinite(n) && n - 1 !== this.current) this.show(n - 1);
+        });
+        document.querySelector('.deck-viewport').addEventListener('click', e => this.show(this.current + (e.clientX > innerWidth / 3 ? 1 : -1)));
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((x, j) => x.classList.toggle('active', j === this.current));
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
