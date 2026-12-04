@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller 3 · Orar en voz alta</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:#0f0f0f; --bg2:#1a1a1a; --text:#f0f0f0; --muted:#999;
+    --red:#e05555; --red-bg:#2a1212; --green:#5DBE2C; --green-bg:#0e1f09;
+    --gold:#f0c040; --gold-bg:#1e1800; --accent:#5DBE2C; --border:#333; --nav-h:64px;
+  }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,serif; font-size:22px; line-height:1.7; padding-top:calc(var(--nav-h) + 12px); }
+  nav { position:fixed; top:0; left:0; right:0; height:var(--nav-h); background:#111; border-bottom:2px solid var(--accent); display:flex; align-items:center; gap:6px; padding:0 16px; z-index:100; overflow-x:auto; }
+  nav a { display:inline-block; padding:7px 16px; border-radius:6px; background:#222; color:#ccc; text-decoration:none; font-family:Arial,sans-serif; font-size:15px; font-weight:700; white-space:nowrap; border:1px solid #333; }
+  nav a:hover, nav a.active { background:var(--accent); color:#000; border-color:var(--accent); }
+  nav a.home { background:#000; color:var(--accent); border-color:var(--accent); }
+  section { max-width:900px; margin:0 auto 60px; padding:0 24px; scroll-margin-top:calc(var(--nav-h) + 20px); }
+  .header-card { background:var(--bg2); border-left:6px solid var(--accent); border-radius:8px; padding:28px 32px; margin-bottom:36px; }
+  .header-card .label { font-family:Arial,sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .header-card h1 { font-size:2.2rem; font-weight:normal; color:#fff; margin-bottom:6px; }
+  .header-card .meta { font-family:Arial,sans-serif; font-size:15px; color:var(--muted); }
+  .sec-title { font-family:Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .verse { background:var(--red-bg); border-left:5px solid var(--red); border-radius:6px; padding:20px 26px; margin:20px 0; font-size:1.2em; line-height:1.6; color:#f5d0d0; }
+  .verse u { text-decoration-color:var(--red); text-decoration-thickness:2px; text-underline-offset:4px; color:#fff; }
+  .verse .ref { display:block; margin-top:10px; font-family:Arial,sans-serif; font-size:.65em; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+  .idea { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 26px; margin:24px 0; font-size:1.15em; font-style:italic; color:#cdf0b8; }
+  .idea .idea-label, .aplicacion .apl-label, .llamado .ll-label { font-family:Arial,sans-serif; font-size:.6em; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--green); margin-bottom:8px; font-style:normal; }
+  .term { font-weight:700; text-decoration:underline; color:#ddd; }
+  .term-def { color:var(--muted); font-style:italic; }
+  .punto-title { font-size:1.55rem; font-weight:bold; color:#fff; margin:32px 0 20px; padding:14px 20px; background:#222; border-radius:6px; border-left:5px solid var(--accent); }
+  .punto-num { color:var(--accent); margin-right:10px; }
+  .sub-label { font-family:Arial,sans-serif; font-size:.85em; font-weight:700; color:var(--accent); letter-spacing:.1em; margin:22px 0 6px; }
+  .aplicacion { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 24px; margin:28px 0 8px; font-size:1.05em; color:#c8f0b0; }
+  .aplicacion p + p { margin-top:10px; }
+  .pregunta { background:var(--gold-bg); border-left:5px solid var(--gold); border-radius:6px; padding:16px 22px; margin:16px 0; font-size:1.05em; color:#f5e8a0; font-style:italic; }
+  .plain { font-size:1.05em; color:#ddd; margin:14px 0; }
+  .puente { font-family:Arial,sans-serif; font-size:.8em; color:var(--gold); border-top:1px dashed #444; padding-top:12px; margin-top:28px; }
+  .llamado { background:#1e0a2a; border-left:5px solid #b060e0; border-radius:6px; padding:20px 26px; margin-top:24px; font-size:1.05em; color:#e0c0ff; }
+  .llamado .ll-label { color:#b060e0; }
+  table.prac { width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:.8em; margin:16px 0; }
+  table.prac td { border-bottom:1px solid #333; padding:12px 10px; vertical-align:top; }
+  table.prac td:first-child { color:var(--accent); font-weight:700; white-space:nowrap; width:90px; }
+  .guia-bar { background:#000; border:2px solid #fff; padding:16px 22px; margin:10px 0 16px; text-align:center; font-family:Arial,sans-serif; }
+  .guia-bar b { display:block; font-size:1.3em; letter-spacing:.05em; }
+  .guia-bar span { color:#bbb; font-size:.8em; }
+  .bloque { margin-top:26px; }
+  .bloque h3 { font-family:Arial,sans-serif; font-size:.9em; letter-spacing:.08em; color:#6fb6ff; }
+  .bloque .proclama { color:#a9d3ff; margin:6px 0 10px; }
+  .bloque .item { margin:12px 0 0 18px; }
+  .bloque .item b { color:#fff; }
+  .bloque .verse { font-size:.95em; margin:8px 0 0; padding:12px 18px; }
+  .mus { display:inline-block; margin-top:6px; font-size:.92em; color:#9fd0ff; }
+  .nav-hint { font-family:Arial,sans-serif; font-size:13px; color:#555; text-align:center; padding:8px; }
+  @media (max-width:640px) {
+    body { font-size:17px; }
+    section { padding:0 14px; }
+    .header-card { padding:20px; }
+    .header-card h1 { font-size:1.6rem; }
+    .punto-title { font-size:1.25rem; }
+    .verse { padding:14px 16px; }
+    nav a { padding:6px 11px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="../" class="home">☰ Índice</a>
+  <a href="#intro" class="active">Intro</a>
+  <a href="#punto1">1 · Nuestro Padre</a>
+  <a href="#punto2">2 · Con nombre</a>
+  <a href="#punto3">3 · De acuerdo</a>
+  <a href="#conclusion">Conclusión</a>
+  <a href="#practica">Práctica</a>
+  <a href="#guia">Guía miércoles</a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="header-card">
+    <div class="label">Casas de Oración · Taller 3 de 8 · Sábado 5/12</div>
+    <h1>Orar en voz alta</h1>
+    <div class="meta">Jóvenes y adolescentes · Enseñanza 30 min (21:15) + Práctica 35 min (21:45) · Tono: desafiante-reflexivo · RVR1960</div>
+  </div>
+
+  <div class="idea">
+    <div class="idea-label">Hilo conductor</div>
+    Orar en voz alta no es dar un discurso: es hablarle a nuestro Padre, por personas con nombre, y ponernos de acuerdo. Cada punto es una forma de orar que vamos a practicar enseguida.
+  </div>
+
+  <div class="sec-title">Introducción · ~4 min</div>
+  <div class="pregunta">¿Por qué nos cuesta tanto orar en voz alta delante de otros?</div>
+  <p class="plain">Nos da miedo equivocarnos, que suene feo, quedarnos en blanco o que los demás nos juzguen. Es normal: a casi todos nos pasa.</p>
+  <p class="plain">El sábado pasado vimos a la iglesia de Hechos 4:</p>
+  <div class="verse">
+    "Y ellos, habiéndolo oído, <u>alzaron unánimes la voz a Dios</u>, y dijeron: Soberano Señor, tú eres el Dios que hiciste el cielo y la tierra, el mar y todo lo que en ellos hay;"
+    <span class="ref">Hechos 4:24 — RVR1960</span>
+  </div>
+  <p class="plain">Alzaron la voz. Y Pablo le pide a Timoteo que la iglesia ore así, por todos:</p>
+  <div class="verse">
+    "Exhorto ante todo, a que se hagan <u>rogativas, oraciones, peticiones y acciones de gracias</u>, por todos los hombres;"
+    <span class="ref">1 Timoteo 2:1 — RVR1960</span>
+  </div>
+  <p class="plain">Hoy aprendemos a alzar la voz sin miedo. Y en un rato lo hacemos juntos.</p>
+</section>
+
+<!-- PUNTO 1 -->
+<section id="punto1">
+  <div class="sec-title">Punto 1 de 3 · ~8 min · En el turno: oraciones relámpago</div>
+  <div class="punto-title"><span class="punto-num">1.</span>Hablamos con nuestro Padre</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    No oramos para el público: le hablamos a Dios, y Él es nuestro Padre.
+  </div>
+
+  <div class="sub-label">a. Hijos, no esclavos</div>
+  <div class="verse">
+    "Pues no habéis recibido el espíritu de esclavitud para estar otra vez en temor, sino que habéis recibido el espíritu de adopción, por el cual <u>clamamos: ¡Abba, Padre!</u>"
+    <span class="ref">Romanos 8:15 — RVR1960</span>
+  </div>
+  <p class="plain"><span class="term">Clamamos</span> <span class="term-def">(κράζω, krázō) — gritar, decir en voz alta.</span> No es un murmullo con vergüenza: es la voz de un hijo que le habla a su papá.</p>
+  <p class="plain">El miedo a orar en voz alta casi siempre es miedo a lo que piensen los demás. Pero no le estamos hablando a los demás: le estamos hablando a nuestro Padre.</p>
+
+  <div class="sub-label">b. Cortas y sinceras</div>
+  <p class="plain">Jesús contó de un hombre que oró con una sola frase:</p>
+  <div class="verse">
+    "Mas el publicano, estando lejos, no quería ni aun alzar los ojos al cielo, sino que se golpeaba el pecho, diciendo: <u>Dios, sé propicio a mí, pecador.</u>"
+    <span class="ref">Lucas 18:13 — RVR1960</span>
+  </div>
+  <p class="plain">Y Pedro, cuando se hundía en el agua:</p>
+  <div class="verse">
+    "Pero al ver el fuerte viento, tuvo miedo; y comenzando a hundirse, dio voces, diciendo: <u>¡Señor, sálvame!</u>"
+    <span class="ref">Mateo 14:30 — RVR1960</span>
+  </div>
+  <p class="plain">Dos oraciones de una frase, dichas en voz alta. Y Dios las escuchó: Jesús dice que el publicano volvió a su casa justificado (Lc 18:14), y a Pedro lo sacó del agua (Mt 14:31).</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <p>No necesitamos orar lindo: necesitamos orar. Una frase sincera vale más que un discurso armado.</p>
+    <p><b>Esta noche:</b> en el ciclo 1 hacemos <b>oraciones relámpago</b>: una frase de unos 15 segundos, dicha a Dios, el que quiera.</p>
+  </div>
+
+  <p class="puente">Puente → Ya sabemos a quién le hablamos. Ahora: ¿por quién hablamos?</p>
+</section>
+
+<!-- PUNTO 2 -->
+<section id="punto2">
+  <div class="sec-title">Punto 2 de 3 · ~8 min · En el turno: micrófono abierto</div>
+  <div class="punto-title"><span class="punto-num">2.</span>Oramos por otros con nombre</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Interceder es hablarle a Dios a favor de alguien concreto.
+  </div>
+
+  <div class="sub-label">a. Peticiones</div>
+  <p class="plain">En 1 Timoteo 2:1 Pablo usa cuatro palabras para la oración. Una de ellas es "peticiones":</p>
+  <p class="plain"><span class="term">Peticiones</span> <span class="term-def">(ἔντευξις, énteuxis) — acercarse a alguien importante para hablarle a favor de otro.</span> Es lo que hace alguien que va a ver al rey para pedir por un amigo.</p>
+  <p class="plain">Y fíjense por quiénes: "por todos los hombres" (v. 1), "por los reyes y por todos los que están en eminencia" (v. 2). La oración en voz alta de la iglesia no es solo por nosotros.</p>
+
+  <div class="sub-label">b. Un nombre concreto</div>
+  <div class="verse">
+    "Así que Pedro estaba custodiado en la cárcel; pero <u>la iglesia hacía sin cesar oración a Dios por él</u>."
+    <span class="ref">Hechos 12:5 — RVR1960</span>
+  </div>
+  <p class="plain">No oraban "por los presos" en general: oraban por Pedro. Cuando decimos un nombre en voz alta, los demás pueden sumarse, y esa persona deja de ser una idea para ser alguien que cargamos juntos.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <p>Necesitamos orar con nombre y apellido: "Señor, cuida a mi abuela Rosa en el hospital." Y le hablamos a Dios, no le predicamos a los que escuchan.</p>
+    <p><b>Esta noche:</b> en el ciclo 2 abrimos el <b>micrófono</b>: un minuto cada uno, un nombre de nuestra familia y un pedido.</p>
+  </div>
+
+  <p class="puente">Puente → Cuando uno ora en voz alta, ¿qué hacen los demás?</p>
+</section>
+
+<!-- PUNTO 3 -->
+<section id="punto3">
+  <div class="sec-title">Punto 3 de 3 · ~8 min · En el turno: grupos de 3 personas</div>
+  <div class="punto-title"><span class="punto-num">3.</span>Nos ponemos de acuerdo</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Cuando uno ora, los demás no miran: se suman.
+  </div>
+
+  <div class="sub-label">a. Sonar juntos</div>
+  <div class="verse">
+    "Otra vez os digo, que si dos de vosotros <u>se pusieren de acuerdo</u> en la tierra acerca de cualquiera cosa que pidieren, les será hecho por mi Padre que está en los cielos."
+    <span class="ref">Mateo 18:19 — RVR1960</span>
+  </div>
+  <p class="plain"><span class="term">Ponerse de acuerdo</span> <span class="term-def">(συμφωνέω, symphōnéō) — sonar juntos. De ahí viene la palabra "sinfonía".</span> Uno ora y los demás acompañan con un "amén", repitiendo en voz baja o asintiendo. No es uno que habla y los otros que esperan su turno.</p>
+
+  <div class="sub-label">b. Dos o tres</div>
+  <div class="verse">
+    "Porque donde están <u>dos o tres congregados en mi nombre</u>, allí estoy yo en medio de ellos."
+    <span class="ref">Mateo 18:20 — RVR1960</span>
+  </div>
+  <p class="plain">Jesús no pide una multitud. Un grupo chico es el mejor lugar para animarse a orar en voz alta por primera vez: hay menos ojos y más confianza.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <div class="pregunta" style="margin:0 0 10px;">¿Vamos a seguir esperando que ore otro, o vamos a sumar nuestra voz?</div>
+    <p><b>Esta noche:</b> en el ciclo 3 nos juntamos en <b>grupos de 3 personas</b>. Uno ora en voz alta y los otros dos dicen "amén". Después ora el siguiente.</p>
+  </div>
+</section>
+
+<!-- CONCLUSIÓN Y LLAMADO -->
+<section id="conclusion">
+  <div class="sec-title">Conclusión · ~1 min</div>
+  <p class="plain">Le hablamos a nuestro Padre. Oramos por otros con nombre. Nos ponemos de acuerdo. Nadie está obligado a orar en voz alta, pero todos estamos invitados.</p>
+
+  <div class="sec-title" style="margin-top:36px;">Llamado final · ~1 min</div>
+  <div class="llamado">
+    <div class="ll-label">→ Llamado</div>
+    Necesitamos perderle el miedo a nuestra propia voz delante de Dios. Le decimos: "Padre, queremos hablarte sin miedo". Y pasamos a orar juntos, aunque sea con una frase.
+  </div>
+  <div class="pregunta">Ejemplos de una frase: "Padre, gracias porque me escuchas." · "Señor, cuida a mi abuela Rosa en el hospital." · "Danos valentía para hablar de Jesús en la escuela."</div>
+</section>
+
+<!-- PRÁCTICA -->
+<section id="practica">
+  <div class="sec-title">Práctica · Turno "Tú dijiste" en 35 min (21:45–22:20)</div>
+  <table class="prac">
+    <tr><td>21:45 · 5'</td><td><b>Entrada:</b> el líder lee Hechos 4:24 y ora: empezamos mirando a Dios.<br><span class="mus">🎶 Cuán grande es Él + A Dios sea la gloria → 🔁 Santo</span></td></tr>
+    <tr><td>21:50 · 10'</td><td><b>Ciclo 1 · Quién es Él</b> (Sal 145:3 · Jer 32:17): <b>oraciones relámpago</b>, una frase de 15 segundos<br><span class="mus">🎶 Dios de lo imposible · 🎹 fondo · 🔁 coro</span></td></tr>
+    <tr><td>22:00 · 10'</td><td><b>Ciclo 2 · La Palabra en casa</b> (Col 3:16 · Dt 6:6-7): <b>micrófono abierto</b>, 1 minuto cada uno por alguien de su familia<br><span class="mus">🎶 Abre mis ojos · 🎹 fondo · 🔁 coro</span></td></tr>
+    <tr><td>22:10 · 10'</td><td><b>Ciclo 3 · Por Perico</b> (2 Ts 3:1 · Is 55:11): <b>grupos de 3 personas</b>, uno ora y los otros dicen "amén"<br><span class="mus">🎶 Padre nuestro · 🎹 fondo intenso · 🔁 coro "venga tu reino"</span></td></tr>
+    <tr><td>22:20 · 2'</td><td><b>Cierre:</b> cada uno escribe en la guía "mi versículo para orar esta semana" y pasamos a la ministración.<br><span class="mus">🎶 Toma toda mi vida</span></td></tr>
+  </table>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;">Cada ciclo: canción 3' → líder ora con los versículos a y b 2' → oraciones de los presentes 4' → coro 1'. La música no se corta.</p>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="cronograma-05-12.html" style="color:#5DBE2C;">🕗 Programa completo de la noche →</a> · <a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t3/" style="color:#5DBE2C;">📲 Apunte y guía →</a></p>
+  <div class="nav-hint" style="margin-top:60px;">↑ usá los botones del menú para moverte entre secciones · ☰ Índice para ir a otro taller</div>
+</section>
+
+<section id="guia">
+  <div class="sec-title">Guía del miércoles 9/12 · “Alzamos la voz” · 20:30–21:50</div>
+  <table class="prac">
+    <tr><td>20:30</td><td><b>Tiempo libre</b> (mientras van llegando): oran con la guía, nadie dirige.<br><span class="mus">🎹 Piano grabado</span></td></tr>
+    <tr><td>20:50</td><td><b>Adoración + oración de entrada</b> con 1 Timoteo 2:1.<br><span class="mus">🎶 Quiero levantar mis manos → 🔁 Agnus Dei</span></td></tr>
+    <tr><td>21:00</td><td><b>Ciclo 1 · Abba, Padre</b> (Ro 8:15 · He 4:16): oraciones relámpago<br><span class="mus">🎶 Tus cuerdas de amor</span></td></tr>
+    <tr><td>21:15</td><td><b>Ciclo 2 · Con nombre</b> (1 Ti 2:2 · Hch 12:5): micrófono abierto<br><span class="mus">🎶 Te pido la paz</span></td></tr>
+    <tr><td>21:30</td><td><b>Ciclo 3 · De acuerdo</b> (1 Ti 2:3-4 · Mt 18:19): grupos de 3 personas<br><span class="mus">🎶 Que se abra el cielo</span></td></tr>
+    <tr><td>21:45</td><td><b>Cierre:</b> el nombre por el que voy a orar esta semana y cuaderno de pedidos.<br><span class="mus">🎶 Todo a Cristo yo me rindo</span></td></tr>
+  </table>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="cronograma-09-12.html" style="color:#5DBE2C;">🕗 Cronograma del miércoles 9/12 (tabla) →</a> · <a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t3/" style="color:#5DBE2C;">📲 Guía en PDF →</a></p>
+</section>
+
+<script>
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  function updateNav() {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 94) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+</body>
+</html>

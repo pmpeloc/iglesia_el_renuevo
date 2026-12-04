@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#000; }
+  .s { display:none; position:relative; width:1920px; height:1080px; color:#fff; font-family:Montserrat,sans-serif; overflow:hidden; }
+  .s.on { display:block; }
+  .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(8,12,20,.92) 0%, rgba(8,12,20,.78) 38%, rgba(8,12,20,.25) 62%, rgba(8,12,20,0) 78%); }
+  .txt { position:absolute; left:120px; top:0; bottom:0; width:1000px; display:flex; flex-direction:column; justify-content:center; }
+  .kick { font-weight:800; font-size:40px; letter-spacing:.16em; text-transform:uppercase; color:#ffb347; margin-bottom:26px; }
+  h1 { font-weight:900; font-size:118px; line-height:1.02; text-shadow:0 4px 30px rgba(0,0,0,.5); }
+  .num { font-weight:900; font-size:170px; line-height:.9; color:#ffb347; margin-bottom:6px; }
+  .g { color:#7fd65a; }
+  .ref { margin-top:34px; font-weight:700; font-size:52px; color:#f1e6d2; }
+  .sub { margin-top:26px; font-weight:500; font-size:60px; color:#f1e6d2; }
+  .items { margin-top:44px; }
+  .items div { font-weight:800; font-size:66px; line-height:1.15; margin-top:20px; }
+  .items span { display:block; font-weight:600; font-size:44px; color:#f1e6d2; margin-top:4px; }
+  .logos { position:absolute; right:60px; bottom:50px; display:flex; gap:18px; }
+  .logos img { height:84px; background:#fff; border-radius:14px; padding:7px; }
+  .qr { position:absolute; right:110px; top:50%; transform:translateY(-50%); background:#fff; border-radius:32px; padding:34px 34px 22px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .qr img { width:560px; height:560px; display:block; }
+  .qr p { color:#111; font-weight:800; font-size:34px; margin-top:12px; line-height:1.2; }
+  .qr p small { display:block; font-weight:600; font-size:26px; color:#555; }
+  .portada .shade { background:linear-gradient(90deg, rgba(8,12,20,.93) 0%, rgba(8,12,20,.8) 45%, rgba(8,12,20,.55) 100%); }
+  .portada .logos { left:120px; right:auto; }
+  .s { background:#063847; }
+  .s:not(.portada) .bg { left:160px; }
+  .s:not(.portada) .txt { width:860px; }
+  .s:not(.portada) h1 { font-size:106px; }
+  .items div { font-size:60px; }
+</style>
+</head>
+<body>
+
+<section class="s portada"><img class="bg" src="../img/t3_p1_portada.png"><div class="shade"></div>
+  <div class="txt" style="width:960px"><div class="kick">Casas de Oración · Taller 3</div>
+    <h1>Orar en <span class="g">voz alta</span></h1><div class="ref">1 Timoteo 2:1</div></div>
+  <div class="qr"><img src="../../qr_t3.png"><p>Apunte del taller<small>casadeoracion-elrenuevo.netlify.app/t3</small></p></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p2_pedro.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Orar en voz alta</div><div class="num">1</div><h1>Hablamos con nuestro <span class="g">Padre</span></h1></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p3_microfono.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Orar en voz alta</div><div class="num">2</div><h1>Oramos por otros <span class="g">con nombre</span></h1></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p4_tres.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Orar en voz alta</div><div class="num">3</div><h1>Nos ponemos de <span class="g">acuerdo</span></h1></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p5_biblia.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Guía de oración · Hoy</div><h1>TÚ <span class="g">DIJISTE</span></h1><div class="sub">Oramos con lo que Dios ya dijo</div><div class="ref">Hechos 4:24</div></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p6_estrellas.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Bloque 1 · Oraciones relámpago</div><h1>Quién es <span class="g">Él</span></h1>
+    <div class="items"><div>a. Grande<span>Salmo 145:3</span></div><div>b. Nada es difícil para Él<span>Jeremías 32:17</span></div></div></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p7_familia.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Bloque 2 · Micrófono abierto</div><h1>La Palabra <span class="g">en casa</span></h1>
+    <div class="items"><div>a. Hambre de la Palabra<span>Colosenses 3:16</span></div><div>b. Nuestras familias<span>Deuteronomio 6:6-7</span></div></div></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<section class="s"><img class="bg" src="../img/t3_p8_ciudad.png"><div class="shade"></div>
+  <div class="txt"><div class="kick">Bloque 3 · Grupos de 3 personas</div><h1>Por <span class="g">Perico</span></h1>
+    <div class="items"><div>a. Que la Palabra corra<span>2 Tesalonicenses 3:1</span></div><div>b. Que no vuelva vacía<span>Isaías 55:11</span></div></div></div>
+  <div class="logos"><img src="../../sitio/img/raices.png"><img src="../../sitio/img/vastagos.png"></div></section>
+
+<script>
+  const i = parseInt(location.hash.slice(1) || '1', 10) - 1;
+  document.querySelectorAll('.s')[i].classList.add('on');
+</script>
+</body>
+</html>
