@@ -1,4 +1,4 @@
-# Copys · Lanzamiento Casas de Oración (Taller 1, sábado 21/11)
+﻿# Copys · Lanzamiento Casas de Oración (Taller 1, sábado 21/11)
 
 Según la guía de voz de Renuevo Media (voseo, hasta 60 palabras, tono Jóvenes: enérgico y directo).
 
@@ -68,3 +68,27 @@ _«…alzaron unánimes la voz a Dios, y dijeron: Soberano Señor, tú eres el D
 https://casadeoracion-elrenuevo.netlify.app/t2/guia_02-12_tu_dijiste_celular.pdf
 
 Si llegás más tarde, ¡vení igual! Te sumás al bloque que esté en marcha 🙏
+
+## Sábado 12/12 · Raíces y Vástagos
+
+**CASAS DE ORACIÓN | CANTAR LA ORACIÓN**
+
+Este sábado seguimos con Casas de Oración. Vamos a tomar una frase de la Biblia, hacerla oración y cantarla juntos.
+
+Sábado 12/12 · 20:30
+
+Rep. de Siria 255, Perico
+
+Apunte para el celular: https://casadeoracion-elrenuevo.netlify.app/t4/cantar_la_oracion_celular.pdf
+
+## Miércoles 16/12 · Iglesia El Renuevo
+
+**CASA DE ORACIÓN | SU CÁNTICO Y MI ORACIÓN**
+
+Este miércoles nos reunimos como iglesia para cantar, orar con la Palabra y presentar delante de Dios a nuestras familias y a Perico.
+
+Miércoles 16/12 · 20:30 a 22:00
+
+Rep. de Siria 255, Perico
+
+Guía para el celular: https://casadeoracion-elrenuevo.netlify.app/t4/guia_16-12_su_cantico_y_mi_oracion_celular.pdf

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller 4 · Cantar la oración</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg:#0f0f0f; --bg2:#1a1a1a; --text:#f0f0f0; --muted:#999;
+    --red:#e05555; --red-bg:#2a1212; --green:#5DBE2C; --green-bg:#0e1f09;
+    --gold:#f0c040; --gold-bg:#1e1800; --accent:#5DBE2C; --border:#333; --nav-h:64px;
+  }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,serif; font-size:22px; line-height:1.7; padding-top:calc(var(--nav-h) + 12px); }
+  nav { position:fixed; top:0; left:0; right:0; height:var(--nav-h); background:#111; border-bottom:2px solid var(--accent); display:flex; align-items:center; gap:6px; padding:0 16px; z-index:100; overflow-x:auto; }
+  nav a { display:inline-block; padding:7px 16px; border-radius:6px; background:#222; color:#ccc; text-decoration:none; font-family:Arial,sans-serif; font-size:15px; font-weight:700; white-space:nowrap; border:1px solid #333; }
+  nav a:hover, nav a.active { background:var(--accent); color:#000; border-color:var(--accent); }
+  nav a.home { background:#000; color:var(--accent); border-color:var(--accent); }
+  section { max-width:900px; margin:0 auto 60px; padding:0 24px; scroll-margin-top:calc(var(--nav-h) + 20px); }
+  .header-card { background:var(--bg2); border-left:6px solid var(--accent); border-radius:8px; padding:28px 32px; margin-bottom:36px; }
+  .header-card .label { font-family:Arial,sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+  .header-card h1 { font-size:2.2rem; font-weight:normal; color:#fff; margin-bottom:6px; }
+  .header-card .meta { font-family:Arial,sans-serif; font-size:15px; color:var(--muted); }
+  .sec-title { font-family:Arial,sans-serif; font-size:13px; font-weight:700; letter-spacing:.25em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .verse { background:var(--red-bg); border-left:5px solid var(--red); border-radius:6px; padding:20px 26px; margin:20px 0; font-size:1.2em; line-height:1.6; color:#f5d0d0; }
+  .verse u { text-decoration-color:var(--red); text-decoration-thickness:2px; text-underline-offset:4px; color:#fff; }
+  .verse .ref { display:block; margin-top:10px; font-family:Arial,sans-serif; font-size:.65em; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+  .idea { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 26px; margin:24px 0; font-size:1.15em; font-style:italic; color:#cdf0b8; }
+  .idea .idea-label, .aplicacion .apl-label, .llamado .ll-label { font-family:Arial,sans-serif; font-size:.6em; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--green); margin-bottom:8px; font-style:normal; }
+  .term { font-weight:700; text-decoration:underline; color:#ddd; }
+  .term-def { color:var(--muted); font-style:italic; }
+  .punto-title { font-size:1.55rem; font-weight:bold; color:#fff; margin:32px 0 20px; padding:14px 20px; background:#222; border-radius:6px; border-left:5px solid var(--accent); }
+  .punto-num { color:var(--accent); margin-right:10px; }
+  .sub-label { font-family:Arial,sans-serif; font-size:.85em; font-weight:700; color:var(--accent); letter-spacing:.1em; margin:22px 0 6px; }
+  .aplicacion { background:var(--green-bg); border-left:5px solid var(--green); border-radius:6px; padding:18px 24px; margin:28px 0 8px; font-size:1.05em; color:#c8f0b0; }
+  .aplicacion p + p { margin-top:10px; }
+  .pregunta { background:var(--gold-bg); border-left:5px solid var(--gold); border-radius:6px; padding:16px 22px; margin:16px 0; font-size:1.05em; color:#f5e8a0; font-style:italic; }
+  .plain { font-size:1.05em; color:#ddd; margin:14px 0; }
+  .puente { font-family:Arial,sans-serif; font-size:.8em; color:var(--gold); border-top:1px dashed #444; padding-top:12px; margin-top:28px; }
+  .llamado { background:#1e0a2a; border-left:5px solid #b060e0; border-radius:6px; padding:20px 26px; margin-top:24px; font-size:1.05em; color:#e0c0ff; }
+  .llamado .ll-label { color:#b060e0; }
+  table.prac { width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:.8em; margin:16px 0; }
+  table.prac td { border-bottom:1px solid #333; padding:12px 10px; vertical-align:top; }
+  table.prac td:first-child { color:var(--accent); font-weight:700; white-space:nowrap; width:90px; }
+  .guia-bar { background:#000; border:2px solid #fff; padding:16px 22px; margin:10px 0 16px; text-align:center; font-family:Arial,sans-serif; }
+  .guia-bar b { display:block; font-size:1.3em; letter-spacing:.05em; }
+  .guia-bar span { color:#bbb; font-size:.8em; }
+  .bloque { margin-top:26px; }
+  .bloque h3 { font-family:Arial,sans-serif; font-size:.9em; letter-spacing:.08em; color:#6fb6ff; }
+  .bloque .proclama { color:#a9d3ff; margin:6px 0 10px; }
+  .bloque .item { margin:12px 0 0 18px; }
+  .bloque .item b { color:#fff; }
+  .bloque .verse { font-size:.95em; margin:8px 0 0; padding:12px 18px; }
+  .mus { display:inline-block; margin-top:6px; font-size:.92em; color:#9fd0ff; }
+  .nav-hint { font-family:Arial,sans-serif; font-size:13px; color:#555; text-align:center; padding:8px; }
+  @media (max-width:640px) {
+    body { font-size:17px; }
+    section { padding:0 14px; }
+    .header-card { padding:20px; }
+    .header-card h1 { font-size:1.6rem; }
+    .punto-title { font-size:1.25rem; }
+    .verse { padding:14px 16px; }
+    nav a { padding:6px 11px; font-size:13px; }
+  }
+</style>
+
+<nav id="nav">
+  <a href="../" class="home">☰ Índice</a>
+  <a href="#intro" class="active">Intro</a>
+  <a href="#punto1">1 · La Palabra</a>
+  <a href="#punto2">2 · En la noche</a>
+  <a href="#punto3">3 · A una voz</a>
+  <a href="#conclusion">Conclusión</a>
+  <a href="#practica">Práctica</a>
+  <a href="#guia">Guía miércoles</a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="header-card">
+    <div class="label">Casas de Oración · Taller 4 de 8 · Sábado 12/12</div>
+    <h1>Cantar la oración</h1>
+    <div class="meta">Jóvenes y adolescentes · Enseñanza 30 min (21:15) + Práctica 35 min (21:45) · Tono: desafiante-reflexivo · RVR1960</div>
+  </div>
+
+  <div class="idea">
+    <div class="idea-label">Hilo conductor</div>
+    En la Biblia, cantar y orar van juntos. Cantamos la Palabra, cantamos en la noche y cantamos a una voz. Cada punto es una forma de orar cantando que practicamos enseguida.
+  </div>
+
+  <div class="sec-title">Introducción · ~4 min</div>
+  <div class="pregunta">¿Nos dimos cuenta de que muchas de las canciones que cantamos los domingos son oraciones?</div>
+  <p class="plain">Cuando cantamos "Toma toda mi vida" no estamos haciendo un número musical: le estamos hablando a Dios. Eso es orar. El problema es que muchas veces cantamos sin darnos cuenta de lo que decimos, y la oración se nos pasa de largo.</p>
+  <div class="verse">
+    "¿Está alguno entre vosotros afligido? <u>Haga oración</u>. ¿Está alguno alegre? <u>Cante alabanzas</u>."
+    <span class="ref">Santiago 5:13 — RVR1960</span>
+  </div>
+  <p class="plain">Santiago pone la oración y el canto uno al lado del otro. En la Biblia no son dos cosas separadas: el pueblo de Dios oraba cantando.</p>
+  <p class="plain">El sábado pasado aprendimos a alzar la voz. Hoy aprendemos a alzarla cantando. Y no hace falta cantar lindo: hace falta cantarle a Dios.</p>
+</section>
+
+<!-- PUNTO 1 -->
+<section id="punto1">
+  <div class="sec-title">Punto 1 de 3 · ~8 min · Forma 1: cantar un versículo</div>
+  <div class="punto-title"><span class="punto-num">1.</span>Cantamos la Palabra</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Los Salmos son oraciones que se cantaban: usamos las palabras de Dios para cantarle a Dios.
+  </div>
+
+  <div class="sub-label">a. Un libro de oraciones cantadas</div>
+  <p class="plain">El libro más largo de la Biblia es un libro de canciones. Muchos salmos empiezan diciendo "Al músico principal" (por ejemplo, el Salmo 4): eran para cantarse en el templo. Y al final del Salmo 72 dice algo que nos sorprende:</p>
+  <div class="verse">
+    "Aquí terminan <u>las oraciones de David</u>, hijo de Isaí."
+    <span class="ref">Salmo 72:20 — RVR1960</span>
+  </div>
+  <p class="plain">Setenta y dos canciones, y la Biblia las llama "oraciones". Hasta Jesús cantó con sus discípulos antes de ir a la cruz:</p>
+  <div class="verse">
+    "Y cuando <u>hubieron cantado el himno</u>, salieron al monte de los Olivos."
+    <span class="ref">Mateo 26:30 — RVR1960</span>
+  </div>
+  <p class="plain" style="font-size:.9em;color:#aaa;">(El texto no dice qué himno era. Por la costumbre de la Pascua, se cree que cantaron Salmos 113 al 118. Es una inferencia, no está escrito.)</p>
+
+  <div class="sub-label">b. Que la Palabra viva en nosotros</div>
+  <div class="verse">
+    "<u>La palabra de Cristo more en abundancia en vosotros</u>, enseñándoos y exhortándoos unos a otros en toda sabiduría, cantando con gracia en vuestros corazones al Señor con salmos e himnos y cánticos espirituales."
+    <span class="ref">Colosenses 3:16 — RVR1960</span>
+  </div>
+  <p class="plain"><span class="term">More</span> <span class="term-def">→ enoikéō (ἐνοικέω) — vivir adentro de una casa, habitar.</span> La Palabra no viene de visita: se queda a vivir. Y Pablo dice cómo: cantando. Lo que cantamos se nos queda pegado. Una canción con la Palabra adentro nos acompaña toda la semana.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <p>Necesitamos cantar con la Biblia abierta, como aprendimos en el taller 2. Si la Palabra vive en nosotros, nuestras canciones se llenan de lo que Dios dijo.</p>
+    <p><b>Primera forma de cantar la oración: cantar un versículo.</b> Una frase de la Biblia, sobre un acorde, repetida hasta que la cantamos de memoria. Esta noche la vamos a usar en los grupos.</p>
+  </div>
+
+  <p class="puente">Puente → Cantar en el templo, con todos contentos, es fácil. ¿Y cuando la estamos pasando mal?</p>
+</section>
+
+<!-- PUNTO 2 -->
+<section id="punto2">
+  <div class="sec-title">Punto 2 de 3 · ~8 min · Forma 2: una frase que se repite</div>
+  <div class="punto-title"><span class="punto-num">2.</span>Cantamos en la noche</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Cantarle a Dios en el peor momento es una oración de fe.
+  </div>
+
+  <div class="sub-label">a. A medianoche</div>
+  <p class="plain">Pablo y Silas estaban en Filipos. Los azotaron con varas, los metieron en el calabozo de más adentro y les sujetaron los pies en el cepo (Hechos 16:23-24). Y en ese lugar:</p>
+  <div class="verse">
+    "Pero a medianoche, <u>orando Pablo y Silas, cantaban himnos a Dios</u>; y los presos los oían."
+    <span class="ref">Hechos 16:25 — RVR1960</span>
+  </div>
+  <p class="plain">Fijémonos: "orando... cantaban". No eran dos actividades: su oración era una canción. Con la espalda lastimada y los pies trabados, le cantaron a Dios. Y los presos los oían. Nuestra oración cantada en medio de la prueba también es un testimonio para los que están alrededor.</p>
+
+  <div class="sub-label">b. Su cántico y mi oración</div>
+  <div class="verse">
+    "Pero de día mandará Jehová su misericordia, Y <u>de noche su cántico estará conmigo, Y mi oración</u> al Dios de mi vida."
+    <span class="ref">Salmo 42:8 — RVR1960</span>
+  </div>
+  <p class="plain">El que escribe este salmo está triste y lejos del templo. Y en su noche hay dos cosas juntas: un cántico y una oración. Además, repite la misma frase tres veces, como un coro (42:5, 42:11 y 43:5):</p>
+  <div class="verse">
+    "¿Por qué te abates, oh alma mía, Y te turbas dentro de mí? <u>Espera en Dios; porque aún he de alabarle</u>, Salvación mía y Dios mío."
+    <span class="ref">Salmo 42:11 — RVR1960</span>
+  </div>
+  <p class="plain">Cuando no sabemos qué decir, una frase que se repite sostiene el corazón. Eso es un coro de oración.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <div class="pregunta" style="margin:0 0 10px;">¿Qué hacemos cuando llega la noche: nos callamos o le cantamos a Dios?</div>
+    <p><b>Segunda forma: una frase que se repite.</b> Una sola línea de oración, como "Te pedimos sanidad sobre lo imposible", que todos repetimos cantando.</p>
+  </div>
+
+  <p class="puente">Puente → Pablo y Silas eran dos. ¿Qué pasa cuando canta toda la iglesia a una voz?</p>
+</section>
+
+<!-- PUNTO 3 -->
+<section id="punto3">
+  <div class="sec-title">Punto 3 de 3 · ~8 min · Forma 3: todos a una voz</div>
+  <div class="punto-title"><span class="punto-num">3.</span>Cantamos a una voz</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea en una frase</div>
+    Cuando cantamos juntos la misma oración, la iglesia se vuelve una sola voz delante de Dios.
+  </div>
+
+  <div class="sub-label">a. La casa se llenó</div>
+  <p class="plain">El día que llevaron el arca al templo de Salomón, los cantores y los músicos se pusieron de acuerdo en una sola frase:</p>
+  <div class="verse">
+    "cuando sonaban, pues, las trompetas, y <u>cantaban todos a una</u>, para alabar y dar gracias a Jehová, y a medida que alzaban la voz con trompetas y címbalos y otros instrumentos de música, y alababan a Jehová, diciendo: Porque él es bueno, porque su misericordia es para siempre; entonces la casa se llenó de una nube, la casa de Jehová."
+    <span class="ref">2 Crónicas 5:13 — RVR1960</span>
+  </div>
+  <p class="plain">No cantaba cada uno lo suyo: cantaban "todos a una", la misma frase. Y Dios llenó la casa con su presencia. Pablo pide lo mismo para la iglesia:</p>
+  <div class="verse">
+    "para que <u>unánimes, a una voz</u>, glorifiquéis al Dios y Padre de nuestro Señor Jesucristo."
+    <span class="ref">Romanos 15:6 — RVR1960</span>
+  </div>
+
+  <div class="sub-label">b. Delante de la batalla</div>
+  <p class="plain">Años después, tres ejércitos venían contra Judá. El rey Josafat oró, y después hizo algo raro: mandó a los cantores adelante.</p>
+  <div class="verse">
+    "Y habido consejo con el pueblo, <u>puso a algunos que cantasen y alabasen a Jehová</u>, vestidos de ornamentos sagrados, mientras salía la gente armada, y que dijesen: Glorificad a Jehová, porque su misericordia es para siempre."
+    <span class="ref">2 Crónicas 20:21 — RVR1960</span>
+  </div>
+  <p class="plain">Y el versículo 22 dice que "cuando comenzaron a entonar cantos de alabanza", Jehová peleó por ellos. Otra vez la misma frase: "su misericordia es para siempre". Cantar juntos también es pelear en oración por nuestra ciudad.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <div class="pregunta" style="margin:0 0 10px;">¿Vamos a cantar solo para escuchar a los músicos, o vamos a sumar nuestra voz?</div>
+    <p><b>Tercera forma: todos a una voz.</b> El mismo canto en la boca de todos. <b>Esta noche</b> nos dividimos en 3 grupos: cada grupo arma su canto con una de estas formas y después lo cantamos todos juntos.</p>
+  </div>
+</section>
+
+<!-- CONCLUSIÓN Y LLAMADO -->
+<section id="conclusion">
+  <div class="sec-title">Conclusión · ~1 min</div>
+  <p class="plain">Cantamos la Palabra. Cantamos en la noche. Cantamos a una voz. Israel cantó "su misericordia es para siempre" en el templo, en la batalla y en el Salmo 136. Esta noche esa frase también va a ser nuestra oración.</p>
+
+  <div class="sec-title" style="margin-top:36px;">Llamado final · ~1 min</div>
+  <div class="llamado">
+    <div class="ll-label">→ Llamado</div>
+    Necesitamos que nuestras canciones vuelvan a ser oraciones. Que cuando cantemos, le estemos hablando a Dios de verdad. Le decimos: "Señor, que lo que cantamos sea lo que te pedimos". Y pasamos a orar cantando.
+  </div>
+  <div class="pregunta">Ejemplos de una frase para cantar: "Abba, Padre, aquí estoy." · "Te pedimos sanidad sobre lo imposible." · "Su misericordia es para siempre."</div>
+</section>
+
+<!-- PRÁCTICA -->
+<section id="practica">
+  <div class="sec-title">Práctica · "Alzamos la voz" cantado en 3 grupos · 35 min (21:45–22:20)</div>
+  <table class="prac">
+    <tr><td>21:45 · 5'</td><td><b>Entrada (todos juntos) · Salmo 136 a dos voces:</b> el líder lee la primera mitad de cada versículo (vv. 1-9) y todos respondemos cantando "porque para siempre es su misericordia".<br><span class="mus">🎶 Cuán grande es Él → 🔁 acorde sostenido para el salmo</span></td></tr>
+    <tr><td>21:50 · 2'</td><td><b>Nos dividimos en 3 grupos iguales</b> (contamos 1-2-3). Cada grupo va con un líder de alabanza y recibe su <b>hoja de grupo</b> (impresa o en el celular desde el QR: una página por grupo, con su bloque de la guía, los pasos y las ideas).<br><span class="mus">🎹 fondo suave</span></td></tr>
+    <tr><td>21:52 · 12'</td><td><b>Trabajo en grupo:</b><br>
+      · 3' leemos los dos versículos del bloque en voz alta y cada uno dice qué frase le llegó.<br>
+      · 6' elegimos UNA frase de oración para todos (no un nombre propio) y le ponemos melodía.<br>
+      · 3' la ensayamos y elegimos quién lee los versículos y quién explica.<br>
+      <span class="mus">🎹 fondo suave · el líder marca el tono</span></td></tr>
+    <tr><td>22:04 · 15'</td><td><b>Puesta en común · 5' por grupo:</b> uno lee los dos versículos, el líder explica en una frase sobre qué es el canto, el grupo lo canta, todos nos sumamos repitiéndolo y terminamos con oraciones cortas sobre esa frase.<br>
+      <b>Grupo 1 · Abba, Padre</b> (Ro 8:15 · He 4:16)<br>
+      <b>Grupo 2 · Con nombre</b> (1 Ti 2:2 · Hch 12:5)<br>
+      <b>Grupo 3 · De acuerdo</b> (1 Ti 2:3-4 · Mt 18:19)<br>
+      <span class="mus">🎹 la banda acompaña cada canto con 2 acordes · 🔁 se repite hasta que todos lo canten</span></td></tr>
+    <tr><td>22:19 · 1'</td><td><b>Cierre:</b> cada uno anota en la guía la frase que se lleva para cantar esta semana, y pasamos a la ministración.<br><span class="mus">🎶 Toma toda mi vida</span></td></tr>
+  </table>
+
+  <div class="sec-title" style="margin-top:30px;">Ideas para los grupos · algo sencillo</div>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.8em;"><b>Tres formas fáciles</b> (son las del taller):<br>
+  1. <b>Cantar el versículo tal cual</b>: una parte corta del versículo, sobre 2 acordes, repetida 4 veces.<br>
+  2. <b>Una frase que se repite</b> (como el Salmo 42): una línea de oración que se canta una y otra vez.<br>
+  3. <b>Pregunta y respuesta</b> (como el Salmo 136): el líder canta una línea distinta cada vez y todos responden siempre con la misma frase.<br>
+  Sirve también tomar la melodía de un coro que ya conocemos y cambiarle la letra por la frase del grupo.</p>
+  <div class="pregunta" style="font-size:.9em;">
+    <b>Grupo 1 · Abba, Padre:</b> "Abba, Padre, ya no tenemos miedo: somos tus hijos" · líder: "Nos acercamos confiadamente…" todos: "…al trono de tu gracia".<br><br>
+    <b>Grupo 2 · Con nombre:</b> "Te pedimos sanidad sobre lo imposible" · "Abre las cárceles, rompe las cadenas" (Pedro, Hch 12) · líder: "Por los enfermos…", "Por los que gobiernan…" todos: "Señor, escúchanos".<br><br>
+    <b>Grupo 3 · De acuerdo:</b> "Que sean salvos, que vengan a ti" · "Nos ponemos de acuerdo por Perico" · líder: "Por nuestros vecinos…", "Por nuestros compañeros…" todos: "Que sean salvos, Señor".
+  </div>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;">Las oraciones van a Dios en "tú". Nadie canta solo si no quiere: el canto es del grupo.</p>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="../t4/hojas_de_grupo_A4.pdf" style="color:#5DBE2C;">👥 Hojas de los 3 grupos (PDF) →</a> · <a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t4/" style="color:#5DBE2C;">📲 Apunte y guía →</a></p>
+  <div class="nav-hint" style="margin-top:60px;">↑ usá los botones del menú para moverte entre secciones · ☰ Índice para ir a otro taller</div>
+</section>
+
+<section id="guia">
+  <div class="sec-title">Guía del miércoles 16/12 · “Su cántico y mi oración” · 20:30–22:00</div>
+  <div class="guia-bar"><b>SU CÁNTICO Y MI ORACIÓN</b><span>Oramos cantando la Palabra, en la noche y a una voz · Salmo 42:8</span></div>
+
+  <div class="bloque">
+    <h3>BLOQUE 1 · SU MISERICORDIA ES PARA SIEMPRE</h3>
+    <p class="proclama">Oramos como hijos, cantando la Palabra.</p>
+    <div class="item"><b>a. Él es bueno:</b> cantamos el Salmo 136 a dos voces.
+      <div class="verse">"Alabad a Jehová, porque él es bueno, <u>Porque para siempre es su misericordia</u>." <span class="ref">Salmo 136:1</span></div></div>
+    <div class="item"><b>b. La Palabra en casa:</b> le pedimos que su Palabra viva en nosotros.
+      <div class="verse">"<u>La palabra de Cristo more en abundancia en vosotros</u>, enseñándoos y exhortándoos unos a otros en toda sabiduría, cantando con gracia en vuestros corazones al Señor con salmos e himnos y cánticos espirituales." <span class="ref">Colosenses 3:16</span></div></div>
+  </div>
+
+  <div class="bloque">
+    <h3>BLOQUE 2 · DE NOCHE SU CÁNTICO</h3>
+    <p class="proclama">Oramos como Iglesia por los que están pasando una noche.</p>
+    <div class="item"><b>a. Los que sufren:</b> enfermos, tristes, solos, con nombre.
+      <div class="verse">"Pero de día mandará Jehová su misericordia, Y <u>de noche su cántico estará conmigo, Y mi oración</u> al Dios de mi vida." <span class="ref">Salmo 42:8</span></div></div>
+    <div class="item"><b>b. Los que nos oyen:</b> que nuestra fe sea testimonio.
+      <div class="verse">"Pero a medianoche, <u>orando Pablo y Silas, cantaban himnos a Dios</u>; y los presos los oían." <span class="ref">Hechos 16:25</span></div></div>
+  </div>
+
+  <div class="bloque">
+    <h3>BLOQUE 3 · A UNA VOZ POR PERICO</h3>
+    <p class="proclama">Oramos como Iglesia, todos a una, por nuestra ciudad.</p>
+    <div class="item"><b>a. Una sola voz:</b> cantamos juntos el mismo coro de oración.
+      <div class="verse">"para que <u>unánimes, a una voz</u>, glorifiquéis al Dios y Padre de nuestro Señor Jesucristo." <span class="ref">Romanos 15:6</span></div></div>
+    <div class="item"><b>b. Que te alaben:</b> por los que todavía no conocen a Jesús en Perico.
+      <div class="verse">"<u>Te alaben los pueblos, oh Dios; Todos los pueblos te alaben.</u>" <span class="ref">Salmo 67:3</span></div></div>
+  </div>
+
+  <table class="prac" style="margin-top:28px;">
+    <tr><td>20:30</td><td><b>Tiempo libre</b> (mientras van llegando): oran con la guía, nadie dirige.<br><span class="mus">🎹 Piano grabado</span></td></tr>
+    <tr><td>20:50</td><td><b>Adoración + Salmo 136 a dos voces</b> (vv. 1-9).<br><span class="mus">🎶 Cuán grande es Él → 🔁 acorde sostenido</span></td></tr>
+    <tr><td>21:00</td><td><b>Bloque 1 · Su misericordia es para siempre</b> (Sal 136:1 · Col 3:16): cantar un versículo<br><span class="mus">🎶 A Dios sea la gloria</span></td></tr>
+    <tr><td>21:15</td><td><b>Bloque 2 · De noche su cántico</b> (Sal 42:8 · Hch 16:25): canto de una frase<br><span class="mus">🎶 Te pido la paz</span></td></tr>
+    <tr><td>21:30</td><td><b>Bloque 3 · A una voz por Perico</b> (Ro 15:6 · Sal 67:3): todos a una voz<br><span class="mus">🎶 Que se abra el cielo</span></td></tr>
+    <tr><td>21:45</td><td><b>Cierre:</b> la frase que voy a cantar esta semana y cuaderno de pedidos.<br><span class="mus">🎶 Todo a Cristo yo me rindo</span></td></tr>
+  </table>
+  <p class="plain" style="font-family:Arial,sans-serif;font-size:.75em;"><a href="musicos.html" style="color:#5DBE2C;">🎵 Músicos →</a> · <a href="../t4/" style="color:#5DBE2C;">📲 Guía en PDF →</a></p>
+</section>
+
+<script>
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  function updateNav() {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 94) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+</body>
+</html>
