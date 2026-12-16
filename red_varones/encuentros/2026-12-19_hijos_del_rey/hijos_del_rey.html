@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Encuentro de Varones - Hijos del Rey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+@page land { size: 11in 8.5in; margin: 0; }
+:root { --bg:#f5f1e8; --ink:#1f2530; --navy:#1b2838; --bronze:#9a7442; --line:#d6cab3; --soft:#ece4d4; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; background:#888; color:var(--ink); font:16px/1.4 'Cormorant Garamond', serif; }
+.page { width:8.5in; height:11in; background:var(--bg); position:relative; overflow:hidden; break-after:page; margin:0 auto; }
+.page.land { page:land; width:11in; height:8.5in; }
+.title { font-family:'Cinzel', serif; font-weight:700; color:var(--navy); letter-spacing:.04em; line-height:1.05; }
+.kicker { font:600 10px Montserrat, sans-serif; letter-spacing:.28em; text-transform:uppercase; color:var(--bronze); }
+.kicker.dark { color:var(--navy); }
+.ref { font:600 13px Montserrat, sans-serif; letter-spacing:.08em; color:var(--bronze); }
+.quote { font-style:italic; }
+.rule { display:flex; align-items:center; justify-content:center; gap:8px; color:var(--bronze); margin:8px auto; }
+.rule:before, .rule:after { content:""; width:60px; height:1px; background:var(--bronze); }
+.rule i { width:7px; height:7px; border:1px solid var(--bronze); transform:rotate(45deg); }
+.note { position:absolute; top:22px; left:0; right:0; text-align:center; font:10px Montserrat, sans-serif; color:#8a8170; }
+.grid { position:absolute; inset:52px 36px 36px; display:grid; border:1px dashed var(--line); }
+.grid > div { border:1px dashed var(--line); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; }
+.emb { mix-blend-mode:multiply; }
+.lines div { border-bottom:1px solid var(--line); height:36px; }
+.foot { position:absolute; bottom:22px; left:0; right:0; text-align:center; font:9px Montserrat, sans-serif; letter-spacing:.25em; text-transform:uppercase; color:#8a8170; }
+.box { border:1px solid var(--line); border-radius:12px; background:#fbf8f2; padding:12px 18px; }
+.box .kicker { font-size:9px; margin-bottom:4px; }
+.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+.steps li { counter-increment:s; position:relative; padding:0 0 0 48px; margin:0 0 14px; font-size:17px; min-height:32px; }
+.steps li:before { content:counter(s); position:absolute; left:0; top:-2px; width:32px; height:32px; border-radius:50%; background:var(--navy); color:#fff; font:600 13px/32px Montserrat, sans-serif; text-align:center; }
+@media print { body { background:none; } .page { margin:0; } }
+</style></head><body>
+
+<!-- 1 · PORTADA -->
+<section class="page">
+  <img src="img/mesa.jpg" style="position:absolute;top:0;left:0;width:100%;height:56%;object-fit:cover">
+  <div style="position:absolute;top:0;left:0;right:0;height:56%;background:linear-gradient(to bottom,transparent 70%,var(--bg))"></div>
+  <div style="position:absolute;top:40px;left:0;right:0;text-align:center"><span class="kicker" style="background:var(--bg);color:var(--navy);padding:9px 20px;border-radius:20px">Tema 4 · Encuentro de varones</span></div>
+  <div style="position:absolute;top:53%;left:60px;right:60px;text-align:center">
+    <div class="title" style="font-size:64px">Hijos del Rey</div>
+    <p class="quote" style="font-size:19px;margin:12px 0 6px">«Mas vosotros sois linaje escogido, real sacerdocio, nación santa, pueblo adquirido por Dios, para que anunciéis las virtudes de aquel que os llamó de las tinieblas a su luz admirable.»</p>
+    <div class="ref">1 PEDRO 2:9</div>
+    <p style="font-size:20px;color:var(--bronze);margin:10px 0 0;font-style:italic">Tu valor no depende de lo que hacés, sino de quién es tu Padre</p>
+    <div class="rule"><i></i></div>
+    <div class="kicker" style="margin:14px 0 12px">En este tema encontrás</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font:12px Montserrat,sans-serif">
+      <span class="chip">2 individuales de mesa</span><span class="chip">Invitación</span><span class="chip">Tarjeta con nombre</span><span class="chip">Tarjetas y tags</span><span class="chip">Tag colgante</span><span class="chip">Marcapáginas</span><span class="chip">Porta-vasos</span><span class="chip">Cinta para servilleta</span><span class="chip">Cartel de bienvenida</span><span class="chip">Dinámica</span><span class="chip">Escudos para recortar</span><span class="chip">Mensaje</span><span class="chip">Cómo montar la mesa</span>
+    </div>
+  </div>
+  <img src="img/logo_r4.png" style="position:absolute;bottom:18px;right:28px;height:34px">
+  <div class="foot">Encuentros de varones · Mesa puesta</div>
+  <style>.chip{border:1px solid var(--line);border-radius:16px;padding:6px 14px;background:#fbf8f2}</style>
+</section>
+
+<!-- 2 · INDIVIDUAL 1 -->
+<section class="page land">
+  <img src="img/corona.jpg" style="position:absolute;top:0;left:0;width:40%;height:100%;object-fit:cover;object-position:22% center">
+  <div style="position:absolute;top:0;left:30%;width:12%;height:100%;background:linear-gradient(to right,transparent,var(--bg))"></div>
+  <div style="position:absolute;top:56px;left:42%;width:28%;text-align:center">
+    <div class="kicker">Encuentro de varones</div>
+    <div class="title" style="font-size:44px;margin-top:8px">Hijos del Rey</div>
+    <div class="rule"><i></i></div>
+    <p class="quote" style="font-size:16px;margin:10px 0 4px">«Mas vosotros sois linaje escogido, real sacerdocio, nación santa, pueblo adquirido por Dios, para que anunciéis las virtudes de aquel que os llamó de las tinieblas a su luz admirable.»</p>
+    <div class="ref">1 PEDRO 2:9</div>
+    <div style="text-align:left;margin-top:26px;font-size:16px">
+      <div style="display:flex;gap:12px;margin-bottom:14px"><b class="n">1</b><div><b class="h">Escogido</b><br>Antes de que hicieras nada, Dios ya te había elegido.</div></div>
+      <div style="display:flex;gap:12px;margin-bottom:14px"><b class="n">2</b><div><b class="h">Adoptado</b><br>No sos un empleado del Rey: sos su hijo y su heredero.</div></div>
+      <div style="display:flex;gap:12px"><b class="n">3</b><div><b class="h">Llamado a dar la cara</b><br>Fuiste sacado de las tinieblas para anunciar sus virtudes.</div></div>
+    </div>
+  </div>
+  <div style="position:absolute;top:64px;bottom:64px;left:72.5%;border-left:1px solid var(--line)"></div>
+  <div style="position:absolute;top:60px;left:75%;width:21%;text-align:center">
+    <p style="font-size:20px;font-weight:500;margin:0 0 36px">¿Qué mentira sobre vos mismo necesitás cambiar hoy por la verdad de Dios?</p>
+    <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p style="font-size:18px;color:var(--bronze);font-style:italic;margin-top:30px">Tu valor no depende de lo que hacés, sino de quién es tu Padre</p>
+  </div>
+  <style>.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:600 12px/28px Montserrat,sans-serif;text-align:center}.h{font:600 13px Montserrat,sans-serif;color:var(--navy);letter-spacing:.03em}</style>
+</section>
+
+<!-- 3 · INDIVIDUAL 2 -->
+<section class="page land">
+  <img src="img/fortaleza.jpg" style="position:absolute;top:0;left:0;width:42%;height:100%;object-fit:cover;object-position:72% center">
+  <div style="position:absolute;top:0;left:32%;width:12%;height:100%;background:linear-gradient(to right,transparent,var(--bg))"></div>
+  <div style="position:absolute;top:54px;left:46%;right:52px;text-align:center">
+    <div class="kicker">Encuentro de varones</div>
+    <div class="title" style="font-size:44px;margin-top:8px">Hijos del Rey</div>
+    <div class="rule"><i></i></div>
+    <p style="font-size:22px;font-weight:500;margin:18px 0 30px">¿Cómo cambiaría tu semana —en casa, en el trabajo— si vivieras como hijo del Rey?</p>
+    <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <p class="quote" style="font-size:17px;margin:30px 0 4px">«Así que ya no eres esclavo, sino hijo; y si hijo, también heredero de Dios por medio de Cristo.»</p>
+    <div class="ref">GÁLATAS 4:7</div>
+    <p style="font-size:19px;color:var(--bronze);font-style:italic;margin-top:12px">Tu herencia no se gana: se recibe por gracia.</p>
+  </div>
+</section>
+
+<!-- 4 · INVITACIONES -->
+<section class="page">
+  <div class="note">Invitaciones · 4 por hoja · recortá por la línea punteada</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="inv"></div><div class="inv"></div><div class="inv"></div><div class="inv"></div>
+  </div>
+</section>
+
+<!-- 5 · TARJETAS CON NOMBRE -->
+<section class="page">
+  <div class="note">Tarjetas con nombre · 8 por hoja · recortá y doblá por la línea de puntos para que se paren</div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)">
+    <div class="nom"></div><div class="nom"></div><div class="nom"></div><div class="nom"></div><div class="nom"></div><div class="nom"></div><div class="nom"></div><div class="nom"></div>
+  </div>
+</section>
+
+<!-- 6 · TARJETAS Y TAGS -->
+<section class="page">
+  <div class="note">Tarjetas de versículo y tags del recuerdito · 12 por hoja</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)">
+    <div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div><div class="tag"></div>
+  </div>
+</section>
+
+<!-- 7 · TAGS COLGANTES -->
+<section class="page">
+  <div class="note">Tags colgantes · 6 por hoja · hacé el agujero en el círculo y pasá un cordel</div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr">
+    <div class="colg"></div><div class="colg"></div><div class="colg"></div><div class="colg"></div><div class="colg"></div><div class="colg"></div>
+  </div>
+</section>
+
+<!-- 8 · MARCAPÁGINAS -->
+<section class="page">
+  <div class="note">Marcapáginas · 4 por hoja</div>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="mp"></div><div class="mp"></div><div class="mp"></div><div class="mp"></div>
+  </div>
+</section>
+
+<!-- 9 · PORTA-VASOS Y CINTAS -->
+<section class="page">
+  <div class="note">Porta-vasos (4) · recortá el círculo · y cintas para servilleta (2): rodeá la servilleta y pegá las puntas</div>
+  <div style="position:absolute;top:60px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;justify-items:center">
+    <div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div>
+  </div>
+  <div style="position:absolute;bottom:60px;left:44px;right:44px;display:grid;gap:16px">
+    <div class="cinta"></div><div class="cinta"></div>
+  </div>
+</section>
+
+<!-- 10 · CARTEL DE BIENVENIDA -->
+<section class="page">
+  <img src="img/corona.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(16,24,34,.88) 0%,rgba(16,24,34,.70) 55%,rgba(16,24,34,.15) 100%)"></div>
+  <div style="position:absolute;inset:40px;border:1px solid rgba(201,163,106,.7);border-radius:10px"></div>
+  <div style="position:absolute;top:170px;left:70px;right:70px;text-align:center;color:#f2ead9">
+    <div class="kicker" style="color:#c9a36a;font-size:13px">Encuentro de varones</div>
+    <div class="title" style="font-size:76px;color:#f2ead9;margin-top:22px">Bienvenido,<br>hijo del Rey</div>
+    <div class="rule" style="margin:22px auto"><i></i></div>
+    <div class="title" style="font-size:30px;color:#c9a36a">Hijos del Rey</div>
+    <p class="quote" style="font-size:22px;margin:22px 40px 6px">«Así que ya no eres esclavo, sino hijo; y si hijo, también heredero de Dios por medio de Cristo.»</p>
+    <div class="ref" style="color:#c9a36a">GÁLATAS 4:7</div>
+  </div>
+</section>
+
+<!-- 11 · DINÁMICA -->
+<section class="page" style="padding:56px 60px">
+  <img src="img/emblema.png" class="emb" style="position:absolute;top:36px;right:56px;width:120px">
+  <div class="kicker">Dinámica · Hijos del Rey</div>
+  <div class="title" style="font-size:44px;margin:8px 0 24px">El escudo del hijo</div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px">
+    <div class="box"><div class="kicker">Objetivo</div><div style="font-size:17px">Que cada hombre recuerde su identidad en Cristo y la declare sobre otro hermano.</div></div>
+    <div class="box"><div class="kicker">Tiempo</div><div style="font-size:17px">15 a 20 minutos</div></div>
+  </div>
+  <div class="box" style="margin-bottom:22px"><div class="kicker">Materiales</div>
+    <ul style="margin:0;padding-left:20px;font-size:17px">
+      <li>Un escudo de cartulina por hombre (están para imprimir en la hoja «Escudos para recortar»)</li>
+      <li>Marcadores negros de punta gruesa</li>
+      <li>Cinta de papel o cordel de yute</li>
+      <li>Música instrumental de fondo</li>
+    </ul></div>
+  <div class="kicker" style="margin-bottom:14px">Paso a paso</div>
+  <ol class="steps">
+    <li>Entregá a cada hombre un escudo de cartulina dividido en tres partes.</li>
+    <li>Pedile que escriba en cada parte una verdad de Dios sobre él: «escogido», «hijo», «perdonado», «heredero» o la que el Señor le ponga en el corazón.</li>
+    <li>Leé en voz alta 1 Pedro 2:9 mientras todos completan su escudo.</li>
+    <li>Formá parejas. Cada uno pone la mano en el hombro de su compañero, lo mira a los ojos y le dice: «Sos hijo del Rey».</li>
+    <li>Invitá a cada uno a leer en voz baja las verdades de su propio escudo y a dar gracias a Dios por ellas.</li>
+    <li>Orá por el grupo pidiendo que cada hombre viva desde su identidad de hijo, y no de esclavo.</li>
+    <li>Cerrá repitiendo juntos: «Así que ya no eres esclavo, sino hijo; y si hijo, también heredero de Dios por medio de Cristo» (Gálatas 4:7).</li>
+  </ol>
+  <div class="box" style="background:var(--soft);border:none;margin-top:6px"><div class="kicker dark">Consejo</div><div style="font-size:17px">Si hay hombres más reservados, alcanza con un apretón de manos firme mientras se dice la frase. Lo importante es la declaración. Cada uno se lleva su escudo a casa.</div></div>
+  <div class="foot">Tema 4 · Hijos del Rey</div>
+</section>
+
+<!-- 12 · ESCUDOS PARA RECORTAR -->
+<section class="page">
+  <div class="note">Escudos para recortar · 2 por hoja · imprimir en cartulina</div>
+  <div style="position:absolute;top:60px;left:40px;right:40px;bottom:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="esc"></div><div class="esc"></div>
+  </div>
+</section>
+
+<!-- 13 · MENSAJE -->
+<section class="page" style="padding:56px 60px">
+  <div class="kicker">Mensaje para compartir · Hijos del Rey</div>
+  <div class="title" style="font-size:36px;margin:8px 0 6px">Sacados de las tinieblas a su luz</div>
+  <div style="font:12px Montserrat,sans-serif;margin-bottom:18px">Lectura: <b>1 Pedro 2:9-10</b></div>
+  <div class="box" style="margin-bottom:20px"><div class="kicker">Contexto</div><div style="font-size:17px">Pedro escribió a creyentes dispersos, que eran rechazados y se sentían extranjeros en el mundo. En lugar de recordarles lo que les faltaba, les recordó quiénes eran a los ojos de Dios: un pueblo escogido, real y amado.</div></div>
+  <div class="pt"><b class="n">1</b><div><h3>Somos escogidos</h3><p>Versículo 9: «Mas vosotros sois linaje escogido». No somos un error ni la suma de nuestros fracasos. Dios nos pensó, nos eligió y nos llamó por nombre antes de que nosotros lo buscáramos.</p></div></div>
+  <div class="pt"><b class="n">2</b><div><h3>Tenemos acceso al Rey</h3><p>Versículo 9: «Real sacerdocio». Como hijos del Rey tenemos acceso a su presencia en todo momento. No hace falta pedir turno ni audiencia para hablar con nuestro Padre: la puerta está abierta.</p></div></div>
+  <div class="pt"><b class="n">3</b><div><h3>Alcanzados por su misericordia</h3><p>Versículo 10: «Que en otro tiempo no habíais alcanzado misericordia, pero ahora habéis alcanzado misericordia». Nuestra historia pasada no define nuestro nombre: la gracia lo hace. Por eso no nos escondemos: somos llamados a dar la cara y anunciar «las virtudes de aquel que os llamó de las tinieblas a su luz admirable» (versículo 9) en casa, en el trabajo y en el barrio.</p></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0">
+    <div class="box"><div class="kicker">Para nuestra vida</div><div style="font-size:16px">¿Qué palabra negativa venimos cargando desde hace años, quizás desde que nos la dijo nuestro propio padre? Esta semana, cada vez que aparezca, necesitamos reemplazarla en voz alta por: «Soy hijo del Rey, escogido y heredero».</div></div>
+    <div class="box"><div class="kicker">Para conversar en la mesa</div><div style="font-size:16px">¿Cuándo fue la primera vez que entendiste que eras hijo de Dios? Compartilo con los de tu mesa.</div></div>
+  </div>
+  <div class="box" style="background:var(--soft);border:none;text-align:center"><div class="kicker dark">Oración</div><div style="font-size:17px;font-style:italic">Padre, gracias porque me escogiste y me hiciste tu hijo. Perdóname por las veces que creí mentiras sobre mí o busqué mi valor en lo que hago. Hoy recibo mi identidad en Cristo. Dame valor para dar la cara por ti y anunciar tus virtudes donde me pongas. Amén.</div></div>
+  <div class="foot">Tema 4 · Hijos del Rey</div>
+  <style>.pt{display:flex;gap:14px;margin-bottom:12px}.pt h3{margin:2px 0 4px;font:600 21px 'Cormorant Garamond',serif;color:var(--navy)}.pt p{margin:0;font-size:17px}.pt .n{flex:none;width:30px;height:30px;line-height:30px}</style>
+</section>
+
+<!-- 14 · CÓMO MONTAR LA MESA -->
+<section class="page">
+  <img src="img/mesa.jpg" style="position:absolute;top:0;left:0;width:100%;height:26%;object-fit:cover">
+  <div style="position:absolute;top:27%;left:56px;right:56px">
+    <div class="kicker">Cómo montar tu mesa</div>
+    <div class="title" style="font-size:36px;margin:6px 0 14px">Hijos del Rey</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="box"><div class="kicker">Lista de compras</div>
+        <div style="font-size:16px;line-height:1.5">☐ Mantel negro o de arpillera<br>☐ Servilletas azul noche o gris oscuro<br>☐ Cordel de yute para atar las servilletas<br>☐ Velas blancas en frascos de vidrio ámbar<br>☐ Tablas o troncos de madera y ramas verdes (olivo o eucalipto)<br>☐ Una corona decorativa de dorado viejo o un cofre de madera para el centro de mesa</div>
+        <div class="kicker" style="margin-top:8px">Colores</div><div style="font-size:16px">Azul noche, negro, madera y bronce, con detalles en dorado viejo.</div></div>
+      <div class="box"><div class="kicker">En cada puesto</div><div style="font-size:16px">Individual con la pregunta · plato y servilleta con su cinta · porta-vasos · tarjeta con el nombre · marcapáginas sobre el plato.</div>
+        <div class="kicker" style="margin-top:10px">Recuerdito</div><div style="font-size:16px">Una bolsita kraft con chocolate amargo o garrapiñada, cerrada con cordel de yute y el tag del tema.</div></div>
+    </div>
+    <div class="kicker" style="margin:16px 0 6px">Orden de la reunión</div>
+    <table style="width:100%;border-collapse:collapse;font-size:15px;background:#fbf8f2">
+      <tr><td><b>Llegada y bienvenida</b></td><td class="t">15 min</td><td>Cartel «Bienvenido, hijo del Rey» en la entrada y tarjeta con el nombre en cada puesto.</td></tr>
+      <tr><td><b>Alabanza</b></td><td class="t">15 min</td><td>Dos o tres canciones sobre ser hijos de Dios.</td></tr>
+      <tr><td><b>Dinámica</b></td><td class="t">20 min</td><td>El escudo del hijo.</td></tr>
+      <tr><td><b>Mensaje</b></td><td class="t">25 min</td><td>Sacados de las tinieblas a su luz.</td></tr>
+      <tr><td><b>Reflexión en el individual</b></td><td class="t">10 min</td><td>Cada hombre responde la pregunta de su individual.</td></tr>
+      <tr><td><b>Oración y recuerdito</b></td><td class="t">15 min</td><td>Se entrega el recuerdito con su tag.</td></tr>
+      <tr><td><b>Compartir y convivencia</b></td><td class="t">—</td><td>Algo para compartir en la mesa.</td></tr>
+    </table>
+  </div>
+  <div class="foot">Tema 4 · Hijos del Rey</div>
+  <style>table td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:top}td.t{font:12px Montserrat,sans-serif;white-space:nowrap}</style>
+</section>
+
+<script>
+// ponytail: las piezas repetidas se llenan desde una plantilla
+const E = '<img src="img/emblema.png" class="emb" style="width:%W%">';
+const V = '«Así que ya no eres esclavo, sino hijo; y si hijo, también heredero de Dios por medio de Cristo.»';
+const fill = (sel, html) => document.querySelectorAll(sel).forEach(d => d.innerHTML = html);
+fill('.inv', `${E.replace('%W%','130px')}
+  <div class="kicker" style="margin-top:6px">Te invitamos al</div>
+  <div class="kicker dark" style="font-size:12px;margin-top:4px">Encuentro de varones</div>
+  <div class="title" style="font-size:36px;margin-top:6px">Hijos del Rey</div><div class="rule"><i></i></div>
+  <p class="quote" style="font-size:14px;margin:4px 10px 2px">${V}</p><div class="ref" style="font-size:11px">GÁLATAS 4:7</div>
+  <div style="text-align:left;font:13px/2 Montserrat,sans-serif;margin-top:14px;width:80%">
+  <b>Fecha:</b> sábado 19 de diciembre<br><b>Hora:</b> 20:30<br><b>Lugar:</b> Iglesia El Renuevo</div>`);
+document.querySelectorAll('.nom').forEach(d => { d.style.padding = '0'; d.style.justifyContent = 'stretch'; d.innerHTML =
+  `<div style="flex:1;border-bottom:1px dotted var(--line);width:100%"></div>
+   <div style="flex:1;display:flex;align-items:center;gap:12px;width:100%;padding:0 18px">${E.replace('%W%','80px')}
+   <div style="flex:1"><div class="title" style="font-size:20px">Bienvenido,<br>hijo del Rey</div>
+   <div style="border-bottom:1px solid var(--ink);margin:18px 0 3px"></div><div class="kicker dark" style="font-size:8px">Nombre</div></div></div>`; });
+fill('.tag', `${E.replace('%W%','70px')}<div class="kicker dark" style="font-size:8px;margin-top:4px">Encuentro de varones</div>
+  <div class="title" style="font-size:20px;margin:4px 0">Hijos del Rey</div>
+  <div class="quote" style="font-size:12px">«Ya no eres esclavo, sino hijo»</div><div class="ref" style="font-size:9px">GÁLATAS 4:7</div>
+  <div style="font:9px Montserrat,sans-serif;margin-top:4px">Fecha: 19/12/2026</div>`);
+document.querySelectorAll('.colg').forEach(d => { d.style.justifyContent = 'flex-start'; d.innerHTML =
+  `<div style="width:22px;height:22px;border:1px solid var(--bronze);border-radius:50%;margin:6px 0 14px"></div>
+   <div class="kicker dark" style="font-size:9px">Encuentro de varones</div>
+   <div class="title" style="font-size:26px;margin:6px 0">Hijos del Rey</div><div class="rule"><i></i></div>
+   <p class="quote" style="font-size:14px;margin:4px 0 2px">${V}</p><div class="ref" style="font-size:10px">GÁLATAS 4:7</div>
+   <div style="margin-top:auto">${E.replace('%W%','150px')}</div>`; });
+document.querySelectorAll('.mp').forEach(d => { d.style.cssText = 'padding:0;justify-content:flex-start;position:relative;overflow:hidden'; d.innerHTML =
+  `<div style="padding:34px 16px 0;position:relative;z-index:1">
+   <div class="kicker dark" style="font-size:8px">Encuentro de varones</div>
+   <div class="title" style="font-size:26px;margin:6px 0">Hijos del Rey</div><div class="rule"><i></i></div>
+   <p class="quote" style="font-size:14px;margin:8px 0 4px">«Mas vosotros sois linaje escogido, real sacerdocio, nación santa, pueblo adquirido por Dios, para que anunciéis las virtudes de aquel que os llamó de las tinieblas a su luz admirable.»</p>
+   <div class="ref" style="font-size:10px">1 PEDRO 2:9</div>
+   <p style="font-size:16px;color:var(--bronze);font-style:italic;margin-top:14px">Tu valor no depende de lo que hacés, sino de quién es tu Padre</p></div>
+   <img src="img/corona.jpg" style="position:absolute;bottom:0;left:0;width:100%;height:42%;object-fit:cover;object-position:center 75%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%)">`; });
+fill('.pv', `<div style="width:3.3in;height:3.3in;border:1px dashed var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center">
+  <div style="width:2.95in;height:2.95in;border:1px solid var(--bronze);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fbf8f2">
+  ${E.replace('%W%','110px')}<div class="title" style="font-size:24px;margin:6px 0 4px">Hijos del Rey</div>
+  <div class="quote" style="font-size:13px;padding:0 26px">«Ya no eres esclavo, sino hijo»</div><div class="ref" style="font-size:9px">GÁLATAS 4:7</div></div></div>`);
+fill('.cinta', `<div style="border:1px dashed var(--line);height:1.05in;background:#fbf8f2;display:flex;align-items:center;justify-content:center;gap:22px">
+  ${E.replace('%W%','70px')}<div class="title" style="font-size:26px">Hijos del Rey</div>
+  <div class="quote" style="font-size:14px">«Ya no eres esclavo, sino hijo; y si hijo, también heredero.»</div><div class="ref" style="font-size:10px">GÁLATAS 4:7</div></div>`);
+fill('.esc', `<svg viewBox="0 0 300 380" style="width:100%;height:100%">
+  <path d="M20 20 H280 V170 C280 280 200 340 150 365 C100 340 20 280 20 170 Z" fill="#fbf8f2" stroke="#1b2838" stroke-width="4"/>
+  <path d="M30 30 H270 V170 C270 272 196 328 150 352 C104 328 30 272 30 170 Z" fill="none" stroke="#9a7442" stroke-width="1.5"/>
+  <line x1="30" y1="135" x2="270" y2="135" stroke="#9a7442" stroke-width="1.5"/>
+  <line x1="150" y1="135" x2="150" y2="250"/><line x1="30" y1="250" x2="270" y2="250" stroke="#9a7442" stroke-width="1.5" stroke="#9a7442" stroke-width="1.5"/>
+  <text x="150" y="70" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="22" fill="#1b2838">HIJO DEL REY</text>
+  <text x="150" y="98" text-anchor="middle" font-family="Montserrat" font-size="9" letter-spacing="2" fill="#9a7442">ESCRIBÍ TU NOMBRE</text>
+  <line x1="70" y1="120" x2="230" y2="120" stroke="#1f2530" stroke-width="1"/>
+  </svg>`);
+</script>
+</body></html>
