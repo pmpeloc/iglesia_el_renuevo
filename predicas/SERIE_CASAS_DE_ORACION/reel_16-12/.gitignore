@@ -1,0 +1,7 @@
+raw/
+frames/
+.hyperframes/
+renders/
+node_modules/
+reel_16-12_meta.mp4
+.transcode-cache/

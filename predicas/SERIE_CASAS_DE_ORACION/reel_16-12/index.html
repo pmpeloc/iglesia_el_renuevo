@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --navy: #081422; --cream: #F6EEDF; --green: #7ED957; --gold: #FFC65C; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; margin: 0; overflow: hidden; background: var(--navy); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: Montserrat, sans-serif; color: #fff; background: var(--navy); }
+      video.bg, .foto { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .foto img { width: 1080px; height: 1920px; object-fit: cover; object-position: 50% 30%; display: block; }
+      /* velo: oscurece el centro-abajo donde va el texto (banda segura 168–1330) */
+      .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,20,34,.35) 0px, rgba(8,20,34,.15) 420px, rgba(8,20,34,.78) 900px, rgba(8,20,34,.9) 1400px, rgba(8,20,34,.6) 1920px); }
+      .txt { position: absolute; left: 80px; right: 80px; top: 640px; height: 690px; display: flex; flex-direction: column; justify-content: flex-end; gap: 30px; }
+      .kicker { font-weight: 800; font-size: 46px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+      .title { font-weight: 900; font-size: 118px; line-height: 1.02; letter-spacing: -.02em; }
+      .huge { font-size: 170px; }
+      .g { color: var(--green); }
+      .verse { font-weight: 800; font-size: 76px; line-height: 1.16; color: var(--cream); }
+      .verse span { display: block; }
+      .ref { font-weight: 800; font-size: 52px; color: var(--gold); }
+      .line { font-weight: 700; font-size: 58px; line-height: 1.2; color: var(--cream); }
+      .pill { align-self: flex-start; background: #E8521A; color: #fff; font-weight: 900; font-size: 66px; padding: 16px 40px; border-radius: 24px; }
+      .logo { position: absolute; left: 80px; top: 230px; width: 150px; height: 150px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31" data-width="1080" data-height="1920">
+      <!-- Videos de fondo (Pexels, licencia libre). Cada uno se superpone 0.5 s al siguiente para el fundido. -->
+      <img id="p1" class="clip bg" src="assets/noche_poster.jpg" alt="" data-start="0" data-duration="4" data-track-index="14" style="z-index:0; position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover" />
+      <video id="v1" class="clip bg" src="assets/noche4k.mp4" muted playsinline data-start="0" data-duration="4" data-track-index="0" style="z-index:1"></video>
+      <video id="v2" class="clip bg" src="assets/biblia.mp4" muted playsinline data-start="3.5" data-duration="6.5" data-track-index="1" style="z-index:2"></video>
+      <video id="v3" class="clip bg" src="assets/iglesia.mp4" muted playsinline data-start="9.5" data-duration="5.5" data-track-index="2" style="z-index:3"></video>
+      <video id="v4" class="clip bg" src="assets/jovenes.mp4" muted playsinline data-start="14.5" data-duration="5.5" data-track-index="3" style="z-index:4"></video>
+      <video id="v5" class="clip bg" src="assets/joven_azul.mp4" muted playsinline data-start="19.5" data-duration="4.37" data-track-index="4" style="z-index:5"></video>
+      <!-- Cierre: foto real de la iglesia (Renuevo Media) -->
+      <div id="f6" class="clip foto" data-start="23.5" data-duration="7.5" data-track-index="5" style="z-index:6"><img id="f6-img" src="assets/foto.jpg" alt="" /></div>
+
+      <div id="veil" class="clip veil" data-start="0" data-duration="31" data-track-index="6" data-track-kind="graphics" style="z-index:10"></div>
+
+      <!-- Textos -->
+      <div id="t1" class="clip txt" data-start="0" data-duration="3.5" data-track-index="7" data-track-kind="graphics" style="z-index:20">
+        <div class="kicker">Hoy · Casa de Oración</div>
+        <div class="title huge">De <span class="g">noche</span>…</div>
+      </div>
+      <div id="t2" class="clip txt" data-start="3.5" data-duration="6" data-track-index="8" data-track-kind="graphics" style="z-index:20">
+        <div class="verse"><span>«…y de noche</span><span>su cántico</span><span>estará conmigo,</span><span>y mi oración</span><span>al <span class="g" style="display:inline">Dios de mi vida</span>.»</span></div>
+        <div class="ref">Salmo 42:8</div>
+      </div>
+      <div id="t3" class="clip txt" data-start="9.5" data-duration="5" data-track-index="9" data-track-kind="graphics" style="z-index:20">
+        <div class="title">Cantamos la <span class="g">Palabra</span></div>
+        <div class="line">«…porque para siempre es su misericordia.»</div>
+        <div class="ref">Salmo 136:1</div>
+      </div>
+      <div id="t4" class="clip txt" data-start="14.5" data-duration="5" data-track-index="10" data-track-kind="graphics" style="z-index:20">
+        <div class="title">Oramos por los que están pasando una <span class="g">noche</span></div>
+      </div>
+      <div id="t5" class="clip txt" data-start="19.5" data-duration="4" data-track-index="11" data-track-kind="graphics" style="z-index:20">
+        <div class="title">A una voz por <span class="g">Perico</span></div>
+      </div>
+      <div id="t6" class="clip txt" data-start="23.5" data-duration="7.5" data-track-index="12" data-track-kind="graphics" style="z-index:20">
+        <div class="kicker">Casa de Oración</div>
+        <div class="title">Su cántico y mi <span class="g">oración</span></div>
+        <div class="pill">Hoy · 20:30 a 22:00</div>
+        <div class="line">Rep. de Siria 255, Perico</div>
+      </div>
+      <img id="logo" class="clip logo" src="assets/logo.png" alt="" data-start="23.5" data-duration="7.5" data-track-index="13" style="z-index:21" />
+
+      <audio id="musica" src="assets/pad.m4a" data-start="0" data-duration="31" data-track-index="20" data-volume="0.7" data-fade-out="2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // fundidos de entrada de cada fondo sobre el anterior
+      [['#v2', 3.5], ['#v3', 9.5], ['#v4', 14.5], ['#v5', 19.5], ['#f6', 23.5]].forEach(([id, t]) => {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.inOut' }, t);
+      });
+      // foto del cierre: zoom lento
+      tl.fromTo('#f6-img', { scale: 1.12 }, { scale: 1.0, duration: 7.5, ease: 'none' }, 23.5);
+
+      // textos: cada línea entra de abajo, escalonado; sale antes del corte
+      // t1 ya está en pantalla en el cuadro 0 (miniatura del Reel): solo sale
+      tl.to('#t1 > *', { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, 3.05);
+      const scenes = [['#t3', 9.5, 5, 0.45], ['#t4', 14.5, 5, 0.4], ['#t5', 19.5, 4, 0.35], ['#t6', 23.5, 7.5, 0.5]];
+      scenes.forEach(([id, t0, d, st]) => {
+        tl.fromTo(id + ' > *', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: st }, t0 + 0.25);
+        if (id !== '#t6') tl.to(id + ' > *', { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, t0 + d - 0.45);
+      });
+      // versículo: frase por frase
+      tl.fromTo('#t2 .verse > span', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.75 }, 3.8);
+      tl.fromTo('#t2 .ref', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.9);
+      tl.to('#t2 > *', { opacity: 0, y: -30, duration: 0.35, ease: 'power2.in' }, 9.05);
+      // logo
+      tl.fromTo('#logo', { opacity: 0 }, { opacity: 1, duration: 0.6 }, 24.2);
+      // pill del horario: pequeño pulso al entrar
+      tl.fromTo('#t6 .pill', { scale: 0.9 }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 24.5);
+
+      window.__timelines['main'] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
