@@ -7,3 +7,6 @@ tmp/
 # Artefactos de HyperFrames (checks, snapshots, cachés)
 .hyperframes/
 .thumbnails/
+
+# Convención Cuyo (Mendoza): vive en su propia rama/repo, no es de El Renuevo
+convencion_cuyo_2026/
