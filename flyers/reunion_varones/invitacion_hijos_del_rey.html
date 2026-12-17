@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Invitación Hijos del Rey</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f5f1e8; --navy:#1b2838; --bronze:#9a7442; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--navy); overflow:hidden; }
+.c { position:relative; overflow:hidden; background:var(--bg); }
+.foto { position:absolute; object-fit:cover; }
+.fade { position:absolute; }
+.txt { position:absolute; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.emb { }
+.kicker { font-family:Montserrat,sans-serif; font-weight:700; letter-spacing:.24em; line-height:1.4; text-transform:uppercase; color:var(--bronze); }
+.title { font-family:Cinzel,serif; font-weight:700; letter-spacing:.03em; line-height:1; }
+.rule { display:flex; align-items:center; gap:16px; color:var(--bronze); }
+.rule:before, .rule:after { content:""; width:120px; height:2px; background:var(--bronze); }
+.rule i { width:16px; height:16px; border:2px solid var(--bronze); transform:rotate(45deg); }
+.quote { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; line-height:1.2; }
+.ref { font-family:Montserrat,sans-serif; font-weight:700; letter-spacing:.1em; color:var(--bronze); }
+.cuando { font-family:Montserrat,sans-serif; font-weight:800; background:var(--navy); color:#fff; border-radius:18px; }
+.donde { font-family:Montserrat,sans-serif; font-weight:700; }
+.cierre { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; color:var(--bronze); }
+.logo { position:absolute; }
+
+/* Vertical 1080×1920 (WhatsApp): fortaleza arriba, texto abajo */
+.v { width:1080px; height:1920px; }
+.v .foto { left:0; top:0; width:1080px; height:860px; object-position:50% 70%; }
+.v .fade { left:0; top:560px; width:1080px; height:300px; background:linear-gradient(to bottom, rgba(245,241,232,0), var(--bg)); }
+.v .txt { left:60px; right:60px; top:690px; gap:22px; }
+.v .emb { width:300px; }
+.v .kicker { font-size:34px; }
+.v .title { font-size:138px; }
+.v .quote { font-size:54px; }
+.v .ref { font-size:34px; }
+.v .cuando { font-size:62px; padding:18px 44px; margin-top:12px; }
+.v .donde { font-size:42px; }
+.v .cierre { font-size:60px; margin-top:6px; }
+.v .logo { right:50px; top:50px; width:110px; }
+
+/* Horizontal 1920×1080 (proyector): fortaleza a la izquierda */
+.h { width:1920px; height:1080px; }
+.h .foto { left:0; top:0; width:760px; height:1080px; object-position:50% 70%; }
+.h .fade { left:560px; top:0; width:200px; height:1080px; background:linear-gradient(to right, rgba(245,241,232,0), var(--bg)); }
+.h .txt { left:760px; right:60px; top:40px; bottom:40px; justify-content:center; gap:16px; }
+.h .emb { width:220px; }
+.h .kicker { font-size:30px; }
+.h .title { font-size:120px; }
+.h .quote { font-size:50px; }
+.h .ref { font-size:36px; }
+.h .cuando { font-size:60px; padding:14px 40px; margin-top:6px; }
+.h .donde { font-size:44px; }
+.h .cierre { font-size:56px; }
+.h .logo { right:40px; bottom:40px; width:96px; }
+</style></head>
+<body>
+<div class="c" id="card">
+  <img class="foto" src="../../red_varones/encuentros/2026-12-19_hijos_del_rey/img/fortaleza.jpg" alt="">
+  <div class="fade"></div>
+  <img class="logo" src="../../logos/LOGO-EL RENUEVO-R-4.png" alt="">
+  <div class="txt">
+    <img class="emb" src="emblema_transparente.png" alt="">
+    <div class="kicker">Te invitamos al<br>encuentro de varones</div>
+    <div class="title">Hijos del Rey</div>
+    <div class="rule"><i></i></div>
+    <div class="quote">«…ya no eres esclavo, sino hijo; y si hijo, también heredero de Dios por medio de Cristo.»</div>
+    <div class="ref">GÁLATAS 4:7</div>
+    <div class="cuando">Sábado 19/12 · 20:30 hs</div>
+    <div class="donde">Iglesia El Renuevo · Rep. de Siria 255, Perico</div>
+    <div class="cierre">¡Te esperamos a la mesa!</div>
+  </div>
+</div>
+<script>document.getElementById('card').classList.add(location.hash === '#h' ? 'h' : 'v');</script>
+</body></html>
