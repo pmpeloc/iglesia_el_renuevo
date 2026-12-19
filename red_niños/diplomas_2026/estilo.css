@@ -1,0 +1,28 @@
+
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Nunito, sans-serif; color: #4a2a17; }
+.hoja { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always;
+  background-size: 100% 100%; }
+.hoja:last-child { page-break-after: auto; }
+.contenido { position: absolute; left: 52mm; right: 52mm; top: 35mm; bottom: 38mm; text-align: center;
+  display: flex; flex-direction: column; align-items: center; }
+.clase img { height: 5.5mm; vertical-align: -1.3mm; margin-right: 1.2mm; }
+.semillitas { height: 17mm; }
+h1 { font: 700 34pt/1 Fredoka, sans-serif; color: #F7763B; letter-spacing: .06em; margin-top: 1mm; }
+.clase { font: 700 12pt Nunito, sans-serif; color: #5DBE2C; margin-top: 1mm; letter-spacing: .03em; }
+.otorga { font: 600 14pt Nunito, sans-serif; margin-top: 3mm; }
+.nombre { width: 160mm; height: 12mm; border-bottom: 1.2pt solid #4a2a17; }
+.mencion { margin-top: 3.5mm; background: #F7763B; color: #fff; border-radius: 99px; padding: 1.5mm 8mm 2mm;
+  font: 700 19pt/1.1 Fredoka, sans-serif; letter-spacing: .05em; }
+.mencion span { display: block; font: 700 9pt Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .92; }
+.motivo { font: 600 14pt/1.3 Nunito, sans-serif; margin-top: 3mm; max-width: 175mm; }
+blockquote { margin-top: 3mm; font: italic 600 14pt/1.3 Nunito, sans-serif; color: #2f6f12; max-width: 170mm; }
+blockquote cite { display: block; font: 800 10.5pt Nunito, sans-serif; font-style: normal; margin-top: .8mm; }
+.fecha { font: 700 11pt Nunito, sans-serif; margin-top: 3mm; }
+.firmas { display: flex; gap: 9mm; margin-top: auto; padding-top: 10mm; width: 100%; justify-content: center; }
+.firmas div { width: 50mm; display: flex; flex-direction: column; align-items: center; }
+.firmas i { display: block; width: 100%; border-top: 1pt solid #4a2a17; margin-bottom: 1.2mm; }
+.firmas b { font: 800 11pt Nunito, sans-serif; }
+.firmas small { font: 600 9.5pt Nunito, sans-serif; }
