@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomando la cruz cada día — Lucas 9:23-25</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:       #0f0f0f;
+    --bg2:      #1a1a1a;
+    --text:     #f0f0f0;
+    --muted:    #999;
+    --red:      #e05555;
+    --red-bg:   #2a1212;
+    --green:    #5DBE2C;
+    --green-bg: #0e1f09;
+    --gold:     #f0c040;
+    --gold-bg:  #1e1800;
+    --accent:   #5DBE2C;
+    --border:   #333;
+    --nav-h:    64px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    line-height: 1.7;
+    padding-top: calc(var(--nav-h) + 12px);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: #111;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    z-index: 100;
+    overflow-x: auto;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 6px;
+    background: #222;
+    color: #ccc;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid #333;
+    transition: background .15s, color .15s;
+  }
+  nav a:hover, nav a.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+    scroll-margin-top: calc(var(--nav-h) + 20px);
+  }
+
+  /* ── HEADER CARD ── */
+  .header-card {
+    background: var(--bg2);
+    border-left: 6px solid var(--accent);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+  }
+  .header-card .label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .header-card h1 {
+    font-size: 2.2rem;
+    font-weight: normal;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .header-card .meta {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  /* ── SECTION TITLE ── */
+  .sec-title {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── VERSE BOX ── */
+  .verse {
+    background: var(--red-bg);
+    border-left: 5px solid var(--red);
+    border-radius: 6px;
+    padding: 20px 26px;
+    margin: 20px 0;
+    font-size: 1.3em;
+    line-height: 1.6;
+    color: #f5d0d0;
+  }
+  .verse .ref {
+    display: block;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: .65em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  /* ── IDEA CENTRAL ── */
+  .idea {
+    background: var(--green-bg);
+    border-left: 5px solid var(--green);
+    border-radius: 6px;
+    padding: 18px 26px;
+    margin: 24px 0;
+    font-size: 1.2em;
+    font-style: italic;
+    color: #cdf0b8;
+  }
+  .idea .idea-label {
+    font-family: Arial, sans-serif;
+    font-size: .6em;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+    font-style: normal;
+  }
+
+  /* ── term ── */
+  .term {
+    font-weight: 700;
+    text-decoration: underline;
+    color: #ddd;
+  }
+  .term-def {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── PUNTO TITLE ── */
+  .punto-title {
+    font-size: 1.55rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 32px 0 20px;
+    padding: 14px 20px;
+    background: #222;
+    border-radius: 6px;
+    border-left: 5px solid var(--accent);
+  }
+  .punto-num {
+    color: var(--accent);
+    margin-right: 10px;
+  }
+
+  /* ── SUBPOINTS ── */
+  .sub {
+    margin: 18px 0 18px 16px;
+    padding-left: 20px;
+    border-left: 2px solid #333;
+  }
+  .sub-label {
+    font-family: Arial, sans-serif;
+    font-size: .85em;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+  }
+  .sub p {
+    font-size: 1.1em;
+    color: #e8e8e8;
+  }
+
+  /* ── APPLICATION BOX ── */
+  .aplicacion {
+    background: var(--green-bg);
+    border-left: 5px solid var(--green);
+    border-radius: 6px;
+    padding: 18px 24px;
+    margin: 28px 0 8px;
+    font-size: 1.1em;
+    color: #c8f0b0;
+  }
+  .aplicacion .apl-label {
+    font-family: Arial, sans-serif;
+    font-size: .7em;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  /* ── QUESTION ── */
+  .pregunta {
+    background: var(--gold-bg);
+    border-left: 5px solid var(--gold);
+    border-radius: 6px;
+    padding: 16px 22px;
+    margin: 16px 0;
+    font-size: 1.1em;
+    color: #f5e8a0;
+    font-style: italic;
+  }
+
+  /* ── INTRO / CONCLUSION plain text ── */
+  .plain {
+    font-size: 1.1em;
+    color: #ddd;
+    margin: 14px 0;
+  }
+
+  /* ── LLAMADO ── */
+  .llamado {
+    background: #1e0a2a;
+    border-left: 5px solid #b060e0;
+    border-radius: 6px;
+    padding: 20px 26px;
+    margin-top: 24px;
+    font-size: 1.1em;
+    color: #e0c0ff;
+  }
+  .llamado .ll-label {
+    font-family: Arial, sans-serif;
+    font-size: .7em;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #b060e0;
+    margin-bottom: 8px;
+  }
+
+  /* ── NOTA ── */
+  .nota {
+    font-family: Arial, sans-serif;
+    font-size: .55em;
+    color: #666;
+    font-style: italic;
+    display: block;
+    margin-top: 6px;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .nav-hint {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #444;
+    text-align: center;
+    padding: 8px;
+  }
+
+  /* ── subrayado de versículos ── */
+  .verse u { text-decoration-thickness: 2px; text-underline-offset: 4px; color: #fff; }
+  ul.pasos { margin: 10px 0 0 22px; }
+  ul.pasos li { margin: 6px 0; }
+  .paso { color: #fff; font-weight: bold; }
+
+  /* ── celular ── */
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    :root { --nav-h: 54px; }
+    nav a { font-size: 13px; padding: 6px 11px; }
+    section { padding: 0 14px; }
+    .header-card { padding: 20px 18px; }
+    .header-card h1 { font-size: 1.7rem; }
+    .verse { padding: 16px 16px; font-size: 1.15em; }
+    .punto-title { font-size: 1.3rem; padding: 12px 14px; }
+    .idea, .aplicacion, .pregunta, .llamado { padding: 14px 16px; }
+  }
+</style>
+<style>.llamado + .llamado { margin-top: 14px; } .verse + .verse { margin-top: -6px; }</style>
+<style>
+  table.cmp { width:100%; border-collapse:collapse; margin:22px 0; font-family:Arial,sans-serif; font-size:.85em; line-height:1.4; }
+  table.cmp th, table.cmp td { border:1px solid #444; padding:10px 12px; vertical-align:top; text-align:left; }
+  table.cmp th { background:#222; color:var(--gold); }
+  table.cmp td:first-child { color:var(--accent); font-weight:700; }
+  ul.pasos { margin: 10px 0 0 22px; }
+  @media (max-width:640px){ table.cmp { font-size:.78em; } table.cmp th, table.cmp td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#intro" class="active">Intro</a>
+  <a href="#punto1">1 · Negarnos</a>
+  <a href="#punto2">2 · Cargar la cruz</a>
+  <a href="#punto3">3 · Seguirlo</a>
+  <a href="#conclusion">Conclusión</a>
+  <a href="#llamado">Llamado</a>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="header-card">
+    <div class="label">Lucas 9:23-25 — Reunión General · Jueves 17/12/2026 · 30-40 min</div>
+    <h1>Tomando la cruz cada día</h1>
+    <div class="meta">Serie: Cristo, nuestra vida &nbsp;·&nbsp; Hilo: la semilla &nbsp;·&nbsp; RVR1960</div>
+  </div>
+
+  <div class="verse">
+    "23 Y decía a todos: Si alguno quiere venir en pos de mí, <u>niéguese a sí mismo, tome su cruz cada día, y sígame.</u> 24 Porque todo el que quiera salvar su vida, la perderá; y todo el que pierda su vida por causa de mí, este la salvará."
+    <span class="ref">Lucas 9:23-24 — RVR1960</span>
+  </div>
+
+  <div class="idea">
+    <div class="idea-label">Hilo del mensaje</div>
+    La cruz no nos quita la vida: le hace lugar a la vida de Cristo para que se vea.
+    <span class="nota">Los tres puntos siguen los tres verbos del v. 23: negarnos → cargar → seguir.</span>
+  </div>
+
+  <div class="sec-title">Introducción · ~5 min</div>
+
+  <div class="sub-label">ILUSTRACIÓN · LA SEMILLA (mostrarla)</div>
+  <p class="plain">Llevamos una semilla en la mano. Es chiquita y seca, y parece muerta, pero adentro tiene un árbol entero. Si la guardamos en el bolsillo, en diez años sigue siendo la misma semilla. Si la sembramos, en diez años es un árbol.</p>
+  <p class="plain"><strong>La vida es la misma; lo que cambia es si se ve o no.</strong></p>
+
+  <div class="sub-label">EL PROBLEMA</div>
+  <p class="plain">En noviembre dijimos que Cristo es nuestra vida y que estamos unidos a Él. Pero muchas veces esa vida no se ve en nosotros: ni en casa, ni en el trabajo, ni en el servicio.</p>
+  <div class="pregunta">¿Qué es lo que la tapa?</div>
+
+  <div class="sub-label">DOS CONFUSIONES COMUNES SOBRE «LA CRUZ»</div>
+  <ul class="pasos plain">
+    <li>Decimos «esta es mi cruz» de cualquier cosa pesada: la enfermedad, el jefe, el colectivo. Pero Jesús no habló de eso.</li>
+    <li>O pensamos: «si Cristo ya murió por mí, ¿qué cruz tengo que llevar yo?».</li>
+  </ul>
+
+  <div class="sub-label">EL CONTEXTO</div>
+  <p class="plain">Jesús le pregunta a sus discípulos quién dicen que es Él, y Pedro responde «El Cristo de Dios» (9:20). Enseguida Jesús les anuncia lo que le espera:</p>
+  <div class="verse">
+    "y diciendo: Es necesario que el Hijo del Hombre <u>padezca muchas cosas, y sea desechado</u> por los ancianos, por los principales sacerdotes y por los escribas, <u>y que sea muerto, y resucite al tercer día.</u>"
+    <span class="ref">Lucas 9:22 — RVR1960</span>
+  </div>
+  <p class="plain">Y justo después, en el versículo 23, dice <strong>«a todos»</strong>: no les habla solo a los doce ni a un grupo especial. La cruz de cada día es para todo el que quiera seguirlo, para el que sirve y para el que recién llega.</p>
+</section>
+
+<!-- PUNTO 1 -->
+<section id="punto1">
+  <div class="sec-title">Punto 1 · ~8 min</div>
+  <div class="punto-title"><span class="punto-num">1.</span>Negarnos a nosotros mismos</div>
+
+  <div class="sub-label">QUÉ DICE EL TEXTO</div>
+  <p class="plain">«Niéguese a sí mismo». La palabra que usa Lucas para <strong>negar</strong> es la misma que usa trece capítulos después, cuando Pedro niega a Jesús junto al fuego:</p>
+  <p class="plain"><span class="term">negar → arnéomai</span> <span class="term-def">— decir «no lo conozco».</span></p>
+  <div class="verse">
+    "Pero él lo negó, diciendo: <u>Mujer, no lo conozco.</u>"
+    <span class="ref">Lucas 22:57 — RVR1960</span>
+  </div>
+
+  <div class="idea">
+    <div class="idea-label">La idea</div>
+    Antes de cargar algo, hay que decidir quién manda.
+  </div>
+
+  <div class="sub-label">QUÉ SIGNIFICA</div>
+  <p class="plain">Negarnos a nosotros mismos es hacer con nuestro «yo» lo que Pedro hizo con Jesús: decirle <strong>«no te conozco»</strong>. Cuando el yo pide tener razón, ser el primero o quedar bien, le decimos «no te conozco, acá manda Cristo».</p>
+  <p class="plain">Se trata de cambiar a quién está sentado en el trono.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <ul class="pasos">
+      <li><span class="paso">En casa:</span> cuando discutimos, necesitamos negarnos a la última palabra.</li>
+      <li><span class="paso">En el trabajo:</span> cuando nadie ve lo que hacemos, podemos hacerlo igual, para Él.</li>
+      <li><span class="paso">En el servicio:</span> cuando no nos eligen o no nos agradecen, nos toca seguir sirviendo con el mismo corazón.</li>
+    </ul>
+  </div>
+
+  <div class="pregunta">Puente: decirle que no al yo una vez es una decisión. Pero Jesús agrega dos palabras que cambian todo: <strong>cada día</strong>.</div>
+</section>
+
+<!-- PUNTO 2 -->
+<section id="punto2">
+  <div class="sec-title">Punto 2 · ~10 min</div>
+  <div class="punto-title"><span class="punto-num">2.</span>Cargar la cruz cada día</div>
+
+  <div class="sub-label">QUÉ DICE EL TEXTO</div>
+  <p class="plain">Mateo y Marcos también registran esta frase (Mt 16:24; Mr 8:34), pero solo Lucas agrega <strong>«cada día»</strong>. No es una experiencia de un retiro o de una noche de altar: es de todos los días.</p>
+
+  <div class="idea">
+    <div class="idea-label">La idea</div>
+    Hay una cruz que Cristo ya cargó una vez para siempre, y hay una cruz que nos toca a nosotros cada día. No son la misma.
+  </div>
+
+  <div class="sub-label">LAS DOS CRUCES (diapositiva aparte)</div>
+  <table class="cmp">
+    <tr><th></th><th>La cruz que Cristo ya cargó</th><th>La cruz de cada día</th></tr>
+    <tr><td>Cuándo</td><td>Una vez y para siempre</td><td>Todos los días</td></tr>
+    <tr><td>Texto</td><td>Ro 6:6 · Gá 2:20</td><td>Lc 9:23 · 2 Co 4:10</td></tr>
+    <tr><td>Qué hace</td><td>Nos dio la vida nueva</td><td>Deja que esa vida se vea</td></tr>
+    <tr><td>Error a evitar</td><td>Creer que hay que «volver a morir» para que Dios nos acepte</td><td>Creer que, como «ya está hecho», no hay nada que negar</td></tr>
+  </table>
+
+  <div class="verse">
+    "sabiendo esto, que <u>nuestro viejo hombre fue crucificado juntamente con él</u>, para que el cuerpo del pecado sea destruido, a fin de que no sirvamos más al pecado."
+    <span class="ref">Romanos 6:6 — RVR1960</span>
+  </div>
+  <div class="verse">
+    "<u>llevando en el cuerpo siempre por todas partes la muerte de Jesús, para que también la vida de Jesús se manifieste</u> en nuestros cuerpos."
+    <span class="ref">2 Corintios 4:10 — RVR1960</span>
+  </div>
+
+  <div class="sub-label">QUÉ SIGNIFICA</div>
+  <p class="plain"><span class="term">muerte → nékrōsis</span> <span class="term-def">— no la muerte como un momento puntual, sino el proceso de ir muriendo.</span></p>
+  <p class="plain">Es la cáscara de la semilla, que se va abriendo para que salga la planta. No tomamos la cruz para conseguir vida: la tomamos porque ya tenemos vida, y esa vida quiere salir.</p>
+  <p class="plain">Y la cruz no es solamente algo interior. Para los que escuchaban a Jesús, la cruz era vergüenza pública. Hoy, cargarla también puede costar: la burla en el trabajo, el «¿todavía seguís con eso de la iglesia?», perder un negocio por no mentir.</p>
+
+  <div class="sub-label">QUÉ NOS PASA</div>
+  <p class="plain">Queremos la resurrección sin la cruz: el fruto sin que se rompa la cáscara.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    Necesitamos identificar <strong>una cáscara concreta</strong>: un enojo que justificamos, una queja de todos los días, un rencor que alimentamos.
+  </div>
+
+  <div class="pregunta">Puente: pero la cruz no es el final del camino. Jesús no dijo «tome su cruz y quédese ahí», dijo <strong>«y sígame»</strong>.</div>
+</section>
+
+<!-- PUNTO 3 -->
+<section id="punto3">
+  <div class="sec-title">Punto 3 · ~10 min</div>
+  <div class="punto-title"><span class="punto-num">3.</span>Seguirlo a Él</div>
+
+  <div class="idea">
+    <div class="idea-label">La idea</div>
+    La cruz no es para quedarnos clavados en lo que perdemos, sino para caminar detrás de Jesús, que pasó por la cruz y resucitó. Seguirlo es perder la vida para ganarla.
+  </div>
+
+  <div class="sub-label">QUÉ DICE EL TEXTO</div>
+  <p class="plain">En el original, «niéguese» y «tome» son decisiones puntuales, mientras que «sígame» está en un tiempo que indica algo continuo: <strong>seguir siguiéndolo</strong>, todos los días.</p>
+  <p class="plain">Ahora, ¿quién quiere seguir a alguien que va camino a la cruz? Jesús sabe que esto asusta, y por eso enseguida da la razón. El versículo 24 empieza con <strong>«Porque»</strong>:</p>
+  <div class="verse">
+    "Porque todo el que quiera salvar su vida, la perderá; y <u>todo el que pierda su vida por causa de mí, este la salvará.</u> Pues <u>¿qué aprovecha al hombre, si gana todo el mundo, y se destruye o se pierde a sí mismo?</u>"
+    <span class="ref">Lucas 9:24-25 — RVR1960</span>
+  </div>
+
+  <div class="sub-label">QUÉ SIGNIFICA</div>
+  <p class="plain">El que se guarda la vida para sí la termina perdiendo, y el que la entrega por Cristo la gana. Parece al revés, pero es exactamente lo que pasa con la semilla de la introducción. Jesús lo explica con esa misma imagen:</p>
+  <div class="verse">
+    "De cierto, de cierto os digo, que <u>si el grano de trigo no cae en la tierra y muere, queda solo; pero si muere, lleva mucho fruto.</u> El que ama su vida, la perderá; y <u>el que aborrece su vida en este mundo, para vida eterna la guardará.</u>"
+    <span class="ref">Juan 12:24-25 — RVR1960</span>
+  </div>
+  <p class="plain">Acá hay dos semillas. La primera es Jesús (v. 24): ese es el sentido primero del texto, porque Él está hablando de su propia muerte. La segunda somos nosotros (v. 25): Jesús aplica la misma ley a todo el que lo sigue.</p>
+
+  <div class="sub-label">LAS DOS SEMILLAS (diapositiva aparte)</div>
+  <table class="cmp">
+    <tr><th></th><th>La primera semilla: Jesús</th><th>La segunda semilla: nosotros</th></tr>
+    <tr><td>Texto</td><td>Juan 12:24</td><td>Juan 12:25 · Lucas 9:24</td></tr>
+    <tr><td>Qué muere</td><td>Su vida, en la cruz, por nosotros</td><td>Nuestro yo, que quiere salvar la vida a su manera</td></tr>
+    <tr><td>Cuándo</td><td>Una vez y para siempre</td><td>Cada día</td></tr>
+    <tr><td>Si se guarda</td><td>No se guardó: «se entregó a sí mismo por mí» (Gá 2:20)</td><td>Si nos guardamos, quedamos solos y sin fruto</td></tr>
+    <tr><td>Qué fruto da</td><td>Mucho fruto: la iglesia, nosotros</td><td>Que su vida se vea en nosotros</td></tr>
+  </table>
+  <span class="nota">Inferencia, no texto: «segunda semilla» es la aplicación que Jesús hace en el v. 25; Juan no usa esa expresión.</span>
+
+  <div class="sub-label">QUÉ NOS PASA</div>
+  <p class="plain">Queremos seguir a Jesús sin perder nada. Queremos «ganar todo el mundo» (v. 25) y además tener a Cristo. Por eso guardamos la semilla en el bolsillo: nuestros planes, nuestra comodidad, nuestra imagen, el control de nuestro tiempo y de nuestra plata.</p>
+
+  <div class="aplicacion">
+    <div class="apl-label">→ Aplicación</div>
+    <ul class="pasos">
+      <li><span class="paso">En las decisiones:</span> antes de decidir algo importante (un trabajo, una relación, una mudanza, en qué gastamos), necesitamos preguntarnos: ¿estoy siguiendo a Jesús, o le estoy pidiendo que Él me siga a mí?</li>
+      <li><span class="paso">En lo que perdemos:</span> cuando seguir a Cristo nos cuesta algo (una amistad, una oportunidad, quedar mal con alguien), podemos recordar que no es una pérdida: es una semilla que cae en tierra.</li>
+      <li><span class="paso">En lo de todos los días:</span> como «sígame» es continuo, podemos empezar cada mañana con una oración corta: <em>«Señor, ¿adónde vas hoy? Quiero ir detrás de ti».</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONCLUSIÓN -->
+<section id="conclusion">
+  <div class="sec-title">Conclusión · ~3 min</div>
+  <p class="plain">Volvemos a la semilla. Podemos guardarla y protegerla, pero así queda sola. O podemos dejar que caiga en tierra, que se rompa la cáscara y que se vea el árbol.</p>
+  <div class="verse">
+    "Con Cristo estoy juntamente crucificado, y <u>ya no vivo yo, mas vive Cristo en mí</u>; y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios, el cual me amó y se entregó a sí mismo por mí."
+    <span class="ref">Gálatas 2:20 — RVR1960</span>
+  </div>
+  <div class="sub-label">CIERRE CON EL TEXTO DE LA SERIE</div>
+  <div class="verse">
+    "Porque habéis muerto, y <u>vuestra vida está escondida con Cristo en Dios.</u> Cuando Cristo, vuestra vida, se manifieste, entonces vosotros también seréis manifestados con él en gloria."
+    <span class="ref">Colosenses 3:3-4 — RVR1960</span>
+  </div>
+</section>
+
+<!-- LLAMADO -->
+<section id="llamado">
+  <div class="sec-title">Llamado Final · ~2-3 min</div>
+  <p class="plain">Hoy no venimos a morir para que Dios nos acepte: Él ya nos aceptó en la cruz de Cristo. Venimos a entregarle esa cáscara que estamos protegiendo para que se vea su vida.</p>
+  <div class="llamado">
+    <div class="ll-label">→ 1. Negarnos</div>
+    Primero, la decisión de negarnos (quién manda).
+  </div>
+  <div class="llamado">
+    <div class="ll-label">→ 2. Cargar</div>
+    Después, el compromiso de cargar la cruz cada día (una cáscara concreta).
+  </div>
+  <div class="llamado">
+    <div class="ll-label">→ 3. Seguir</div>
+    Y por último, seguirlo a Él en todo.
+  </div>
+  <div class="idea" style="margin-top:24px;">
+    <div class="idea-label">Oración juntos</div>
+    «Señor, hoy te entrego mi yo. Cada día de esta semana quiero cargar mi cruz y seguirte».
+  </div>
+
+  <div class="nav-hint" style="margin-top:60px;">
+    ↑ usá los botones del menú para navegar entre secciones mientras predicás
+  </div>
+</section>
+
+<script>
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  function updateNav() {
+    const navH = document.getElementById('nav').offsetHeight + 30;
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - navH) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+</script>
+
+</body>
+</html>

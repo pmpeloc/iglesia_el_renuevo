@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tomando la cruz cada día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Un bloque del bosquejo = una diapositiva. Una imagen por diapositiva; las notas llevan el bloque completo (cajas de color como el bosquejo). */
+:root {
+    --paper: #FFF8EC;
+    --ink: #161616;
+    --accent: #9C3B2B;   /* bordó-terracota: la madera de la cruz */
+    --app: #2F5D6B;      /* aplicación: azul petróleo */
+    --f: 'Montserrat', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #000; cursor: none; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: grid; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; background: var(--paper); color: var(--ink); font-family: var(--f); }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; z-index: 1; }
+
+/* UNA imagen: cuadrada de borde a borde + texto */
+.slide.una { grid-template-columns: 1000px 1fr; }
+.pic { height: 1080px; overflow: hidden; border-right: 10px solid var(--ink); background: #fff; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 60px 56px; overflow: hidden; }
+
+/* SOLO texto */
+.slide.solo { grid-template-columns: 1fr; }
+.slide.solo .text { align-items: center; text-align: center; padding: 60px 110px; }
+.slide.solo .kicker { align-self: center; }
+.slide.app { background: var(--app); color: #fff; }
+.slide.app .kicker { background: var(--paper); color: var(--ink); }
+.slide.app em { color: #FFD58A; }
+
+.kicker { align-self: flex-start; padding: 16px 32px; border-radius: 40px; background: var(--ink); color: #fff; font: 800 58px/1.15 var(--f); }
+.title { font: 900 120px/1.02 var(--f); letter-spacing: -.03em; }
+.title em, .big em, .lista em { font-style: normal; color: var(--accent); }
+.big { font: 900 96px/1.06 var(--f); letter-spacing: -.02em; }
+.ref { font: 900 88px/1 var(--f); color: var(--accent); }
+.lista { font: 900 88px/1.15 var(--f); letter-spacing: -.02em; display: flex; flex-direction: column; gap: 30px; }
+.slide.solo .big { font-size: 128px; }
+
+/* TABLA comparativa a pantalla completa */
+.slide.tabla { grid-template-columns: 1fr; }
+.slide.tabla .text { padding: 50px 70px; gap: 30px; }
+.cmp { width: 100%; border-collapse: collapse; font: 800 50px/1.15 var(--f); }
+.cmp th, .cmp td { border: 6px solid var(--ink); padding: 18px 26px; text-align: left; vertical-align: middle; }
+.cmp th { background: var(--ink); color: #fff; font-weight: 900; font-size: 56px; }
+.cmp th em { font-style: normal; color: #FFB59E; }
+.cmp.c5 { font-size: 48px; line-height: 1.08; }
+.cmp.c5 th { font-size: 52px; }
+.cmp.c5 th, .cmp.c5 td { padding: 12px 22px; }
+.cmp td:first-child { width: 330px; background: #F1E2C8; font-weight: 900; color: var(--accent); }
+
+.slide.active .text > * { animation: up .7s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+.notes { display: none; }
+.progress { position: fixed; left: 0; bottom: 0; height: 8px; background: var(--accent); z-index: 1000; transition: width .5s var(--ease); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- 1 · PORTADA -->
+<section class="slide una">
+  <div class="pic"><img src="img/01_portada.jpg" alt=""></div>
+  <div class="text">
+    <div class="title">Tomando la cruz <em>cada día</em></div>
+    <div class="ref">Lucas 9:23-24</div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#f5d0d0">
+      <p>"23 Y decía a todos: Si alguno quiere venir en pos de mí, <u>niéguese a sí mismo, tome su cruz cada día, y sígame.</u> 24 Porque todo el que quiera salvar su vida, la perderá; y todo el que pierda su vida por causa de mí, este la salvará."</p>
+      <p><span style="color:#e05555;font-weight:800">Lucas 9:23-24</span></p>
+    </div>
+  </aside>
+</section>
+
+<!-- 2 · INTRODUCCIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/02_intro.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Introducción</div>
+    <div class="big">¿Qué <em>tapa</em> la vida?</div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cfe8f7">
+      <p><span style="color:#4aa3d8;font-weight:800">La semilla (mostrarla).</span> Llevamos una semilla en la mano. Es chiquita y seca, y parece muerta, pero adentro tiene un árbol entero. Si la guardamos en el bolsillo, en diez años sigue siendo la misma semilla. Si la sembramos, en diez años es un árbol.</p>
+      <p><strong>La vida es la misma; lo que cambia es si se ve o no.</strong></p>
+    </div>
+    <p>En noviembre dijimos que Cristo es nuestra vida y que estamos unidos a Él. Pero muchas veces esa vida no se ve en nosotros: ni en casa, ni en el trabajo, ni en el servicio.</p>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5e8a0">
+      <p><strong style="color:#f0c040">¿Qué es lo que la tapa?</strong></p>
+    </div>
+    <p><strong>Dos confusiones comunes sobre «la cruz»:</strong></p>
+    <ul>
+      <li>Decimos «esta es mi cruz» de cualquier cosa pesada: la enfermedad, el jefe, el colectivo. Pero Jesús no habló de eso.</li>
+      <li>O pensamos: «si Cristo ya murió por mí, ¿qué cruz tengo que llevar yo?».</li>
+    </ul>
+    <p>Jesús le pregunta a sus discípulos quién dicen que es Él, y Pedro responde «El Cristo de Dios» (9:20). Enseguida Jesús les anuncia lo que le espera:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"y diciendo: Es necesario que el Hijo del Hombre <u>padezca muchas cosas, y sea desechado</u> por los ancianos, por los principales sacerdotes y por los escribas, <u>y que sea muerto, y resucite al tercer día.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Lucas 9:22</span></p>
+    </div>
+    <p>Y justo después, en el versículo 23, dice <strong>«a todos»</strong>: no les habla solo a los doce ni a un grupo especial. La cruz de cada día es para todo el que quiera seguirlo, para el que sirve y para el que recién llega.</p>
+  </aside>
+</section>
+
+<!-- 3 · PUNTO 1 -->
+<section class="slide una">
+  <div class="pic"><img src="img/03_negarnos.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 1</div>
+    <div class="title"><em>Negarnos</em> a nosotros mismos</div>
+    <div class="big">Decidir quién manda</div>
+  </div>
+  <aside class="notes">
+    <h3>1. Negarnos a nosotros mismos</h3>
+    <p>«Niéguese a sí mismo». La palabra que usa Lucas para <strong>negar</strong> es la misma que usa trece capítulos después, cuando Pedro niega a Jesús junto al fuego:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Pero él lo negó, diciendo: <u>Mujer, no lo conozco.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Lucas 22:57</span></p>
+    </div>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>Antes de cargar algo, hay que decidir quién manda.</em></p>
+    </div>
+    <p>Negarnos a nosotros mismos es hacer con nuestro «yo» lo que Pedro hizo con Jesús: decirle <strong>«no te conozco»</strong>. Cuando el yo pide tener razón, ser el primero o quedar bien, le decimos «no te conozco, acá manda Cristo».</p>
+    <p>Se trata de cambiar a quién está sentado en el trono.</p>
+  </aside>
+</section>
+
+<!-- 4 · APLICACIÓN 1 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="lista">
+      <div><em>En casa:</em> la última palabra</div>
+      <div><em>En el trabajo:</em> para Él</div>
+      <div><em>En el servicio:</em> el mismo corazón</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p><strong style="color:#ffffff">En casa:</strong> cuando discutimos, necesitamos negarnos a la última palabra.</p>
+      <p><strong style="color:#ffffff">En el trabajo:</strong> cuando nadie ve lo que hacemos, podemos hacerlo igual, para Él.</p>
+      <p><strong style="color:#ffffff">En el servicio:</strong> cuando no nos eligen o no nos agradecen, nos toca seguir sirviendo con el mismo corazón.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 5 · PUENTE 1 → 2 -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">Pero Jesús agrega: <em>cada día</em></div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;color:#f5e8a0">
+      <p>Decirle que no al yo una vez es una decisión. Pero Jesús agrega dos palabras que cambian todo: <strong style="color:#f0c040">cada día</strong>.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 6 · PUNTO 2 -->
+<section class="slide una">
+  <div class="pic"><img src="img/06_cargar.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 2</div>
+    <div class="title">Cargar la cruz <em>cada día</em></div>
+    <div class="big">La vida ya está: la cruz la deja ver</div>
+  </div>
+  <aside class="notes">
+    <h3>2. Cargar la cruz cada día</h3>
+    <p>Mateo y Marcos también registran esta frase (Mt 16:24; Mr 8:34), pero solo Lucas agrega <strong>«cada día»</strong>. No es una experiencia de un retiro o de una noche de altar: es de todos los días.</p>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>Hay una cruz que Cristo ya cargó una vez para siempre, y hay una cruz que nos toca a nosotros cada día. No son la misma.</em></p>
+    </div>
+    <p>Lo vemos en la tabla (siguiente diapositiva).</p>
+  </aside>
+</section>
+
+<!-- 6b · TABLA: LAS DOS CRUCES (comparación del punto 2, va aparte) -->
+<section class="slide tabla">
+  <div class="text">
+    <div class="kicker">Punto 2 · Las dos cruces</div>
+    <table class="cmp">
+      <tr><th></th><th>La cruz que Cristo <em>ya cargó</em></th><th>La cruz de <em>cada día</em></th></tr>
+      <tr><td>Cuándo</td><td>Una vez y para siempre</td><td>Todos los días</td></tr>
+      <tr><td>Texto</td><td>Ro 6:6 · Gá 2:20</td><td>Lc 9:23 · 2 Co 4:10</td></tr>
+      <tr><td>Qué hace</td><td>Nos dio la vida nueva</td><td>Deja que esa vida se vea</td></tr>
+      <tr><td>Error a evitar</td><td>Creer que hay que «volver a morir» para que Dios nos acepte</td><td>Creer que, como «ya está hecho», no hay nada que negar</td></tr>
+    </table>
+  </div>
+  <aside class="notes">
+    <h3>2. Las dos cruces</h3>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#f5e8a0">
+      <p><strong style="color:#f0c040">La cruz que Cristo ya cargó</strong> (Ro 6:6 · Gá 2:20): pasó una vez y para siempre. Nos dio la vida nueva. Error a evitar: creer que hay que «volver a morir» para que Dios nos acepte.</p>
+      <p><strong style="color:#f0c040">La cruz de cada día</strong> (Lc 9:23 · 2 Co 4:10): se carga todos los días. Deja que esa vida se vea. Error a evitar: creer que, como «ya está hecho», no hay nada que negar.</p>
+    </div>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"sabiendo esto, que <u>nuestro viejo hombre fue crucificado juntamente con él</u>, para que el cuerpo del pecado sea destruido, a fin de que no sirvamos más al pecado."</p>
+      <p><span style="color:#e05555;font-weight:800">Romanos 6:6</span></p>
+    </div>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"<u>llevando en el cuerpo siempre por todas partes la muerte de Jesús, para que también la vida de Jesús se manifieste</u> en nuestros cuerpos."</p>
+      <p><span style="color:#e05555;font-weight:800">2 Corintios 4:10</span></p>
+    </div>
+    <p>La palabra que usa Pablo para <strong>muerte</strong> en este versículo no habla de la muerte como un momento puntual, sino del proceso de ir muriendo. Es la cáscara de la semilla, que se va abriendo para que salga la planta. No tomamos la cruz para conseguir vida: la tomamos porque ya tenemos vida, y esa vida quiere salir.</p>
+    <p>Y la cruz no es solamente algo interior. Para los que escuchaban a Jesús, la cruz era vergüenza pública. Hoy, cargarla también puede costar: la burla en el trabajo, el «¿todavía seguís con eso de la iglesia?», perder un negocio por no mentir.</p>
+    <p><strong>Qué nos pasa:</strong> queremos la resurrección sin la cruz: el fruto sin que se rompa la cáscara.</p>
+  </aside>
+</section>
+
+<!-- 7 · APLICACIÓN 2 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="big">Una <em>cáscara</em> concreta</div>
+    <div class="lista">
+      <div>Un enojo · Una queja · Un rencor</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p>Necesitamos identificar una cáscara concreta: un enojo que justificamos, una queja de todos los días, un rencor que alimentamos.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 8 · PUENTE 2 → 3 -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">No dijo «quédese ahí»: dijo «<em>sígame</em>»</div>
+  </div>
+  <aside class="notes">
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;color:#f5e8a0">
+      <p>Pero la cruz no es el final del camino. Jesús no dijo «tome su cruz y quédese ahí», dijo <strong style="color:#f0c040">«y sígame»</strong>.</p>
+    </div>
+  </aside>
+</section>
+
+<!-- 9 · PUNTO 3 -->
+<section class="slide una">
+  <div class="pic"><img src="img/09_seguir.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Punto 3</div>
+    <div class="title"><em>Seguirlo</em> a Él</div>
+    <div class="big"><em>Perder</em> la vida para ganarla</div>
+  </div>
+  <aside class="notes">
+    <h3>3. Seguirlo a Él</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#cdf0b8">
+      <p><em>La cruz no es para quedarnos clavados en lo que perdemos, sino para caminar detrás de Jesús, que pasó por la cruz y resucitó. Seguirlo es perder la vida para ganarla.</em></p>
+    </div>
+    <p>En el original, «niéguese» y «tome» son decisiones puntuales, mientras que «sígame» está en un tiempo que indica algo continuo: <strong>seguir siguiéndolo</strong>, todos los días.</p>
+    <p>Ahora, ¿quién quiere seguir a alguien que va camino a la cruz? Jesús sabe que esto asusta, y por eso enseguida da la razón. El versículo 24 empieza con <strong>«Porque»</strong>:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Porque todo el que quiera salvar su vida, la perderá; y <u>todo el que pierda su vida por causa de mí, este la salvará.</u> Pues <u>¿qué aprovecha al hombre, si gana todo el mundo, y se destruye o se pierde a sí mismo?</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Lucas 9:24-25</span></p>
+    </div>
+    <p>El que se guarda la vida para sí la termina perdiendo, y el que la entrega por Cristo la gana. Parece al revés, pero es exactamente lo que pasa con la semilla de la introducción. Jesús lo explica con esa misma imagen:</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"De cierto, de cierto os digo, que <u>si el grano de trigo no cae en la tierra y muere, queda solo; pero si muere, lleva mucho fruto.</u> El que ama su vida, la perderá; y <u>el que aborrece su vida en este mundo, para vida eterna la guardará.</u>"</p>
+      <p><span style="color:#e05555;font-weight:800">Juan 12:24-25</span></p>
+    </div>
+    <p>Acá hay dos semillas. La primera es Jesús (v. 24): ese es el sentido primero del texto, porque Él está hablando de su propia muerte. La segunda somos nosotros (v. 25): Jesús aplica la misma ley a todo el que lo sigue. Lo vemos en la tabla (siguiente diapositiva).</p>
+  </aside>
+</section>
+
+<!-- 9b · TABLA: LAS DOS SEMILLAS (comparación del punto 3, va aparte) -->
+<section class="slide tabla">
+  <div class="text">
+    <div class="kicker">Punto 3 · Las dos semillas</div>
+    <table class="cmp c5">
+      <tr><th></th><th>La primera semilla: <em>Jesús</em></th><th>La segunda semilla: <em>nosotros</em></th></tr>
+      <tr><td>Texto</td><td>Juan 12:24</td><td>Juan 12:25 · Lucas 9:24</td></tr>
+      <tr><td>Qué muere</td><td>Su vida, en la cruz, por nosotros</td><td>Nuestro yo, que quiere salvar la vida a su manera</td></tr>
+      <tr><td>Cuándo</td><td>Una vez y para siempre</td><td>Cada día</td></tr>
+      <tr><td>Si se guarda</td><td>No se guardó: «se entregó a sí mismo por mí» (Gá 2:20)</td><td>Si nos guardamos, quedamos solos y sin fruto</td></tr>
+      <tr><td>Qué fruto da</td><td>Mucho fruto: la iglesia, nosotros</td><td>Que su vida se vea en nosotros</td></tr>
+    </table>
+  </div>
+  <aside class="notes">
+    <h3>3. Las dos semillas</h3>
+    <div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#f5e8a0">
+      <p><strong style="color:#f0c040">La primera semilla: Jesús</strong> (Jn 12:24). Qué muere: su vida, en la cruz, por nosotros. Cuándo: una vez y para siempre. No se guardó: «se entregó a sí mismo por mí» (Gá 2:20). Fruto: mucho fruto, la iglesia, nosotros.</p>
+      <p><strong style="color:#f0c040">La segunda semilla: nosotros</strong> (Jn 12:25 · Lc 9:24). Qué muere: nuestro yo, que quiere salvar la vida a su manera. Cuándo: cada día. Si nos guardamos, quedamos solos y sin fruto. Fruto: que su vida se vea en nosotros.</p>
+    </div>
+    <p><strong>Qué nos pasa:</strong> queremos seguir a Jesús sin perder nada. Queremos «ganar todo el mundo» (v. 25) y además tener a Cristo. Por eso guardamos la semilla en el bolsillo: nuestros planes, nuestra comodidad, nuestra imagen, el control de nuestro tiempo y de nuestra plata.</p>
+  </aside>
+</section>
+
+<!-- 10 · APLICACIÓN 3 -->
+<section class="slide solo app">
+  <div class="text">
+    <div class="kicker">Aplicación</div>
+    <div class="big">¿Lo <em>sigo</em> a Él, o le pido que me siga a mí?</div>
+  </div>
+  <aside class="notes">
+    <h3>Aplicación</h3>
+    <div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;color:#c8f0b0">
+      <p><strong style="color:#ffffff">En las decisiones:</strong> antes de decidir algo importante (un trabajo, una relación, una mudanza, en qué gastamos), necesitamos preguntarnos: ¿estoy siguiendo a Jesús, o le estoy pidiendo que Él me siga a mí?</p>
+      <p><strong style="color:#ffffff">En lo que perdemos:</strong> cuando seguir a Cristo nos cuesta algo (una amistad, una oportunidad, quedar mal con alguien), podemos recordar que no es una pérdida: es una semilla que cae en tierra.</p>
+      <p><strong style="color:#ffffff">En lo de todos los días:</strong> como «sígame» es continuo, podemos empezar cada mañana con una oración corta: <em>«Señor, ¿adónde vas hoy? Quiero ir detrás de ti».</em></p>
+    </div>
+  </aside>
+</section>
+
+<!-- 11 · CONCLUSIÓN -->
+<section class="slide una">
+  <div class="pic"><img src="img/11_conclusion.jpg" alt=""></div>
+  <div class="text">
+    <div class="kicker">Conclusión</div>
+    <div class="big">Que se vea el <em>árbol</em></div>
+  </div>
+  <aside class="notes">
+    <h3>Conclusión</h3>
+    <p>Volvemos a la semilla. Podemos guardarla y protegerla, pero así queda sola. O podemos dejar que caiga en tierra, que se rompa la cáscara y que se vea el árbol.</p>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Con Cristo estoy juntamente crucificado, y <u>ya no vivo yo, mas vive Cristo en mí</u>; y lo que ahora vivo en la carne, lo vivo en la fe del Hijo de Dios, el cual me amó y se entregó a sí mismo por mí."</p>
+      <p><span style="color:#e05555;font-weight:800">Gálatas 2:20</span></p>
+    </div>
+    <div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin-top:.5em;margin-bottom:.5em;color:#f5d0d0">
+      <p>"Porque habéis muerto, y <u>vuestra vida está escondida con Cristo en Dios.</u> Cuando Cristo, vuestra vida, se manifieste, entonces vosotros también seréis manifestados con él en gloria."</p>
+      <p><span style="color:#e05555;font-weight:800">Colosenses 3:3-4</span></p>
+    </div>
+  </aside>
+</section>
+
+<!-- 12 · LLAMADO -->
+<section class="slide solo">
+  <div class="text">
+    <div class="big">Señor, hoy te entrego mi <em>yo</em></div>
+    <div class="lista">
+      <div>Negarnos · Cargar · Seguir</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <h3>Llamado</h3>
+    <p>Hoy no venimos a morir para que Dios nos acepte: Él ya nos aceptó en la cruz de Cristo. Venimos a entregarle esa cáscara que estamos protegiendo para que se vea su vida.</p>
+    <div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin-bottom:.5em;color:#e0c0ff">
+      <p><strong style="color:#b060e0">Primero,</strong> la decisión de negarnos (quién manda).</p>
+      <p><strong style="color:#b060e0">Después,</strong> el compromiso de cargar la cruz cada día (una cáscara concreta).</p>
+      <p><strong style="color:#b060e0">Y por último,</strong> seguirlo a Él en todo.</p>
+    </div>
+    <p>Una oración juntos: <em>«Señor, hoy te entrego mi yo. Cada día de esta semana quiero cargar mi cruz y seguirte».</em></p>
+  </aside>
+</section>
+
+</main>
+</div>
+
+<script>
+/* Teclado (flechas, espacio, PageUp/Down de clickers), rueda, swipe, clic. */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.setupScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+    setupScale() {
+        const fit = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+            if (e.key === 'f') document.documentElement.requestFullscreen?.();
+        });
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        // Renuevo Presenter controla el deck cambiando #N (desde 1).
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (Number.isFinite(n) && n - 1 !== this.current) this.show(n - 1);
+        });
+        document.querySelector('.deck-viewport').addEventListener('click', e => this.show(this.current + (e.clientX > innerWidth / 3 ? 1 : -1)));
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((x, j) => x.classList.toggle('active', j === this.current));
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+// ponytail: si falta una imagen, la diapositiva pasa a solo texto en vez de mostrar el hueco
+document.querySelectorAll('.pic img').forEach(img => {
+    const solo = () => { const s = img.closest('.slide'); img.parentElement.remove(); s.classList.replace('una', 'solo'); };
+    if (img.complete && !img.naturalWidth) solo(); else img.addEventListener('error', solo);
+});
+new SlidePresentation();
+</script>
+</body>
+</html>
