@@ -6,10 +6,10 @@ body { font-family: Nunito, sans-serif; color: #4a2a17; }
 .hoja { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always;
   background-size: 100% 100%; }
 .hoja:last-child { page-break-after: auto; }
-.contenido { position: absolute; left: 52mm; right: 52mm; top: 35mm; bottom: 38mm; text-align: center;
+.contenido { position: absolute; left: 52mm; right: 52mm; top: 34mm; bottom: 35mm; text-align: center;
   display: flex; flex-direction: column; align-items: center; }
 .clase img { height: 5.5mm; vertical-align: -1.3mm; margin-right: 1.2mm; }
-.semillitas { height: 15mm; }
+.semillitas { height: 17mm; }
 h1 { font: 700 34pt/1 Fredoka, sans-serif; color: #F7763B; letter-spacing: .06em; margin-top: 1mm; }
 .clase { font: 700 12pt Nunito, sans-serif; color: #5DBE2C; margin-top: 1mm; letter-spacing: .03em; }
 .otorga { font: 600 14pt Nunito, sans-serif; margin-top: 3mm; }
@@ -18,7 +18,7 @@ h1 { font: 700 34pt/1 Fredoka, sans-serif; color: #F7763B; letter-spacing: .06em
   font: 700 19pt/1.1 Fredoka, sans-serif; letter-spacing: .05em; }
 .mencion span { display: block; font: 700 9pt Nunito, sans-serif; letter-spacing: .14em; text-transform: uppercase; opacity: .92; }
 .motivo { font: 600 14pt/1.3 Nunito, sans-serif; margin-top: 3mm; max-width: 175mm; }
-blockquote { margin-top: 3mm; font: italic 600 13pt/1.3 Nunito, sans-serif; color: #2f6f12; max-width: 170mm; }
+blockquote { margin-top: 3mm; font: italic 600 14pt/1.3 Nunito, sans-serif; color: #2f6f12; max-width: 170mm; }
 blockquote cite { display: block; font: 800 10.5pt Nunito, sans-serif; font-style: normal; margin-top: .8mm; }
 .fecha { font: 700 11pt Nunito, sans-serif; margin-top: 3mm; }
 .firmas { display: flex; gap: 9mm; margin-top: auto; padding-top: 10mm; width: 100%; justify-content: center; }
@@ -26,6 +26,7 @@ blockquote cite { display: block; font: 800 10.5pt Nunito, sans-serif; font-styl
 .firmas i { display: block; width: 100%; border-top: 1pt solid #4a2a17; margin-bottom: 1.2mm; }
 .firmas b { font: 800 11pt Nunito, sans-serif; }
 .firmas small { font: 600 9.5pt Nunito, sans-serif; }
+.contenido > * { flex-shrink: 0; }
 </style></head><body>
 <section class="hoja" style="background-image:url('img/fondo_asistencia.png')">
   <div class="contenido">
@@ -37,6 +38,34 @@ blockquote cite { display: block; font: 800 10.5pt Nunito, sans-serif; font-styl
     <p class="mencion"><span>Mención especial</span>ASISTENCIA</p>
     <p class="motivo">por venir con alegría a la casa de Dios durante todo el año 2026, para aprender de Jesús junto a sus compañeros.</p>
     <blockquote>Me alegré cuando me dijeron: «Vayamos a la casa del Señor».<cite>Salmos 122:1 (NTV)</cite></blockquote>
+    <div class="firmas"><div><i></i><b>Miguel Peloc</b><small>Pastor</small></div><div><i></i><b>Miriam Cisnero</b><small>Pastora</small></div><div><i></i><b>Ruth Ávila</b><small>Maestra · Clase 1</small></div></div>
+    <p class="fecha">Perico, Jujuy · Domingo 20 de diciembre de 2026</p>
+  </div>
+</section>
+<section class="hoja" style="background-image:url('img/fondo_textos.png')">
+  <div class="contenido">
+    <img class="semillitas" src="img/semillitas.png" alt="">
+    <h1>DIPLOMA</h1>
+    <p class="clase"><img src="img/logo_renuevo.png" alt="">Clase 1 · Iglesia El Renuevo</p>
+    <p class="otorga">Se otorga el presente diploma a</p>
+    <div class="nombre"></div>
+    <p class="mencion"><span>Mención especial</span>TEXTOS BÍBLICOS</p>
+    <p class="motivo">por aprender y guardar en su corazón los textos de la Palabra de Dios durante el año 2026.</p>
+    <blockquote>He guardado tus palabras en mi corazón, para no pecar contra ti.<cite>Salmos 119:11 (NTV)</cite></blockquote>
+    <div class="firmas"><div><i></i><b>Miguel Peloc</b><small>Pastor</small></div><div><i></i><b>Miriam Cisnero</b><small>Pastora</small></div><div><i></i><b>Ruth Ávila</b><small>Maestra · Clase 1</small></div></div>
+    <p class="fecha">Perico, Jujuy · Domingo 20 de diciembre de 2026</p>
+  </div>
+</section>
+<section class="hoja" style="background-image:url('img/fondo_companerismo.png')">
+  <div class="contenido">
+    <img class="semillitas" src="img/semillitas.png" alt="">
+    <h1>DIPLOMA</h1>
+    <p class="clase"><img src="img/logo_renuevo.png" alt="">Clase 1 · Iglesia El Renuevo</p>
+    <p class="otorga">Se otorga el presente diploma a</p>
+    <div class="nombre"></div>
+    <p class="mencion"><span>Mención especial</span>COMPAÑERISMO</p>
+    <p class="motivo">por compartir, ayudar y cuidar a sus compañeros, mostrando el amor de Jesús en la clase durante el año 2026.</p>
+    <blockquote>Queridos amigos, sigamos amándonos unos a otros, porque el amor viene de Dios.<cite>1 Juan 4:7a (NTV)</cite></blockquote>
     <div class="firmas"><div><i></i><b>Miguel Peloc</b><small>Pastor</small></div><div><i></i><b>Miriam Cisnero</b><small>Pastora</small></div><div><i></i><b>Ruth Ávila</b><small>Maestra · Clase 1</small></div></div>
     <p class="fecha">Perico, Jujuy · Domingo 20 de diciembre de 2026</p>
   </div>

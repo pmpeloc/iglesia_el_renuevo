@@ -6,7 +6,7 @@ body { font-family: Nunito, sans-serif; color: #4a2a17; }
 .hoja { width: 297mm; height: 210mm; position: relative; overflow: hidden; page-break-after: always;
   background-size: 100% 100%; }
 .hoja:last-child { page-break-after: auto; }
-.contenido { position: absolute; left: 52mm; right: 52mm; top: 35mm; bottom: 38mm; text-align: center;
+.contenido { position: absolute; left: 52mm; right: 52mm; top: 34mm; bottom: 35mm; text-align: center;
   display: flex; flex-direction: column; align-items: center; }
 .clase img { height: 5.5mm; vertical-align: -1.3mm; margin-right: 1.2mm; }
 .semillitas { height: 17mm; }
@@ -26,3 +26,4 @@ blockquote cite { display: block; font: 800 10.5pt Nunito, sans-serif; font-styl
 .firmas i { display: block; width: 100%; border-top: 1pt solid #4a2a17; margin-bottom: 1.2mm; }
 .firmas b { font: 800 11pt Nunito, sans-serif; }
 .firmas small { font: 600 9.5pt Nunito, sans-serif; }
+.contenido > * { flex-shrink: 0; }
