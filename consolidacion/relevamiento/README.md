@@ -9,6 +9,7 @@ Primer paso de la **consolidación**: tener el listado completo de la iglesia pa
 
 | Hoja | Para qué | ¿Se escribe ahí? |
 |---|---|---|
+| **Buscar** (primera pestaña) | Se escribe un apellido o nombre en el recuadro amarillo (B3) y aparecen las coincidencias de Varones + Mujeres, con la hoja y la fila donde está cargada cada persona. No distingue mayúsculas ni tildes y acepta «nombre apellido» o «apellido nombre». Fórmula `LET` + `FILTER` en A6 (envuelta en `ARRAYFORMULA`, si no la columna «¿Dónde está cargado?» no se arma) | Solo el recuadro B3; el resto está bloqueado |
 | **Listado completo** | Junta Varones + Mujeres ordenados por apellido; arriba, el total | No: se arma sola y está bloqueada |
 | **Varones** | Carga de varones (filas 4 a 503) | Sí |
 | **Mujeres** | Carga de mujeres (filas 4 a 503) | Sí |
