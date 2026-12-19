@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iglesia El Renuevo · Perico, Jujuy</title>
+<meta name="description" content="Iglesia evangélica en Perico, Jujuy. Te invitamos el domingo a las 20:00 en República de Siria 255. Reuniones martes, miércoles, jueves, sábado y domingo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Iglesia El Renuevo · Te invitamos el domingo a las 20:00">
+<meta property="og:description" content="Iglesia evangélica en Perico, Jujuy. República de Siria 255. Venís como estás.">
+<meta property="og:url" content="https://elrenuevo.ar/">
+<meta property="og:image" content="https://elrenuevo.ar/assets/fotos/pulpito-385.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="576">
+<meta name="theme-color" content="#173d12">
+<link rel="icon" type="image/png" href="../../assets/logos/renuevo-R-1.png">
+<link rel="apple-touch-icon" href="../../assets/logos/renuevo-R-1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- ============ Primera pantalla: la tarjeta de invitación + la sala ============ -->
+<div class="split">
+  <div class="split-text">
+    <header class="card" id="tarjeta" aria-label="Tarjeta de invitación">
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="card-body">
+        <img class="card-logo" src="../../assets/logos/renuevo-R-1.png" width="513" height="513" alt="Logo de la Iglesia El Renuevo: una R con brotes en la base">
+        <p class="card-to lead" data-card="to" data-rise style="--i:0">Te invitamos</p>
+        <h1 class="card-name head" data-rise style="--i:1">Iglesia El Renuevo</h1>
+        <p class="card-kind" data-rise style="--i:2">Una iglesia evangélica en Perico, Jujuy</p>
+        <div class="card-when" data-rise style="--i:3">
+          <p class="lead"><span data-card="when">el domingo a las 20:00</span></p>
+          <p class="card-what" data-card="what">Reunión General, para toda la familia</p>
+          <p class="lead">República de Siria 255, Perico</p>
+        </div>
+        <a class="button button-main" data-rise style="--i:4" href="https://www.google.com/maps/search/?api=1&amp;query=Rep%C3%BAblica+de+Siria+255%2C+Perico%2C+Jujuy" target="_blank" rel="noopener">Cómo llegar</a>
+        <nav class="card-links" aria-label="En esta página">
+          <a class="link" href="#reuniones">Reuniones</a>
+          <a class="link" href="#primera-vez">Tu primera vez</a>
+          <a class="link" href="#invitar">Invitá a alguien</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- El talón de la tarjeta: lo vivo -->
+    <section class="stub" id="invitar" aria-labelledby="invitar-t">
+      <h2 class="head" id="invitar-t" data-reveal>Invitá a alguien</h2>
+      <p class="stub-note" data-reveal style="--i:1">Escribí el nombre, elegí la reunión y la tarjeta de arriba se completa sola. Después se la mandás por WhatsApp.</p>
+      <form class="invite" id="invite-form" onsubmit="return false">
+        <label class="invite-label" for="invite-name">¿A quién invitás?</label>
+        <input class="field" id="invite-name" name="nombre" type="text" autocomplete="off" maxlength="40" placeholder="Por ejemplo: Ana" enterkeyhint="done">
+        <fieldset class="invite-days">
+          <legend class="invite-label">¿A qué reunión?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="reunion" value="martes"><span>Martes · Oración</span></label>
+            <label class="chip"><input type="radio" name="reunion" value="miercoles"><span>Miércoles · Casa de Oración</span></label>
+            <label class="chip"><input type="radio" name="reunion" value="jueves"><span>Jueves · Enseñanza</span></label>
+            <label class="chip"><input type="radio" name="reunion" value="sabado"><span>Sábado · Raíces</span></label>
+            <label class="chip"><input type="radio" name="reunion" value="domingo" checked><span>Domingo · General</span></label>
+          </div>
+        </fieldset>
+        <p class="invite-label">Así le llega</p>
+        <p class="invite-preview" id="invite-preview" aria-live="polite">Hola, te invito el domingo a las 20:00 a la Reunión General de la Iglesia El Renuevo. Es en República de Siria 255, Perico. Te espero en la puerta. https://elrenuevo.ar</p>
+      </form>
+      <div class="stub-actions"><a class="button button-ink" id="invite-send" href="https://wa.me/?text=Hola%2C%20te%20invito%20el%20domingo%20a%20las%2020%3A00%20a%20la%20Reuni%C3%B3n%20General%20de%20la%20Iglesia%20El%20Renuevo.%20Es%20en%20Rep%C3%BAblica%20de%20Siria%20255%2C%20Perico.%20Te%20espero%20en%20la%20puerta.%20https%3A%2F%2Felrenuevo.ar" target="_blank" rel="noopener">Mandarla por WhatsApp</a><a class="link-plain stub-see" href="#tarjeta">Ver la tarjeta</a></div>
+    </section>
+  </div>
+
+  <div class="split-photo" aria-hidden="false">
+    <figure class="room duo">
+      <img class="is-on" src="../../assets/fotos/pulpito-272.jpg" width="960" height="1280" alt="Un joven predica con el micrófono frente al púlpito, bajo el cartel luminoso de la Iglesia El Renuevo">
+      <img src="../../assets/fotos/musicos-307.jpg" width="960" height="1280" alt="Dos jóvenes cantan y tocan la guitarra bajo el cartel de la iglesia" loading="lazy">
+      <img src="../../assets/fotos/mujeres-287.jpg" width="960" height="1280" alt="Seis mujeres oran de pie tomadas de la mano frente al cartel de la iglesia" loading="lazy">
+      <img src="../../assets/fotos/oracion-300.jpg" width="960" height="1280" alt="Mujeres jóvenes oran tomadas de la mano mientras un hermano extiende la mano hacia ellas" loading="lazy">
+    </figure>
+  </div>
+</div>
+
+<main>
+  <!-- ============ El talón de horarios ============ -->
+  <section class="week" id="reuniones" aria-labelledby="reuniones-t">
+    <h2 class="giant" id="reuniones-t" data-reveal>Reuniones</h2>
+    <div class="bars">
+      <details class="bar" open data-reveal style="--i:1">
+        <summary><span class="bar-day">Domingo · Reunión General</span><span class="bar-time nums">20:00</span></summary>
+        <p>Para toda la familia, con los chicos. Hay alabanza y una enseñanza de la Biblia; dura más o menos una hora y media. Si venís por primera vez, es la reunión para empezar.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:2">
+        <summary><span class="bar-day">Martes · Reunión de Oración</span><span class="bar-time nums">20:00</span></summary>
+        <p>Una noche para orar juntos.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:3">
+        <summary><span class="bar-day">Miércoles · Casa de Oración</span><span class="bar-time nums">20:30</span></summary>
+        <p>Oración y adoración guiada.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:4">
+        <summary><span class="bar-day">Jueves · Reunión de Enseñanza</span><span class="bar-time nums">20:00</span></summary>
+        <p>Una enseñanza de la Biblia.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:5">
+        <summary><span class="bar-day">Sábado · Adolescentes</span><span class="bar-time">por la tarde</span></summary>
+        <p>La reunión de los adolescentes. Horario a confirmar.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:6">
+        <summary><span class="bar-day">Sábado · Raíces, jóvenes</span><span class="bar-time nums">20:30</span></summary>
+        <p>La reunión de la red de jóvenes Raíces.</p>
+      </details>
+      <details class="bar" data-reveal style="--i:7">
+        <summary><span class="bar-day">Un sábado por mes · Varones y Mujeres</span><span class="bar-time nums">20:30</span></summary>
+        <p>El Encuentro de Varones y el Encuentro de Mujeres, cada uno un sábado al mes. La fecha la avisamos en Instagram y Facebook.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ Para cada edad: fotos pegadas con su etiqueta ============ -->
+  <section class="ages" id="edades" aria-labelledby="edades-t">
+    <h2 class="head" id="edades-t" data-reveal>Para cada edad</h2>
+    <ul class="tiles">
+      <li class="tile t1" data-reveal style="--i:0">
+        <div class="duo tile-photo"><img src="../../assets/fotos/ninos-abrazo-314.jpg" width="1356" height="1800" alt="Una nena sonríe y hace la V entre las sillas blancas" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Semillitas</h3><span>niños</span></div><div class="tag-row"><span>Red de niños</span><span>horario a confirmar</span></div></div>
+      </li>
+      <li class="tile t2" data-reveal style="--i:1">
+        <div class="duo tile-photo"><img src="../../assets/fotos/sonrisa-263.jpg" width="960" height="1280" alt="Un adolescente sonríe con los pulgares arriba junto a la consola de luces" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Adolescentes</h3><span>sábado</span></div><div class="tag-row"><span>Por la tarde</span><span>horario a confirmar</span></div></div>
+      </li>
+      <li class="tile t3" data-reveal style="--i:2">
+        <div class="duo tile-photo"><img src="../../assets/fotos/musicos-307.jpg" width="960" height="1280" alt="Dos jóvenes músicas, guitarra eléctrica y voz, bajo el cartel de la iglesia" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Raíces</h3><span class="nums">sábado 20:30</span></div><div class="tag-row"><span>Red de jóvenes</span><span>Siria 255</span></div></div>
+      </li>
+      <li class="tile t4" data-reveal style="--i:3">
+        <div class="duo tile-photo"><img src="../../assets/fotos/mujeres-287.jpg" width="960" height="1280" alt="Mujeres jóvenes oran de pie tomadas de la mano" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Mujeres</h3><span class="nums">20:30</span></div><div class="tag-row"><span>Encuentro de Mujeres</span><span>un sábado al mes</span></div></div>
+      </li>
+      <li class="tile t2" data-reveal style="--i:0">
+        <div class="duo tile-photo"><img src="../../assets/fotos/grupo-401.jpg" width="1280" height="576" alt="Hermanos de pie oran con la cabeza inclinada mientras dos hombres se entregan un regalo" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Varones</h3><span class="nums">20:30</span></div><div class="tag-row"><span>Encuentro de Varones</span><span>un sábado al mes</span></div></div>
+      </li>
+      <li class="tile t1" data-reveal style="--i:1">
+        <div class="duo tile-photo"><img src="../../assets/fotos/adoracion-343.jpg" width="1280" height="576" alt="Una fila de hermanas ora de pie frente al cartel luminoso" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Oración</h3><span class="nums">martes 20:00</span></div><div class="tag-row"><span>Y el miércoles a las 20:30</span><span>Casa de Oración</span></div></div>
+      </li>
+      <li class="tile t4" data-reveal style="--i:2">
+        <div class="duo tile-photo"><img src="../../assets/fotos/biblia-269.jpg" width="960" height="1280" alt="Una señora sigue el texto con el dedo en su Biblia abierta" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Enseñanza</h3><span class="nums">jueves 20:00</span></div><div class="tag-row"><span>Con la Biblia abierta</span><span>adultos</span></div></div>
+      </li>
+      <li class="tile t3" data-reveal style="--i:3">
+        <div class="duo tile-photo"><img src="../../assets/fotos/congregacion-361.jpg" width="1280" height="576" alt="La congregación ora de pie con los ojos cerrados" loading="lazy"></div>
+        <div class="tag"><div class="tag-row"><h3>Toda la familia</h3><span class="nums">domingo 20:00</span></div><div class="tag-row"><span>Reunión General</span><span>todas las edades</span></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ Carta del pastor ============ -->
+  <section class="letter-wrap" id="quienes-somos" aria-labelledby="quienes-t">
+    <article class="letter" data-reveal>
+      <img class="letter-mark" src="../../assets/logos/renuevo-R-6.png" width="513" height="513" alt="">
+      <h2 class="head" id="quienes-t">Quiénes somos</h2>
+      <p>Somos la Iglesia El Renuevo, una iglesia evangélica de Perico. Formamos parte del Movimiento Cristiano y Misionero. Nos juntamos en República de Siria 255, casi siempre a las ocho de la noche.</p>
+      <p>Un renuevo es el brote que vuelve a salir de un tronco cortado. Por eso nos llamamos así: creemos que en Cristo nadie está terminado, y que Dios hace nuevas las cosas.</p>
+      <blockquote class="verse">
+        <p>«Porque si el árbol fuere cortado, aún queda de él esperanza; retoñará aún, y sus renuevos no faltarán.»</p>
+        <cite>Job 14:7 · Reina-Valera 1960</cite>
+      </blockquote>
+      <p>Nuestro lema es <mark>«Renovados para renovar»</mark>: lo que Dios hace en nosotros lo queremos compartir con los demás.</p>
+      <p>Somos familias del barrio, en sillas de plástico, con la Biblia abierta. Si te animás a venir, te esperamos en la puerta.</p>
+      <p class="sign">Misael Peloc</p>
+      <p class="sign-role">Pastor de la Iglesia El Renuevo</p>
+    </article>
+    <div class="scallops scallops-down" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tear">
+      <p>¿Querés hablar con el pastor? <a class="link-plain" href="mailto:pastor@elrenuevo.ar">pastor@elrenuevo.ar</a></p>
+      <a class="button button-ink" href="mailto:pastor@elrenuevo.ar?subject=Hola%20pastor%20Misael">Escribirle</a>
+    </div>
+  </section>
+
+  <!-- ============ Tu primera vez: el itinerario ============ -->
+  <section class="first" id="primera-vez" aria-labelledby="primera-t">
+    <div class="first-text">
+      <h2 class="head" id="primera-t" data-reveal>Tu primera vez</h2>
+      <p data-reveal style="--i:1">Si nunca fuiste a una iglesia evangélica, o hace mucho que no vas, esto es lo que pasa un domingo a la noche.</p>
+      <div class="duo first-photo" data-reveal style="--i:2"><img src="../../assets/fotos/congregacion-biblia-384.jpg" width="576" height="1280" alt="Un chico lee la Biblia en primer plano; detrás, la gente sentada escucha" loading="lazy"></div>
+    </div>
+    <div class="slip" data-reveal style="--i:1">
+      <h3>Antes</h3>
+      <p class="row"><span>Llegás a República de Siria 255</span><span class="dots"></span><span>antes de las 20</span></p>
+      <p class="row"><span>Te recibe alguien en la puerta</span><span class="dots"></span><span>en la entrada</span></p>
+      <h3>Durante</h3>
+      <p class="row"><span>Cantamos y alabamos a Dios</span><span class="dots"></span><span>al empezar</span></p>
+      <p class="row"><span>Una enseñanza de la Biblia</span><span class="dots"></span><span>después</span></p>
+      <h3>Lo que conviene saber</h3>
+      <p class="row"><span>No se cobra nada</span><span class="dots"></span><span>gratis</span></p>
+      <p class="row"><span>No hay que anotarse</span><span class="dots"></span><span>venís y listo</span></p>
+      <p class="row"><span>Podés venir con tus chicos</span><span class="dots"></span><span>hay lugar</span></p>
+      <p class="row row-total"><span>Venís como estás</span><span class="dots"></span><span class="nums">1 h 30 aprox.</span></p>
+    </div>
+  </section>
+
+  <!-- ============ Cómo llegar: la tarjeta de visita sobre la sala ============ -->
+  <section class="visit" id="como-llegar" aria-labelledby="llegar-t">
+    <div class="duo visit-photo"><img src="../../assets/fotos/pulpito-385.jpg" width="1280" height="576" alt="El pastor predica junto al púlpito, con el cartel luminoso «Iglesia El Renuevo» detrás" loading="lazy"></div>
+    <div class="visit-card" data-reveal>
+      <h2 class="lead" id="llegar-t">Cómo llegar</h2>
+      <p class="visit-address">República de Siria 255<br>Perico, Jujuy</p>
+      <dl class="hours nums">
+        <div><dt>Martes · oración</dt><dd>20:00</dd></div>
+        <div><dt>Jueves · enseñanza</dt><dd>20:00</dd></div>
+        <div><dt>Domingo · general</dt><dd>20:00</dd></div>
+      </dl>
+      <p class="visit-contact"><a class="link-plain" href="https://chat.whatsapp.com/KXWWuFHvLpR8gsYQAJ7REh" target="_blank" rel="noopener">Grupo de WhatsApp</a> · <a class="link-plain" href="mailto:info@elrenuevo.ar">info@elrenuevo.ar</a></p>
+      <a class="button button-main button-full" href="https://www.google.com/maps/search/?api=1&amp;query=Rep%C3%BAblica+de+Siria+255%2C+Perico%2C+Jujuy" target="_blank" rel="noopener">Abrir el mapa</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ El dorso de la tarjeta ============ -->
+<footer class="back" aria-labelledby="dorso-t">
+  <div class="stripe stripe-thin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="back-panel">
+    <div class="scallops scallops-up" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="back-grid">
+      <div class="back-msg" data-reveal>
+        <h2 class="head" id="dorso-t">Iglesia El Renuevo</h2>
+        <p class="lead">Renovados para renovar.</p>
+        <p>Esta tarjeta te la puede pasar cualquiera de nosotros. Si te llegó, ya estás invitado.</p>
+      </div>
+      <div class="back-address" data-reveal style="--i:1">
+        <figure class="stamp duo"><img src="../../assets/fotos/biblia-269.jpg" width="960" height="1280" alt="Una Biblia abierta en las manos de una hermana" loading="lazy"></figure>
+        <ul class="addr">
+          <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rep%C3%BAblica+de+Siria+255%2C+Perico%2C+Jujuy" target="_blank" rel="noopener">República de Siria 255, Perico</a></li>
+          <li><a class="link" href="mailto:info@elrenuevo.ar">info@elrenuevo.ar</a></li>
+          <li><a class="link" href="mailto:pastor@elrenuevo.ar">pastor@elrenuevo.ar</a></li>
+          <li><a class="link" href="https://www.instagram.com/iglesiaelrenuevo.ok/" target="_blank" rel="noopener">Instagram</a> · <a class="link" href="https://www.facebook.com/iglesiaelrenuevo.ok" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a class="link" href="https://chat.whatsapp.com/KXWWuFHvLpR8gsYQAJ7REh" target="_blank" rel="noopener">Grupo de WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="imprint">Iglesia El Renuevo · Movimiento Cristiano y Misionero (MCyM) · Perico, Jujuy · elrenuevo.ar</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -426,6 +426,7 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 | Programa de donaciones Hebrón | Documentado | DOCX de sostenimiento + DOCX de sillas |
 | Serie "El corazón del servidor" | En curso | Al menos 2 mensajes trabajados. Tiene formato PDF apunte. |
 | Estudios para jóvenes/adolescentes | Recurrente | Uso de formatos visuales comparativos |
+| Sitio web elrenuevo.ar (landing) | Eligiendo maqueta (dic 2026) | 3 maquetas de ChatGPT; falta que Misael elija, el WhatsApp y confirmar 20:00/20:30. Ver `renuevo_app/README.md` |
 | Consolidación: relevamiento de la congregación | En carga (dic 2026) | Google Sheets con hojas Varones/Mujeres y listado automático; después se arman equipos pequeños por barrio. Ver `consolidacion/relevamiento/README.md` |
 
 ---

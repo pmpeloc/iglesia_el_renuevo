@@ -1,0 +1,61 @@
+<title>El Renuevo: tres propuestas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Fondo neutro oscuro para comparar; pestañas arriba, maqueta completa abajo, a todo el ancho disponible. */
+:root{
+  --bg:#141615; --band:#1f2321; --ink:#eef1ee; --soft:#a9b0aa; --verde:#5dbe2c; --verde-ink:#0e1a09;
+  --f:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.intro{margin:0 0 28px;color:var(--soft);max-width:64ch}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:2}
+.tabs button{font:inherit;color:var(--ink);background:var(--band);border:0;padding:14px 12px;text-align:left;cursor:pointer;display:grid;gap:2px;transition:background .15s}
+.tabs button span{color:var(--soft);font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--verde);color:var(--verde-ink)}
+.tabs button[aria-selected="true"] span{color:var(--verde-ink)}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.panel{margin-top:16px}
+.panel p{margin:0 0 16px;max-width:70ch}
+.panel img{display:block;width:100%;height:auto}
+footer{color:var(--soft);font-size:15px;margin-top:32px;max-width:70ch}
+@media (max-width:560px){.tabs button{font-size:15px;padding:12px 10px}.tabs button span{display:none}}
+</style>
+
+<div class="wrap">
+  <h1>Tres propuestas de ChatGPT para elrenuevo.ar</h1>
+  <p class="intro">Diseñadas por ChatGPT con el logo, cuatro fotos reales de Renuevo Media y los datos de la iglesia. Son maquetas de la página completa en computadora; la elegida se arma en código, también adaptada al celular.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-controls="p1" aria-selected="true">1 · El renuevo que brota<span>Luminosa, orgánica, verde</span></button>
+    <button role="tab" id="t2" aria-controls="p2" aria-selected="false">2 · Una luz encendida<span>De noche, cine, luz azul</span></button>
+    <button role="tab" id="t3" aria-controls="p3" aria-selected="false">3 · Familia de barrio<span>Álbum, collage, colores</span></button>
+  </div>
+
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <p>El brote que sale del tronco cortado (Job 14:7) es la imagen principal. Fotos reales en formas suaves, mucho aire y verde lima.</p>
+    <img src="chatgpt/propuesta1.jpg" width="1440" height="2160" alt="Propuesta 1: Renovados para renovar con un brote verde saliendo de un tronco, reuniones, tu primera vez, redes por edad y versículo de Job 14:7">
+  </section>
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <p>La iglesia como la luz encendida del barrio a las 20 hs. Oscura y de cine, con la luz azul del escenario, los horarios como reloj luminoso y letras enormes.</p>
+    <img src="chatgpt/propuesta2.jpg" width="1440" height="2160" alt="Propuesta 2: fondo oscuro con la foto del pastor en el escenario azul, horarios como reloj LED verde">
+  </section>
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <p>Un álbum familiar: fotos reales como polaroids, cinta, papel rasgado, dibujos a mano y varios colores cálidos. Como una familia que te abre la puerta.</p>
+    <img src="chatgpt/propuesta3.jpg" width="1440" height="2160" alt="Propuesta 3: collage colorido con fotos tipo polaroid, horarios en hoja de cuaderno y redes por edad en papelitos de colores">
+  </section>
+
+  <footer>Detalles a corregir en la que elijas: falta el número de WhatsApp para «Escribinos» y confirmar los horarios (Instagram dice 20:00 y algunos flyers 20:30).</footer>
+</div>
+
+<script>
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+}));
+</script>
