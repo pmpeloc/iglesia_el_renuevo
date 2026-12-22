@@ -1,6 +1,8 @@
 # elrenuevo.ar — landing de Iglesia El Renuevo
 
-Estado al 19/12/2026: **esperando que Misael elija una de las 3 maquetas de ChatGPT.**
+Estado al 22/12/2026: **Misael eligió la maqueta 1 y aprobó el diseño.** Mandan sobre este archivo:
+`docs/superpowers/specs/2026-12-22-sitio-elrenuevo-design.md` y el plan de la entrega 1 en `docs/superpowers/plans/`.
+Horarios confirmados: 20:30 todas las noches; niños, domingo 10:00.
 
 Comparador privado (pestañas con las 3 maquetas): https://claude.ai/artifact/6XSLw9MLyin2L3Nms1sEBu
 (se publica desde `elegir.html`; republicar con el mismo archivo mantiene el link).
