@@ -1,5 +1,0 @@
-# Maquetas originales de ChatGPT (7–23 MB c/u): quedan en disco, se versionan los JPG
-chatgpt/*.png
-chatgpt/p*_preview.jpg
-# Capturas y hojas de trabajo de la skill de diseño
-.taste-skill/

@@ -10,3 +10,6 @@ tmp/
 
 # Convención Cuyo (Mendoza): vive en su propia rama/repo, no es de El Renuevo
 convencion_cuyo_2026/
+
+# Sitio elrenuevo.ar: tiene su propio repo privado (pmpeloc/elrenuevo_app)
+renuevo_app/
