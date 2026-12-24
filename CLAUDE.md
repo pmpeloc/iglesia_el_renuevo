@@ -426,8 +426,9 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 | Programa de donaciones Hebrón | Documentado | DOCX de sostenimiento + DOCX de sillas |
 | Serie "El corazón del servidor" | En curso | Al menos 2 mensajes trabajados. Tiene formato PDF apunte. |
 | Estudios para jóvenes/adolescentes | Recurrente | Uso de formatos visuales comparativos |
-| Sitio web elrenuevo.ar (landing) | Eligiendo maqueta (dic 2026) | 3 maquetas de ChatGPT; falta que Misael elija, el WhatsApp y confirmar 20:00/20:30. Ver `renuevo_app/README.md` |
+| Sitio web elrenuevo.ar | En línea (22/12/2026); sigue el panel | Repo propio y privado `pmpeloc/elrenuevo_app`, en la carpeta `renuevo_app/`. Maqueta 1 elegida; programa Claude Duet. Ver `renuevo_app/README.md` |
 | Semillitas (red de niños): diplomas y certificados 2026 | Listos para imprimir (dic 2026) | Clase 1 diplomas, Clase 2 y Clase 3 certificados de fin de año, hechos con ChatGPT; entrega dom 20/12. Ver `red_niños/README.md` |
+| Tarjetas de bienvenida (100 promesas) | Listas para imprimir (dic 2026) | Una cara, 10 × 7 cm, 8 por A4, paleta azul (la impresora no tiene amarillo), hechas con ChatGPT. Promesas RVR1960 cotejadas, fragmentos con «…». Ver `bienvenida/tarjetas/` |
 | Consolidación: relevamiento de la congregación | En carga (dic 2026) | Google Sheets con hojas Varones/Mujeres y listado automático; después se arman equipos pequeños por barrio. Ver `consolidacion/relevamiento/README.md` |
 
 ---
