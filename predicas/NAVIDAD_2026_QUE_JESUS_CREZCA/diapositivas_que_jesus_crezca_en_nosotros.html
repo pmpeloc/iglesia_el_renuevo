@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Que Jesús crezca en nosotros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Un bloque del bosquejo = una diapositiva. Una imagen por diapositiva; las notas llevan el bloque completo (cajas de color como el bosquejo). */
+:root {
+    --paper: #FFF8EC;
+    --ink: #161616;
+    --accent: #1F5FA8;   /* azul noche de Navidad */
+    --app: #2F5D6B;      /* aplicación: azul petróleo */
+    --f: 'Montserrat', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #000; cursor: none; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: grid; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; background: var(--paper); color: var(--ink); font-family: var(--f); }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; z-index: 1; }
+
+/* UNA imagen: cuadrada de borde a borde + texto */
+.slide.una { grid-template-columns: 1000px 1fr; }
+.pic { height: 1080px; overflow: hidden; border-right: 10px solid var(--ink); background: #fff; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 60px 56px; overflow: hidden; }
+
+/* SOLO texto */
+.slide.solo { grid-template-columns: 1fr; }
+.slide.solo .text { align-items: center; text-align: center; padding: 60px 110px; }
+.slide.solo .kicker { align-self: center; }
+.slide.app { background: var(--app); color: #fff; }
+.slide.app .kicker { background: var(--paper); color: var(--ink); }
+.slide.app em { color: #FFD58A; }
+
+.kicker { align-self: flex-start; padding: 16px 32px; border-radius: 40px; background: var(--ink); color: #fff; font: 800 58px/1.15 var(--f); }
+.title { font: 900 120px/1.02 var(--f); letter-spacing: -.03em; }
+.title em, .big em, .lista em { font-style: normal; color: var(--accent); }
+.big { font: 900 96px/1.06 var(--f); letter-spacing: -.02em; }
+.ref { font: 900 88px/1 var(--f); color: var(--accent); }
+.lista { font: 900 88px/1.15 var(--f); letter-spacing: -.02em; display: flex; flex-direction: column; gap: 30px; }
+.slide.solo .big { font-size: 128px; }
+
+/* TABLA comparativa a pantalla completa */
+.slide.tabla { grid-template-columns: 1fr; }
+.slide.tabla .text { padding: 50px 70px; gap: 30px; }
+.cmp { width: 100%; border-collapse: collapse; font: 800 50px/1.15 var(--f); }
+.cmp th, .cmp td { border: 6px solid var(--ink); padding: 18px 26px; text-align: left; vertical-align: middle; }
+.cmp th { background: var(--ink); color: #fff; font-weight: 900; font-size: 56px; }
+.cmp th em { font-style: normal; color: #FFB59E; }
+.cmp.c5 { font-size: 48px; line-height: 1.08; }
+.cmp.c5 th { font-size: 52px; }
+.cmp.c5 th, .cmp.c5 td { padding: 12px 22px; }
+.cmp td:first-child { width: 330px; background: #F1E2C8; font-weight: 900; color: var(--accent); }
+
+.slide.active .text > * { animation: up .7s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+.notes { display: none; }
+.progress { position: fixed; left: 0; bottom: 0; height: 8px; background: var(--accent); z-index: 1000; transition: width .5s var(--ease); }
+
+/* TRES imágenes en fila (comparación) */
+.slide.tres { grid-template-columns: 1fr; }
+.slide.tres .text { padding: 40px 50px; gap: 26px; justify-content: flex-start; }
+.fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.fila figure { display: flex; flex-direction: column; gap: 16px; }
+.fila img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 8px solid var(--ink); display: block; background:#fff; }
+.fila figcaption { font: 900 58px/1.05 var(--f); text-align: center; letter-spacing: -.02em; }
+.fila figcaption em { font-style: normal; color: var(--accent); }
+.fila figure.si img { border-color: var(--accent); }
+.cita { font: 900 104px/1.1 var(--f); letter-spacing: -.02em; }
+.cita em { font-style: normal; color: var(--accent); }
+.firma { font: 800 64px/1.1 var(--f); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- 1 PORTADA -->
+<section class="slide una">
+  <div class="pic"><img src="img/01_portada.jpg" alt=""></div>
+  <div class="text"><div class="title">Que Jesús <em>crezca</em> en nosotros</div><div class="ref">Lucas 2:52</div></div>
+  <aside class="notes"><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y Jesús crecía en sabiduría y en estatura, y <u>en gracia para con Dios y los hombres.</u>"</p><p><span style="color:#e05555;font-weight:800">Lucas 2:52</span></p></div></aside>
+</section>
+
+<!-- 2 INTRODUCCION -->
+<section class="slide una">
+  <div class="pic"><img src="img/02_intro.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Introducción</div><div class="big">Nació… ¿y <em>creció</em>?</div></div>
+  <aside class="notes"><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">El pesebre de casa (se puede mostrar la figurita).</span> Muchos armamos el pesebre en diciembre: María, José, los pastores y el niñito en el medio. En enero lo envolvemos en papel de diario y lo guardamos en una caja. Al diciembre siguiente lo sacamos y el niñito tiene el mismo tamaño. Diez años después, sigue igual.</p><p><strong>El niño del pesebre de yeso nunca crece.</strong></p></div><p>En Navidad se escucha mucho: <em>«Que el niñito Jesús nazca en nuestros corazones»</em>. Para quien todavía no lo conoce, es una verdad hermosa: Jesús tiene que nacer en nosotros. Pero si solo nace y no crece, queda como el del pesebre: un momento lindo en diciembre que después se guarda en la caja.</p><p>Muchos tuvimos un día en que Jesús «nació» en nosotros. Pero los años pasan y <strong>Jesús sigue ocupando en nuestra vida el mismo lugarcito del primer día</strong>: el del pesebre.</p><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong style="color:#f0c040">El deseo de Dios no es solo que Jesús nazca en nosotros, sino que crezca en nosotros.</strong></p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y dio a luz a su hijo primogénito, y lo envolvió en pañales, y <u>lo acostó en un pesebre</u>, porque no había lugar para ellos en el mesón."</p><p><span style="color:#e05555;font-weight:800">Lucas 2:7</span></p></div><p>La Biblia empieza con Jesús en el pesebre, pero no lo deja ahí.</p></aside>
+</section>
+
+<!-- 3 PUNTO 1 -->
+<section class="slide una">
+  <div class="pic"><img src="img/03_punto1.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 1</div><div class="title">El niño <em>creció</em></div><div class="big">Lucas marca las rayitas</div></div>
+  <aside class="notes"><h3>1. El niño creció</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p><em>El mismo Jesús que nació en el pesebre fue creciendo, y la Biblia se ocupa de contarlo.</em></p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">Las rayitas en el marco de la puerta.</span> En muchas casas hay rayitas de birome en el marco de una puerta, con un nombre y una fecha: «Juani, 4 años», «Juani, 5 años». Cada cumpleaños se lo para al chico contra la pared para ver cuánto creció. Si un año la rayita queda en el mismo lugar, no festejamos: nos preocupamos y lo llevamos al pediatra.</p></div><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong style="color:#f0c040">Para los chicos: ¿quién tiene rayitas en su casa?</strong></p></div><p>Lucas va marcando las «rayitas» de Jesús. Primero, recién nacido en el pesebre (2:7). Después:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y <u>el niño crecía</u> y se fortalecía, y se llenaba de sabiduría; y la gracia de Dios era sobre él."</p><p><span style="color:#e05555;font-weight:800">Lucas 2:40</span></p></div><p>A los 12 años lo encontramos en el templo (2:42-49), y Lucas vuelve a marcar:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y <u>Jesús crecía</u> en sabiduría y en estatura, y <u>en gracia para con Dios y los hombres.</u>"</p><p><span style="color:#e05555;font-weight:800">Lucas 2:52</span></p></div><p>La palabra que usa Lucas para <strong>crecía</strong> significa «avanzaba abriéndose camino», como quien va cortando monte para avanzar. No es un crecimiento quieto: es ir para adelante.</p><p><strong>«¿Cómo va a crecer Jesús, si es Dios?»</strong> Jesús no se hizo «más Dios» con los años. Siendo Dios de verdad, también fue hombre de verdad, y como hombre pasó por cada etapa: bebé, niño, adolescente, adulto. Por eso entiende nuestro proceso.</p></aside>
+</section>
+
+<!-- 4 PUNTO 1 SOFIA -->
+<section class="slide una">
+  <div class="pic"><img src="img/04_sofia.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 1 · La oración de Sofía</div><div class="cita">«Jeju, te doy gracia por eta comida, benicela, <em>amén</em>»</div><div class="firma">Sofía, 4 años</div></div>
+  <aside class="notes"><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Mi hija Sofía tiene 4 años. Por ahora su oración es la de la comida, y dice así: <em>«Jeju, te doy gracia por eta comida, benicela, amén»</em>. Es hermosa, y a los 4 años es exactamente la oración que tiene que hacer: es su primera rayita. El problema sería que pasen los años y, a los 15 o a los 30, siga siendo la misma.</p></div><p>Con nosotros puede pasar lo mismo. Muchas veces medimos nuestra vida con Dios solo por el día en que empezó: «yo me convertí en tal año». Esa fecha es la primera rayita. La pregunta es cuánto creció Jesús en nosotros desde entonces. Si oramos igual que el primer año, sabemos de la Palabra lo mismo que el primer año y reaccionamos en casa igual que antes, la rayita no se movió.</p></aside>
+</section>
+
+<!-- 5 APLICACION 1 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="big">Hacer nuestra <em>rayita</em></div><div class="lista"><div>Cómo oramos</div><div>Cómo leemos la Biblia</div><div>Cómo tratamos a los de casa</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Necesitamos hacernos nuestra «rayita»: anotar con sinceridad dónde estamos hoy (cómo oramos, cómo leemos la Biblia, cómo tratamos a los de casa), para que en la próxima Navidad podamos ver que Jesús creció en nosotros.</p></div></aside>
+</section>
+
+<!-- 6 PUENTE 1-2 -->
+<section class="slide solo">
+  <div class="text"><div class="big">Crecía «en gracia»… ¿Qué es la <em>gracia</em>?</div></div>
+  <aside class="notes"><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p>Lucas dice que Jesús crecía «en gracia». Pero <strong style="color:#f0c040">¿qué es la gracia?</strong> Juan nos ayuda: nos dice de qué estaba lleno Jesús.</p></div></aside>
+</section>
+
+<!-- 7 PUNTO 2 -->
+<section class="slide una">
+  <div class="pic"><img src="img/07_punto2.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 2</div><div class="title">Lleno de <em>gracia</em> y de <em>verdad</em></div><div class="lista" style="font-size:72px"><div><em>Gracia:</em> un regalo</div><div><em>Verdad:</em> sin máscara</div></div></div>
+  <aside class="notes"><h3>2. Lleno de gracia y de verdad</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p><em>Lo que tiene que crecer en nosotros es lo que había en Jesús: gracia y verdad, las dos juntas.</em></p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y aquel Verbo fue hecho carne, y habitó entre nosotros (y vimos su gloria, gloria como del unigénito del Padre), <u>lleno de gracia y de verdad.</u>"</p><p><span style="color:#e05555;font-weight:800">Juan 1:14</span></p></div><p><strong>Gracia:</strong> un regalo que no se gana; amor que da sin que lo merezcamos. Esta noche se entiende fácil: <strong>un regalo de Navidad no se paga. Si lo pagamos, ya no es un regalo: es una compra.</strong></p><p><strong>Verdad:</strong> literalmente «lo que no está tapado»: lo real, sin máscara y sin engaño.</p><p>Traen ante Jesús a una mujer sorprendida en adulterio para apedrearla. Jesús hace que los acusadores se vayan uno por uno, y después le habla a ella:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Enderezándose Jesús, y no viendo a nadie sino a la mujer, le dijo: Mujer, ¿dónde están los que te acusaban? ¿Ninguno te condenó? Ella dijo: Ninguno, Señor. Entonces Jesús le dijo: <u>Ni yo te condeno</u>; vete, <u>y no peques más.</u>"</p><p><span style="color:#e05555;font-weight:800">Juan 8:10-11</span></p></div><p><strong>«Ni yo te condeno»</strong> es la gracia. <strong>«No peques más»</strong> es la verdad. Están las dos en una sola frase.</p></aside>
+</section>
+
+<!-- 8 PUNTO 2 MEDICOS -->
+<section class="slide tres">
+  <div class="text">
+    <div class="kicker">Punto 2 · Los tres médicos</div>
+    <div class="fila">
+      <figure><img src="img/08a_medico.jpg" alt=""><figcaption>Gracia sin verdad</figcaption></figure>
+      <figure><img src="img/08b_medico.jpg" alt=""><figcaption>Verdad sin gracia</figcaption></figure>
+      <figure class="si"><img src="img/08c_medico.jpg" alt=""><figcaption><em>Gracia y verdad</em></figcaption></figure>
+    </div>
+  </div>
+  <aside class="notes"><h3>2. Los tres médicos</h3><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Imaginemos tres médicos que tienen que darnos un diagnóstico difícil.</p><p><strong style="color:#fff">El primero</strong> nos dice «no tenés nada, andá tranquilo» para no hacernos sentir mal: es amable, pero nos deja morir. <strong>Gracia sin verdad.</strong></p><p><strong style="color:#fff">El segundo</strong> nos tira el diagnóstico de mala manera y se va: dice la verdad, pero nos aplasta. <strong>Verdad sin gracia.</strong></p><p><strong style="color:#fff">El tercero</strong> se sienta al lado, nos dice la verdad completa, nos toma la mano y nos dice: «lo vamos a tratar juntos». <strong>Así es Jesús: lleno de las dos.</strong></p></div><p>¿Y cómo crece eso en nosotros? No lo fabricamos nosotros: lo recibimos de Él.</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Porque <u>de su plenitud tomamos todos</u>, y <u>gracia sobre gracia.</u>"</p><p><span style="color:#e05555;font-weight:800">Juan 1:16</span></p></div><p>Jesús está lleno; nosotros vamos tomando de lo que Él tiene, una gracia detrás de otra.</p><p><strong>Qué nos pasa:</strong> casi siempre nos sobra una y nos falta la otra. Algunos somos «todo gracia»: todo se perdona, nada se corrige, en casa nadie pone límites. Otros somos «todo verdad»: decimos las cosas como son, pero dejamos heridos por todos lados. Crecer en Jesús es que las dos vayan creciendo juntas.</p></aside>
+</section>
+
+<!-- 9 APLICACION 2 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="big">¿Cuál nos <em>falta</em>?</div><div class="lista"><div><em>Gracia:</em> perdonar lo guardado</div><div><em>Verdad:</em> la charla pendiente</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Necesitamos preguntarnos cuál de las dos nos falta.</p><p><strong style="color:#fff">Si nos falta gracia:</strong> podemos empezar perdonando algo que venimos guardando.</p><p><strong style="color:#fff">Si nos falta verdad:</strong> podemos animarnos a esa charla pendiente con un hijo o con el cónyuge, pero con la mano tendida, como el tercer médico.</p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Antes bien, <u>creced en la gracia</u> y el conocimiento de nuestro Señor y Salvador Jesucristo. A él sea gloria ahora y hasta el día de la eternidad. Amén."</p><p><span style="color:#e05555;font-weight:800">2 Pedro 3:18</span></p></div></aside>
+</section>
+
+<!-- 10 PUENTE 2-3 -->
+<section class="slide solo">
+  <div class="text"><div class="big">Si crece, se tiene que <em>notar</em></div></div>
+  <aside class="notes"><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p>Si la gracia y la verdad crecen de verdad, <strong style="color:#f0c040">se tienen que notar</strong>. Lucas dice dónde se notaban en Jesús: «para con Dios y los hombres».</p></div></aside>
+</section>
+
+<!-- 11 PUNTO 3 -->
+<section class="slide una">
+  <div class="pic"><img src="img/11_punto3.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 3</div><div class="title">Ante <em>Dios</em> y ante la <em>gente</em></div><div class="big">Para arriba y para los costados</div></div>
+  <aside class="notes"><h3>3. Ante Dios y ante la gente</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p><em>El crecimiento de verdad se nota en dos direcciones: hacia arriba, con Dios, y hacia los costados, con la gente de todos los días.</em></p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p><span style="color:#4aa3d8;font-weight:800">El árbol (con las manos: una arriba, otra al costado).</span> Un árbol crece para arriba, buscando el sol, y también crece para los costados: sus ramas dan sombra y fruta a los que pasan. Un árbol que solo crece para arriba, sin ramas, sería un palo. Uno que tiene ramas pero no busca el sol se seca.</p></div><p><strong>Hacia los costados.</strong> Después del templo, a los 12 años, Lucas cuenta:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Y descendió con ellos, y volvió a Nazaret, y <u>estaba sujeto a ellos.</u> Y su madre guardaba todas estas cosas en su corazón."</p><p><span style="color:#e05555;font-weight:800">Lucas 2:51</span></p></div><p>El Hijo de Dios volvió a su casa y obedecía a sus padres. En su pueblo lo conocían como «el carpintero» (lo cuenta Marcos). La gracia de Jesús se veía primero en la casa y en el trabajo.</p><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong style="color:#f0c040">Para los chicos: Jesús también obedecía a su mamá y a su papá.</strong></p></div><p><strong>Hacia arriba.</strong> Pasan unos treinta años casi en silencio. Jesús todavía no había hecho ningún milagro ni había predicado en público, y en su bautismo el Padre dice:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"y descendió el Espíritu Santo sobre él en forma corporal, como paloma, y vino una voz del cielo que decía: Tú eres mi Hijo amado; <u>en ti tengo complacencia.</u>"</p><p><span style="color:#e05555;font-weight:800">Lucas 3:22</span></p></div><p>Dios se agradó de esos años escondidos en Nazaret, de obediencia y de trabajo, antes de cualquier milagro.</p><p><strong>Qué nos pasa:</strong> a veces queremos crecer solo hacia arriba: mucha reunión, mucha alabanza, pero en casa seguimos igual de impacientes. Y otras veces solo hacia los costados: somos buena gente, pero no buscamos a Dios. Si Jesús crece en nosotros, lo primero que lo nota es la familia.</p></aside>
+</section>
+
+<!-- 12 APLICACION 3 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="lista"><div><em>Para arriba:</em> un rato fijo con Dios</div><div><em>Para los costados:</em> una persona de casa</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p><strong style="color:#fff">Hacia arriba:</strong> buscar un rato fijo con Dios cada día, aunque sean diez minutos.</p><p><strong style="color:#fff">Hacia los costados:</strong> elegir a una persona de casa y tratarla como la trataría Jesús, con gracia y con verdad.</p><p>Cuando Jesús crece en nosotros, lo tienen que notar Dios y la gente.</p></div></aside>
+</section>
+
+<!-- 13 CONCLUSION -->
+<section class="slide una">
+  <div class="pic"><img src="img/13_conclusion.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Conclusión</div><div class="big">Es necesario que <em>él crezca</em></div><div class="ref">Juan 3:30</div></div>
+  <aside class="notes"><h3>Conclusión</h3><p>Volvemos al pesebre. En enero lo vamos a guardar en la caja, y está bien: es un adorno. <strong>Pero no guardemos a Jesús con él.</strong> Juan el Bautista dijo la frase que buscamos esta noche:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"<u>Es necesario que él crezca</u>, pero que yo mengüe."</p><p><span style="color:#e05555;font-weight:800">Juan 3:30</span></p></div><p>Es el mismo verbo «crecer» que Lucas usó para el niño Jesús. Nuestro deseo de Navidad no se queda en «que Jesús nazca», sino que sigue: <strong>«que Jesús crezca en nosotros»</strong>.</p></aside>
+</section>
+
+<!-- 14 LLAMADO -->
+<section class="slide solo">
+  <div class="text"><div class="big">Que Jesús <em>nazca</em>… y que <em>crezca</em></div><div class="lista"><div>Recibirlo hoy · Dejarlo crecer</div></div></div>
+  <aside class="notes"><h3>Llamado</h3><div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#e0c0ff"><p><strong style="color:#b060e0">Para los que todavía no lo conocen</strong>, incluidas las familias que nos visitan: para ustedes la frase es verdad esta noche. Jesús puede nacer hoy en el corazón.</p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>"Mas <u>a todos los que le recibieron</u>, a los que creen en su nombre, <u>les dio potestad de ser hechos hijos de Dios;</u>"</p><p><span style="color:#e05555;font-weight:800">Juan 1:12</span></p></div><div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#e0c0ff"><p><strong style="color:#b060e0">Para los que ya lo recibimos hace tiempo:</strong> Jesús nació en nosotros, pero tal vez quedó del tamaño del pesebre. Esta noche podemos hacer una nueva rayita en el marco de la puerta y pedirle que crezca en nosotros en gracia y en verdad, ante Dios y ante la gente.</p></div></aside>
+</section>
+</main>
+</div>
+
+<script>
+/* Teclado (flechas, espacio, PageUp/Down de clickers), rueda, swipe, clic. */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.setupScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+    setupScale() {
+        const fit = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+            if (e.key === 'f') document.documentElement.requestFullscreen?.();
+        });
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        // Renuevo Presenter controla el deck cambiando #N (desde 1).
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (Number.isFinite(n) && n - 1 !== this.current) this.show(n - 1);
+        });
+        document.querySelector('.deck-viewport').addEventListener('click', e => this.show(this.current + (e.clientX > innerWidth / 3 ? 1 : -1)));
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((x, j) => x.classList.toggle('active', j === this.current));
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+// ponytail: si falta una imagen, la diapositiva pasa a solo texto en vez de mostrar el hueco
+document.querySelectorAll('.pic img').forEach(img => {
+    const solo = () => { const s = img.closest('.slide'); img.parentElement.remove(); s.classList.replace('una', 'solo'); };
+    if (img.complete && !img.naturalWidth) solo(); else img.addEventListener('error', solo);
+});
+new SlidePresentation();
+</script>
+</body>
+</html>
