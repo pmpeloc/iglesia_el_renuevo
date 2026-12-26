@@ -135,11 +135,8 @@ Este formato se usa para TODAS las reuniones (generales, jóvenes, adolescentes,
 
 ```
 ┌──────────────────────────────────────────────────┐
-│ [HEADER DE PÁGINA: título pequeño, esquina sup.  │
-│  izquierda, aparece en ambas páginas]            │
-├──────────────────────────────────────────────────┤
 │ ██████████████████████████████████████████████  │  ← BARRA NEGRA, ancho completo
-│  TÍTULO DEL MENSAJE EN MAYÚSCULAS (blanco)       │    Montserrat SemiBold, ~18pt
+│  TÍTULO EN MAYÚSCULAS (izq.)   LOGOS BLANCOS (der.)│   Todo en UNA sola barra. Montserrat SemiBold
 ├──────────────────────────────────────────────────┤
 │ Texto base: LIBRO CAPÍTULO:VERSÍCULO             │  ← "Texto base:" en negrita
 ├──────────────────────────────────────────────────┤
@@ -191,12 +188,12 @@ Esta estructura permite que los oyentes se ubiquen rápidamente cuando el predic
 
 **Reglas de formato detalladas:**
 
-- **Barra de título negra**: Rectángulo de relleno negro, ancho total de la página, texto en blanco Montserrat SemiBold. Es el elemento más llamativo visualmente.
+- **Barra de título negra**: Rectángulo de relleno negro, ancho total de la página, texto en blanco Montserrat SemiBold. Es el elemento más llamativo visualmente. **Una sola línea** (Misael, 26/12/2026): título a la izquierda y logos en blanco a la derecha, dentro de la barra. Modelo: `predicas/JOVENES_ACABADOS/`.
 - **Caja del versículo**: Rectángulo con borde negro y fondo blanco. El versículo va centrado en Montserrat tamaño grande. La referencia (ej: "Mateo 5:3 NVI") va en Montserrat SemiBold debajo.
 - **Introducción y Conclusión**: Sin número. Párrafo con etiqueta en highlight negro + texto blanco, seguido del contenido. Misma sangría que los puntos numerados.
 - **Puntos principales (1, 2, 3...)**: Numeración arábiga. La etiqueta/título del punto va con highlight negro y texto blanco, seguida del contenido en la misma línea.
 - **Sub-lista (a, b, c...)**: Sangría adicional, letras minúsculas. Los términos clave (ej: palabras griegas) van en **negrita + subrayado**, seguidos de su definición en texto normal.
-- **Header de página**: El título del mensaje aparece en la esquina superior izquierda en ambas páginas (tamaño pequeño, discreto).
+- **Header de página**: En la primera página NO va (el título ya está en la barra). Desde la segunda, el título chico en gris arriba a la izquierda.
 - **Número de página**: Pie de página, alineado a la derecha.
 - **Imágenes bíblicas** (opcional): Si el mensaje lo justifica, al final de la página 2 se pueden incluir 2-3 ilustraciones de personajes o escenas bíblicas relevantes, con la referencia del versículo como pie de imagen.
 
@@ -294,6 +291,8 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 
 ### 6.2 Red de Jóvenes — "Raíces"
 
+> **Reemplazado (23/12/2026):** los logos vigentes de TODAS las redes (Semillitas, Vástagos, Raíces, Cedros, Lirios, Huerto, Pámpanos) están en `identidad_redes/final/`; ver su `LEEME.md`. Los de `red_jovenes/logos/`, descritos abajo, son los viejos: no usarlos en piezas nuevas.
+
 **Concepto**: Huella dactilar con una cruz en el centro (identidad + fe) + tipografía cursiva "Raíces".
 **Colores**: Negro `#000000` + Naranja `#E8521A`
 **Ruta**: `red_jovenes/logos/`
@@ -305,7 +304,7 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 | `Identificador.png` | Solo el símbolo de la huella + cruz (naranja/negro) | Header de apuntes, ícono, marca de agua |
 | `Logotipo.png` | Solo texto "Raíces" + "RED DE JÓVENES" sin símbolo | Cuando ya se muestra el ícono por separado |
 
-**Regla de uso**: Para apuntes de Jóvenes usar **Identificador.png** en el header (esquina). Para material de convocatoria usar **Principal.png** o **Horizontal.png**.
+**Regla de uso**: usar los de `identidad_redes/final/raices/`: blanco dentro de la barra negra en los apuntes, `_color` en fondo claro.
 
 ---
 
@@ -314,14 +313,14 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 | Tipo de documento | Logo a usar |
 |---|---|
 | Apunte congregación general (domingo/jueves) | `LOGO-EL RENUEVO-R-4.png` — header esquina superior derecha |
-| Apunte Reunión de Jóvenes (sábado noche) | `red_jovenes/logos/Identificador.png` — header esquina superior derecha |
-| Apunte Reunión de Adolescentes | Sin logo específico por ahora (pendiente logos red_adolescentes) |
+| Apunte Reunión de Jóvenes (sábado noche) | `identidad_redes/final/raices/` en blanco — dentro de la barra negra, a la derecha (si van las dos redes, Raíces y Vástagos juntos) |
+| Apunte Reunión de Adolescentes | `identidad_redes/final/vastagos/` en blanco — dentro de la barra negra, a la derecha |
 | Video redes sociales general | `LOGO-EL RENUEVO-R-1.png` — watermark esquina superior |
-| Video redes sociales Jóvenes | `red_jovenes/logos/Identificador.png` — watermark esquina |
+| Video redes sociales Jóvenes | `identidad_redes/final/raices/` — watermark esquina |
 | Documentos formales / propuestas | `LOGO-EL RENUEVO-R-2.png` o `R-4.png` — encabezado |
 | Presentaciones de diapositivas | Logo según audiencia, esquina inferior derecha |
 
-**Nota para Codex**: Cuando se genere cualquier documento, apunte, video o presentación, incluir siempre el logo correspondiente según esta tabla. Si el usuario no especifica logo, usar el de la iglesia general (R-4) por defecto. Si el contexto es Jóvenes, usar Raíces/Identificador.
+**Nota para Codex**: Cuando se genere cualquier documento, apunte, video o presentación, incluir siempre el logo correspondiente según esta tabla. Si el usuario no especifica logo, usar el de la iglesia general (R-4) por defecto. Si el contexto es una red, usar su logo de `identidad_redes/final/`.
 
 ---
 
@@ -396,6 +395,15 @@ Cada vez que se pida un apunte para la congregación, se generan automáticament
 
 ### Dónde guardar los archivos
 - Carpeta del proyecto: `C:\Users\pmpel\projects\iglesia_el_renuevo\`
+
+### Dónde subir los archivos de cada prédica (desde el 26/12/2026)
+1. Mostrarle a Misael los archivos terminados y su destino. Nada se sube sin su confirmación.
+2. Con su confirmación, subir todo en una tanda al panel `elrenuevo.ar/panel` (sesión de Misael en su Chrome; nunca pedir claves):
+   - Bosquejo HTML → «Bosquejos» (privado).
+   - ZIP de diapositivas → «Presentaciones» (de ahí lo baja la compu del templo).
+   - Apunte celular y A4 → «Apuntes» (**público**), eligiendo reunión y fecha. Sin testimonios personales.
+3. Abrir cada archivo publicado y cerrar con una lista «subido / falta».
+- **Netlify no se usa más**, salvo que Misael lo pida para algo puntual.
 
 ---
 
