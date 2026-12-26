@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Jóvenes acabados?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* Un bloque del bosquejo = una diapositiva. Una imagen por diapositiva; las notas llevan el bloque completo (cajas de color como el bosquejo). */
+:root {
+    --paper: #FFF6E9;
+    --ink: #161616;
+    --accent: #D2432F;   /* coral */
+    --app: #27306B;      /* aplicación: índigo */
+    --f: 'Montserrat', Arial, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: #000; cursor: none; }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--paper); }
+
+.slide { position: absolute; inset: 0; display: grid; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s .5s; background: var(--paper); color: var(--ink); font-family: var(--f); }
+.slide.active { visibility: visible; opacity: 1; transition: opacity .5s ease; z-index: 1; }
+
+/* UNA imagen: cuadrada de borde a borde + texto */
+.slide.una { grid-template-columns: 1000px 1fr; }
+.pic { height: 1080px; overflow: hidden; border-right: 10px solid var(--ink); background: #fff; }
+.pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.text { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding: 60px 56px; overflow: hidden; }
+
+/* SOLO texto */
+.slide.solo { grid-template-columns: 1fr; }
+.slide.solo .text { align-items: center; text-align: center; padding: 60px 110px; }
+.slide.solo .kicker { align-self: center; }
+.slide.app { background: var(--app); color: #fff; }
+.slide.app .kicker { background: var(--paper); color: var(--ink); }
+.slide.app em { color: #FFD58A; }
+
+.kicker { align-self: flex-start; padding: 16px 32px; border-radius: 40px; background: var(--ink); color: #fff; font: 800 58px/1.15 var(--f); }
+.title { font: 900 112px/1.04 var(--f); letter-spacing: -.03em; }
+.title em, .big em, .lista em { font-style: normal; color: var(--accent); }
+.big { font: 900 96px/1.06 var(--f); letter-spacing: -.02em; }
+.ref { font: 900 88px/1 var(--f); color: var(--accent); }
+.lista { font: 900 88px/1.15 var(--f); letter-spacing: -.02em; display: flex; flex-direction: column; gap: 30px; }
+.slide.solo .big { font-size: 128px; }
+
+/* TABLA comparativa a pantalla completa */
+.slide.tabla { grid-template-columns: 1fr; }
+.slide.tabla .text { padding: 50px 70px; gap: 30px; }
+.cmp { width: 100%; border-collapse: collapse; font: 800 50px/1.15 var(--f); }
+.cmp th, .cmp td { border: 6px solid var(--ink); padding: 18px 26px; text-align: left; vertical-align: middle; }
+.cmp th { background: var(--ink); color: #fff; font-weight: 900; font-size: 56px; }
+.cmp th em { font-style: normal; color: #FFB59E; }
+.cmp.c5 { font-size: 48px; line-height: 1.08; }
+.cmp.c5 th { font-size: 52px; }
+.cmp.c5 th, .cmp.c5 td { padding: 12px 22px; }
+.cmp td:first-child { width: 330px; background: #F1E2C8; font-weight: 900; color: var(--accent); }
+
+.slide.active .text > * { animation: up .7s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+.notes { display: none; }
+.progress { position: fixed; left: 0; bottom: 0; height: 8px; background: var(--accent); z-index: 1000; transition: width .5s var(--ease); }
+
+/* TRES imágenes en fila (comparación) */
+.slide.tres { grid-template-columns: 1fr; }
+.slide.tres .text { padding: 40px 50px; gap: 26px; justify-content: flex-start; }
+.fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.fila figure { display: flex; flex-direction: column; gap: 16px; }
+.fila img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 8px solid var(--ink); display: block; background:#fff; }
+.fila figcaption { font: 900 58px/1.05 var(--f); text-align: center; letter-spacing: -.02em; }
+.fila figcaption em { font-style: normal; color: var(--accent); }
+.fila figure.si img { border-color: var(--accent); }
+.cita { font: 900 104px/1.1 var(--f); letter-spacing: -.02em; }
+.cita em { font-style: normal; color: var(--accent); }
+.firma { font: 800 64px/1.1 var(--f); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- 1 -->
+<section class="slide una">
+  <div class="pic"><img src="img/01_portada.jpg" alt=""></div>
+  <div class="text"><div class="title">¿Jóvenes <em>acabados</em>?</div><div class="ref">Isaías 40:27-31</div></div>
+  <aside class="notes"><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Los muchachos se fatigan y se cansan, <u>los jóvenes flaquean y caen.</u>»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:30</span></p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«pero los que esperan a Jehová <u>tendrán nuevas fuerzas</u>; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:31</span></p></div></aside>
+</section>
+
+<!-- 2 -->
+<section class="slide una">
+  <div class="pic"><img src="img/02_intro.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Introducción</div><div class="big">Sonreír… y por dentro <em>no dar más</em></div></div>
+  <aside class="notes"><h3>Introducción</h3><p>La canción que los chicos van a representar mañana dice dos veces «jóvenes acabados». Habla de jóvenes arruinados por el placer y de otros que pagan errores ajenos. También hay una forma más silenciosa de estar acabado: <strong>seguir viniendo, seguir sonriendo y por dentro no dar más.</strong></p><p>En enero arrancamos con ganas: este año estudio, este año cambio, este año busco a Dios. Después llegan una materia que no sale, un problema en casa o una caída en lo mismo de siempre, y para mitad de año no queda nada.</p><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong>La tensión:</strong> si creemos en Cristo, ¿por qué también nos sentimos así? ¿Y cómo seguimos si el año que viene es más difícil?</p></div></aside>
+</section>
+
+<!-- 3 -->
+<section class="slide una">
+  <div class="pic"><img src="img/03_punto1.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 1</div><div class="title">Los jóvenes también se <em>cansan</em></div></div>
+  <aside class="notes"><h3>1. Los jóvenes también se cansan</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Cansarse no es una rareza ni una vergüenza. La Biblia lo dice de frente.</p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Los muchachos se fatigan y se cansan, <u>los jóvenes flaquean y caen.</u>»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:30</span></p></div><p>Isaías elige a los que más fuerza tienen y dice que tampoco les alcanza. La juventud, las ganas y el talento tienen un límite.</p><p>Elías lo vivió. Oró y cayó fuego del cielo delante de todo el pueblo. Enseguida la reina Jezabel lo amenazó de muerte, y él escapó al desierto:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Y él se fue por el desierto un día de camino, y vino y se sentó debajo de un enebro; y deseando morirse, dijo: <u>Basta ya, oh Jehová, quítame la vida</u>, pues no soy yo mejor que mis padres.»</p><p><span style="color:#e05555;font-weight:800">1 Reyes 19:4</span></p></div><p>Pasó de la victoria a no querer vivir. <strong>Se puede servir a Dios, ver milagros y aun así quebrarse.</strong></p></aside>
+</section>
+
+<!-- 4 -->
+<section class="slide una">
+  <div class="pic"><img src="img/04_testimonio.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 1 · Testimonio</div><div class="big">Me sentí acabado, pero <em>no estaba</em> acabado</div></div>
+  <aside class="notes"><h3>Testimonio: la baja en Córdoba</h3><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Yo también tuve mi «basta ya». Me había postulado para trabajar en el aeropuerto y me mandaron a Córdoba a entrenar varios meses, junto con otro grupo de compañeros. Estaba muy emocionado, porque era una oportunidad muy importante para mí.</p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p><strong>A la semana me dieron la baja.</strong></p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Sentí que lo había perdido todo. Pensaba que nunca más iba a conseguir un trabajo y no sabía cómo ayudar en mi casa con los gastos. Fue una sensación absoluta de fracaso.</p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Una de esas noches, antes de volver, me acordé de Job:</p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Jehová dio, y Jehová quitó; <u>sea el nombre de Jehová bendito.</u>»</p><p><span style="color:#e05555;font-weight:800">Job 1:21</span></p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>No entendía qué propósito tenía Dios, pero supe que tenía que agradecerle y confiar en que Él iba a poner su mano. Me costó mucho, y volví a mi casa con mucha vergüenza.</p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Con el tiempo me di cuenta de que <strong>ese día no había muerto nada</strong>. Dios tenía planes mejores. Por más difícil que sea lo que me pase, no me va a terminar destruyendo, porque si estoy en Dios, hay un futuro por delante.</p></div><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong>Ese día me sentí acabado, pero no estaba acabado.</strong></p></div></aside>
+</section>
+
+<!-- 5 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="big">Dejemos de <em>fingir</em></div><div class="lista"><div>Decírselo a Dios</div><div>Hablar con alguien de confianza</div><div>Traer el pecado a Cristo</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p><strong>Dejemos de fingir.</strong> Si estamos cansados, digámoslo a Dios como Elías y a una persona madura de confianza.</p></div><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Si alguno pensó en no seguir viviendo, <strong>no tiene que cargar eso solo</strong>: hoy nos quedamos para escucharlo.</p></div><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Y si lo que nos desgasta es un pecado escondido, necesitamos llamarlo por su nombre y traerlo a Cristo.</p></div></aside>
+</section>
+
+<!-- 6 -->
+<section class="slide solo ">
+  <div class="text"><div class="big">¿Dios también se <em>cansa</em> de nosotros?</div></div>
+  <aside class="notes"><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p>Nosotros llegamos al límite. <strong>¿Dios también se cansa de nosotros?</strong></p></div></aside>
+</section>
+
+<!-- 7 -->
+<section class="slide una">
+  <div class="pic"><img src="img/07_punto2.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 2</div><div class="title">Dios <em>no se cansa</em> de nosotros</div></div>
+  <aside class="notes"><h3>2. Dios no se cansa de nosotros</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Cuando estamos en el piso solemos creer que Dios no nos ve. Ahí necesitamos conocerlo de verdad.</p></div><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«¿Por qué dices, oh Jacob, y hablas tú, Israel: <u>Mi camino está escondido de Jehová</u>, y de mi Dios pasó mi juicio?»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:27</span></p></div><p>En palabras nuestras, el pueblo decía: «Dios no me ve». Y Dios responde:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«<u>¿No has sabido, no has oído</u> que el Dios eterno es Jehová, el cual creó los confines de la tierra? <u>No desfallece, ni se fatiga con cansancio</u>, y su entendimiento no hay quien lo alcance. <u>Él da esfuerzo al cansado</u>, y multiplica las fuerzas al que no tiene ningunas.»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:28-29</span></p></div><p>Su pregunta apunta al conocimiento: habían oído de Dios, pero <strong>en la prueba vivían como si no supieran quién era.</strong></p><p>Con Elías se ve cómo es Dios. No lo retó: lo dejó dormir y le dio de comer. Después volvió:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Y volviendo el ángel de Jehová la segunda vez, lo tocó, diciendo: Levántate y come, porque <u>largo camino te resta.</u>»</p><p><span style="color:#e05555;font-weight:800">1 Reyes 19:7</span></p></div><p>Elías decía «basta» y Dios decía «todavía hay camino». <strong>Estaba cansado, pero no acabado.</strong></p></aside>
+</section>
+
+<!-- 8 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="big"><em>Diez minutos</em> con Dios</div><div class="lista"><div>Antes de contárselo al celular</div><div>Isaías 40:27-31</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Cuando nos va mal, solemos alejarnos justo de quien nos da fuerzas.</p></div><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Esta semana, antes de contarle el problema al celular, <strong>apartemos diez minutos para contárselo a Dios</strong> y leer despacio Isaías 40:27-31.</p></div></aside>
+</section>
+
+<!-- 9 -->
+<section class="slide solo ">
+  <div class="text"><div class="big">¿Cómo se <em>camina</em> un año difícil?</div></div>
+  <aside class="notes"><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p>Dios levantó a Elías, pero no le sacó el camino. <strong>¿Cómo se camina un año difícil?</strong></p></div></aside>
+</section>
+
+<!-- 10 -->
+<section class="slide una">
+  <div class="pic"><img src="img/10_punto3.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 3</div><div class="title">Seguimos porque <em>Cristo</em> está con nosotros</div></div>
+  <aside class="notes"><h3>3. Seguimos porque Cristo está con nosotros</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Conocer a Cristo no evita la prueba, pero cambia cómo la atravesamos.</p></div><p>Pablo también llegó al límite:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«…fuimos abrumados sobremanera más allá de nuestras fuerzas, de tal modo que <u>aun perdimos la esperanza de conservar la vida.</u> Pero tuvimos en nosotros mismos sentencia de muerte, <u>para que no confiásemos en nosotros mismos, sino en Dios</u> que resucita a los muertos;…»</p><p><span style="color:#e05555;font-weight:800">2 Corintios 1:8-9</span></p></div><p>Elías y Pablo se quebraron, y Dios sostuvo a los dos. No los comparamos para ver quién fue mejor. En Pablo vemos a alguien que <strong>aprendió, en medio del golpe, a no apoyarse en sí mismo.</strong> Años después, preso y abandonado, escribió:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«En mi primera defensa ninguno estuvo a mi lado, sino que todos me desampararon; no les sea tomado en cuenta. <u>Pero el Señor estuvo a mi lado, y me dio fuerzas</u>…»</p><p><span style="color:#e05555;font-weight:800">2 Timoteo 4:16-17</span></p></div><p>Son las «nuevas fuerzas» que prometía Isaías, y ahora sabemos quién está a nuestro lado: <strong>Cristo.</strong></p></aside>
+</section>
+
+<!-- 11 -->
+<section class="slide una">
+  <div class="pic"><img src="img/11_que_cambio.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Punto 3 · Testimonio</div><div class="big">¿Qué cambió? <em>Cristo</em> está a cargo</div></div>
+  <aside class="notes"><h3>Testimonio: ¿qué cambió?</h3><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>¿Qué cambió entre aquel Misael y el de hoy? Bueno, era bastante flaquito y ahora no. Pero cambió algo más.</p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>En estos años también sentí que tocaba fondo y que las cosas no salían como las había planeado. La diferencia es que ya no me desesperé igual, porque entendí que <strong>Cristo estaba en mí y que Él estaba a cargo.</strong></p></div><div style="background-color:#10202a;border-left:5px solid #4aa3d8;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cfe8f7"><p>Muchos de mis fracasos vinieron de decidir sin dejar que Él gobernara.</p></div></aside>
+</section>
+
+<!-- 12 -->
+<section class="slide solo app">
+  <div class="text"><div class="kicker">Aplicación</div><div class="big">¿Gobierna <em>Cristo</em> o gobierno yo?</div><div class="lista"><div>Una relación</div><div>Un estudio</div><div>Una respuesta con bronca</div></div></div>
+  <aside class="notes"><h3>Aplicación</h3><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Nuestras reacciones maduran a medida que conocemos a Cristo.</p></div><div style="background-color:#0e1f09;border-left:5px solid #5DBE2C;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#cdf0b8"><p>Antes de la próxima decisión importante (una relación, un estudio, una respuesta con bronca), preguntémonos: <strong>«¿Acá está gobernando Cristo o estoy gobernando yo?».</strong></p></div></aside>
+</section>
+
+<!-- 13 -->
+<section class="slide una">
+  <div class="pic"><img src="img/13_conclusion.jpg" alt=""></div>
+  <div class="text"><div class="kicker">Conclusión</div><div class="big">Sabemos <em>quién</em> va con nosotros</div><div class="ref">Juan 16:33</div></div>
+  <aside class="notes"><h3>Conclusión</h3><p>Jesús nunca prometió un año fácil:</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«Estas cosas os he hablado para que en mí tengáis paz. <u>En el mundo tendréis aflicción; pero confiad, yo he vencido al mundo.</u>»</p><p><span style="color:#e05555;font-weight:800">Juan 16:33</span></p></div><p>No sabemos qué trae el año que viene, pero <strong>sabemos quién va con nosotros.</strong> Cada día más de vida es otra oportunidad de conocerlo.</p><div style="background-color:#2a1212;border-left:5px solid #e05555;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5d0d0"><p>«pero los que esperan a Jehová <u>tendrán nuevas fuerzas</u>; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán.»</p><p><span style="color:#e05555;font-weight:800">Isaías 40:31</span></p></div></aside>
+</section>
+
+<!-- 14 -->
+<section class="slide solo ">
+  <div class="text"><div class="big">Cansados, pero en Cristo <em>no acabados</em></div></div>
+  <aside class="notes"><h3>Llamado final</h3><div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#e0c0ff"><p><strong>Para los que están cansados:</strong> pasar para que oremos por ellos.</p></div><div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#e0c0ff"><p><strong>Para los que se alejaron o están atrapados en un pecado:</strong> volver a Cristo hoy.</p></div><div style="background-color:#1e0a2a;border-left:5px solid #b060e0;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#e0c0ff"><p><strong>Para todos:</strong> entregarle el gobierno del año que comienza.</p></div><div style="background-color:#1e1800;border-left:5px solid #f0c040;padding:.4em .7em;border-radius:6px;margin:.5em 0;color:#f5e8a0"><p><strong>Podemos estar cansados, pero en Cristo no estamos acabados.</strong></p></div></aside>
+</section>
+
+</main>
+</div>
+
+<script>
+/* Teclado (flechas, espacio, PageUp/Down de clickers), rueda, swipe, clic. */
+class SlidePresentation {
+    constructor() {
+        this.slides = [...document.querySelectorAll('.slide')];
+        this.stage = document.getElementById('deckStage');
+        this.progress = document.getElementById('progress');
+        this.setupScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+    setupScale() {
+        const fit = () => {
+            const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+            this.stage.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+        };
+        fit();
+        addEventListener('resize', fit);
+    }
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+            if (e.key === 'f') document.documentElement.requestFullscreen?.();
+        });
+        let lock = false;
+        addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+        addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 50) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+        // Renuevo Presenter controla el deck cambiando #N (desde 1).
+        addEventListener('hashchange', () => {
+            const n = parseInt(location.hash.slice(1), 10);
+            if (Number.isFinite(n) && n - 1 !== this.current) this.show(n - 1);
+        });
+        document.querySelector('.deck-viewport').addEventListener('click', e => this.show(this.current + (e.clientX > innerWidth / 3 ? 1 : -1)));
+    }
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((x, j) => x.classList.toggle('active', j === this.current));
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+}
+// ponytail: si falta una imagen, la diapositiva pasa a solo texto en vez de mostrar el hueco
+document.querySelectorAll('.pic img').forEach(img => {
+    const solo = () => { const s = img.closest('.slide'); img.parentElement.remove(); s.classList.replace('una', 'solo'); };
+    if (img.complete && !img.naturalWidth) solo(); else img.addEventListener('error', solo);
+});
+new SlidePresentation();
+</script>
+</body>
+</html>

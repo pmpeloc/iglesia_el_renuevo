@@ -1,0 +1,8 @@
+// Apunte en A4 y celular; reutiliza los estilos de Casas de Oración.
+import {readFileSync,writeFileSync,statSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {resolve} from 'node:path';
+const src=readFileSync('../SERIE_CASAS_DE_ORACION/build_pdfs.mjs','utf8');
+const base=eval('('+src.match(/const base = ([\s\S]*?\n`);/)[1]+')');
+const t='¿Jóvenes acabados?',body=readFileSync('apunte_contenido.html','utf8');
+for(const [n,css] of [['A4',base('A4','16mm 15mm 14mm',16.5,15.5,1.42,20,23,16.5)],['celular',base('105mm 190mm','8mm',14,13,1.4,20,18,14)]]){
+const f=resolve(`_apunte_${n}.html`);writeFileSync(f,`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>${t}</title><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet"><style>${css.replace('%TITLE%',t)} @page:first{margin-top:${n==="A4"?"11mm":"6mm"};@top-left{content:none}}.bar{display:flex;align-items:center;justify-content:space-between;gap:10pt;padding:${n==="A4"?"8pt 14pt":"7pt 10pt"}!important;font-size:${n==="A4"?24:17}pt!important}.lg{display:flex;gap:${n==="A4"?14:9}pt;flex:none}.lg img{height:${n==="A4"?50:42}pt;display:block}${n==="celular"?"p{orphans:2;widows:2}":""}</style></head><body>${body}</body></html>`);
+execFileSync('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-pdf-header-footer','--virtual-time-budget=8000',`--print-to-pdf=${resolve(`Jovenes_acabados_apunte_${n}_v2.pdf`)}`,'file:///'+f.replaceAll('\\','/')],{stdio:'ignore'});if(Date.now()-statSync(`Jovenes_acabados_apunte_${n}_v2.pdf`).mtimeMs>20000)throw Error('No se actualizó el PDF '+n+': ¿está abierto en el visor?')}
